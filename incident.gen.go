@@ -670,6 +670,24 @@ func (e APIKeysUpdatePayloadV1TeamRoleNames) Valid() bool {
 	}
 }
 
+// Defines values for AccessGroupV2Type.
+const (
+	AccessGroupV2TypeBase   AccessGroupV2Type = "base"
+	AccessGroupV2TypeCustom AccessGroupV2Type = "custom"
+)
+
+// Valid indicates whether the value is a known member of the AccessGroupV2Type enum.
+func (e AccessGroupV2Type) Valid() bool {
+	switch e {
+	case AccessGroupV2TypeBase:
+		return true
+	case AccessGroupV2TypeCustom:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ActionV1Status.
 const (
 	ActionV1StatusCompleted   ActionV1Status = "completed"
@@ -940,6 +958,60 @@ func (e AlertEventsCreateHTTPPayloadV2Status) Valid() bool {
 	}
 }
 
+// Defines values for AlertGroupingPreferenceV3Kind.
+const (
+	AlertGroupingPreferenceV3KindDefault AlertGroupingPreferenceV3Kind = "default"
+	AlertGroupingPreferenceV3KindTeam    AlertGroupingPreferenceV3Kind = "team"
+)
+
+// Valid indicates whether the value is a known member of the AlertGroupingPreferenceV3Kind enum.
+func (e AlertGroupingPreferenceV3Kind) Valid() bool {
+	switch e {
+	case AlertGroupingPreferenceV3KindDefault:
+		return true
+	case AlertGroupingPreferenceV3KindTeam:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AlertGroupingPreferencesCreatePayloadV3Kind.
+const (
+	AlertGroupingPreferencesCreatePayloadV3KindDefault AlertGroupingPreferencesCreatePayloadV3Kind = "default"
+	AlertGroupingPreferencesCreatePayloadV3KindTeam    AlertGroupingPreferencesCreatePayloadV3Kind = "team"
+)
+
+// Valid indicates whether the value is a known member of the AlertGroupingPreferencesCreatePayloadV3Kind enum.
+func (e AlertGroupingPreferencesCreatePayloadV3Kind) Valid() bool {
+	switch e {
+	case AlertGroupingPreferencesCreatePayloadV3KindDefault:
+		return true
+	case AlertGroupingPreferencesCreatePayloadV3KindTeam:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AlertGroupingSettingsV3WindowType.
+const (
+	AlertGroupingSettingsV3WindowTypeFixed   AlertGroupingSettingsV3WindowType = "fixed"
+	AlertGroupingSettingsV3WindowTypeRolling AlertGroupingSettingsV3WindowType = "rolling"
+)
+
+// Valid indicates whether the value is a known member of the AlertGroupingSettingsV3WindowType enum.
+func (e AlertGroupingSettingsV3WindowType) Valid() bool {
+	switch e {
+	case AlertGroupingSettingsV3WindowTypeFixed:
+		return true
+	case AlertGroupingSettingsV3WindowTypeRolling:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AlertRouteChannelTargetPayloadV3ChannelVisibility.
 const (
 	AlertRouteChannelTargetPayloadV3ChannelVisibilityAssistant AlertRouteChannelTargetPayloadV3ChannelVisibility = "assistant"
@@ -1153,6 +1225,126 @@ func (e AlertRouteWhenAlertJoinsGroupV3Mode) Valid() bool {
 	case AlertRouteWhenAlertJoinsGroupV3ModeOnEachNewAlert:
 		return true
 	case AlertRouteWhenAlertJoinsGroupV3ModeOnPriorityIncrease:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AlertRuleActionV3Type.
+const (
+	CreateIncident     AlertRuleActionV3Type = "create_incident"
+	Escalate           AlertRuleActionV3Type = "escalate"
+	PostMicrosoftTeams AlertRuleActionV3Type = "post_microsoft_teams"
+	PostSlack          AlertRuleActionV3Type = "post_slack"
+)
+
+// Valid indicates whether the value is a known member of the AlertRuleActionV3Type enum.
+func (e AlertRuleActionV3Type) Valid() bool {
+	switch e {
+	case CreateIncident:
+		return true
+	case Escalate:
+		return true
+	case PostMicrosoftTeams:
+		return true
+	case PostSlack:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AlertRuleEscalateActionV3Mode.
+const (
+	OnEachNewAlert     AlertRuleEscalateActionV3Mode = "on_each_new_alert"
+	OnPriorityIncrease AlertRuleEscalateActionV3Mode = "on_priority_increase"
+)
+
+// Valid indicates whether the value is a known member of the AlertRuleEscalateActionV3Mode enum.
+func (e AlertRuleEscalateActionV3Mode) Valid() bool {
+	switch e {
+	case OnEachNewAlert:
+		return true
+	case OnPriorityIncrease:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AlertRulePostActionV3ChannelVisibility.
+const (
+	AlertRulePostActionV3ChannelVisibilityPrivate AlertRulePostActionV3ChannelVisibility = "private"
+	AlertRulePostActionV3ChannelVisibilityPublic  AlertRulePostActionV3ChannelVisibility = "public"
+)
+
+// Valid indicates whether the value is a known member of the AlertRulePostActionV3ChannelVisibility enum.
+func (e AlertRulePostActionV3ChannelVisibility) Valid() bool {
+	switch e {
+	case AlertRulePostActionV3ChannelVisibilityPrivate:
+		return true
+	case AlertRulePostActionV3ChannelVisibilityPublic:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AlertRulePostActionV3Mode.
+const (
+	GroupSummary AlertRulePostActionV3Mode = "group_summary"
+	PerAlert     AlertRulePostActionV3Mode = "per_alert"
+)
+
+// Valid indicates whether the value is a known member of the AlertRulePostActionV3Mode enum.
+func (e AlertRulePostActionV3Mode) Valid() bool {
+	switch e {
+	case GroupSummary:
+		return true
+	case PerAlert:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AlertRuleSetV3Kind.
+const (
+	AlertRuleSetV3KindDefault  AlertRuleSetV3Kind = "default"
+	AlertRuleSetV3KindRequired AlertRuleSetV3Kind = "required"
+	AlertRuleSetV3KindTeam     AlertRuleSetV3Kind = "team"
+)
+
+// Valid indicates whether the value is a known member of the AlertRuleSetV3Kind enum.
+func (e AlertRuleSetV3Kind) Valid() bool {
+	switch e {
+	case AlertRuleSetV3KindDefault:
+		return true
+	case AlertRuleSetV3KindRequired:
+		return true
+	case AlertRuleSetV3KindTeam:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AlertRulesCreatePayloadV3Kind.
+const (
+	AlertRulesCreatePayloadV3KindDefault  AlertRulesCreatePayloadV3Kind = "default"
+	AlertRulesCreatePayloadV3KindRequired AlertRulesCreatePayloadV3Kind = "required"
+	AlertRulesCreatePayloadV3KindTeam     AlertRulesCreatePayloadV3Kind = "team"
+)
+
+// Valid indicates whether the value is a known member of the AlertRulesCreatePayloadV3Kind enum.
+func (e AlertRulesCreatePayloadV3Kind) Valid() bool {
+	switch e {
+	case AlertRulesCreatePayloadV3KindDefault:
+		return true
+	case AlertRulesCreatePayloadV3KindRequired:
+		return true
+	case AlertRulesCreatePayloadV3KindTeam:
 		return true
 	default:
 		return false
@@ -4770,16 +4962,16 @@ func (e EscalationPathTargetWithBindingV2Type) Valid() bool {
 
 // Defines values for EscalationPathTargetWithBindingV2Urgency.
 const (
-	High EscalationPathTargetWithBindingV2Urgency = "high"
-	Low  EscalationPathTargetWithBindingV2Urgency = "low"
+	EscalationPathTargetWithBindingV2UrgencyHigh EscalationPathTargetWithBindingV2Urgency = "high"
+	EscalationPathTargetWithBindingV2UrgencyLow  EscalationPathTargetWithBindingV2Urgency = "low"
 )
 
 // Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingV2Urgency enum.
 func (e EscalationPathTargetWithBindingV2Urgency) Valid() bool {
 	switch e {
-	case High:
+	case EscalationPathTargetWithBindingV2UrgencyHigh:
 		return true
-	case Low:
+	case EscalationPathTargetWithBindingV2UrgencyLow:
 		return true
 	default:
 		return false
@@ -4870,6 +5062,42 @@ func (e EscalationPathV2Kind) Valid() bool {
 	}
 }
 
+// Defines values for EscalationPathsCreatePayloadV2Kind.
+const (
+	EscalationPathsCreatePayloadV2KindStandalone EscalationPathsCreatePayloadV2Kind = "standalone"
+	EscalationPathsCreatePayloadV2KindTemplated  EscalationPathsCreatePayloadV2Kind = "templated"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathsCreatePayloadV2Kind enum.
+func (e EscalationPathsCreatePayloadV2Kind) Valid() bool {
+	switch e {
+	case EscalationPathsCreatePayloadV2KindStandalone:
+		return true
+	case EscalationPathsCreatePayloadV2KindTemplated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathsUpdatePayloadV2Kind.
+const (
+	Standalone EscalationPathsUpdatePayloadV2Kind = "standalone"
+	Templated  EscalationPathsUpdatePayloadV2Kind = "templated"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathsUpdatePayloadV2Kind enum.
+func (e EscalationPathsUpdatePayloadV2Kind) Valid() bool {
+	switch e {
+	case Standalone:
+		return true
+	case Templated:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationUserResponseOptionsV2AvailableActions.
 const (
 	EscalationUserResponseOptionsV2AvailableActionsAck    EscalationUserResponseOptionsV2AvailableActions = "ack"
@@ -4930,24 +5158,6 @@ func (e EscalationV2Status) Valid() bool {
 	}
 }
 
-// Defines values for EscalationsCreatePathPayloadV2Kind.
-const (
-	EscalationsCreatePathPayloadV2KindStandalone EscalationsCreatePathPayloadV2Kind = "standalone"
-	EscalationsCreatePathPayloadV2KindTemplated  EscalationsCreatePathPayloadV2Kind = "templated"
-)
-
-// Valid indicates whether the value is a known member of the EscalationsCreatePathPayloadV2Kind enum.
-func (e EscalationsCreatePathPayloadV2Kind) Valid() bool {
-	switch e {
-	case EscalationsCreatePathPayloadV2KindStandalone:
-		return true
-	case EscalationsCreatePathPayloadV2KindTemplated:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for EscalationsRespondEscalationPayloadV2Response.
 const (
 	EscalationsRespondEscalationPayloadV2ResponseAck    EscalationsRespondEscalationPayloadV2Response = "ack"
@@ -4963,24 +5173,6 @@ func (e EscalationsRespondEscalationPayloadV2Response) Valid() bool {
 	case EscalationsRespondEscalationPayloadV2ResponseNack:
 		return true
 	case EscalationsRespondEscalationPayloadV2ResponseSnooze:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for EscalationsUpdatePathPayloadV2Kind.
-const (
-	Standalone EscalationsUpdatePathPayloadV2Kind = "standalone"
-	Templated  EscalationsUpdatePathPayloadV2Kind = "templated"
-)
-
-// Valid indicates whether the value is a known member of the EscalationsUpdatePathPayloadV2Kind enum.
-func (e EscalationsUpdatePathPayloadV2Kind) Valid() bool {
-	switch e {
-	case Standalone:
-		return true
-	case Templated:
 		return true
 	default:
 		return false
@@ -5547,16 +5739,16 @@ func (e FollowUpsUpdatePayloadV3Status) Valid() bool {
 
 // Defines values for GroupingSettingsV3WindowType.
 const (
-	Fixed   GroupingSettingsV3WindowType = "fixed"
-	Rolling GroupingSettingsV3WindowType = "rolling"
+	GroupingSettingsV3WindowTypeFixed   GroupingSettingsV3WindowType = "fixed"
+	GroupingSettingsV3WindowTypeRolling GroupingSettingsV3WindowType = "rolling"
 )
 
 // Valid indicates whether the value is a known member of the GroupingSettingsV3WindowType enum.
 func (e GroupingSettingsV3WindowType) Valid() bool {
 	switch e {
-	case Fixed:
+	case GroupingSettingsV3WindowTypeFixed:
 		return true
-	case Rolling:
+	case GroupingSettingsV3WindowTypeRolling:
 		return true
 	default:
 		return false
@@ -6801,49 +6993,49 @@ func (e IncidentV2Visibility) Valid() bool {
 
 // Defines values for IncidentsConnectExternalIssuePayloadV2Provider.
 const (
-	IncidentsConnectExternalIssuePayloadV2ProviderAsana        IncidentsConnectExternalIssuePayloadV2Provider = "asana"
-	IncidentsConnectExternalIssuePayloadV2ProviderAzureDevops  IncidentsConnectExternalIssuePayloadV2Provider = "azure_devops"
-	IncidentsConnectExternalIssuePayloadV2ProviderClickUp      IncidentsConnectExternalIssuePayloadV2Provider = "click_up"
-	IncidentsConnectExternalIssuePayloadV2ProviderFreshservice IncidentsConnectExternalIssuePayloadV2Provider = "freshservice"
-	IncidentsConnectExternalIssuePayloadV2ProviderGithub       IncidentsConnectExternalIssuePayloadV2Provider = "github"
-	IncidentsConnectExternalIssuePayloadV2ProviderGitlab       IncidentsConnectExternalIssuePayloadV2Provider = "gitlab"
-	IncidentsConnectExternalIssuePayloadV2ProviderJira         IncidentsConnectExternalIssuePayloadV2Provider = "jira"
-	IncidentsConnectExternalIssuePayloadV2ProviderJiraServer   IncidentsConnectExternalIssuePayloadV2Provider = "jira_server"
-	IncidentsConnectExternalIssuePayloadV2ProviderLinear       IncidentsConnectExternalIssuePayloadV2Provider = "linear"
-	IncidentsConnectExternalIssuePayloadV2ProviderNotion       IncidentsConnectExternalIssuePayloadV2Provider = "notion"
-	IncidentsConnectExternalIssuePayloadV2ProviderSalesforce   IncidentsConnectExternalIssuePayloadV2Provider = "salesforce"
-	IncidentsConnectExternalIssuePayloadV2ProviderServiceNow   IncidentsConnectExternalIssuePayloadV2Provider = "service_now"
-	IncidentsConnectExternalIssuePayloadV2ProviderShortcut     IncidentsConnectExternalIssuePayloadV2Provider = "shortcut"
+	Asana        IncidentsConnectExternalIssuePayloadV2Provider = "asana"
+	AzureDevops  IncidentsConnectExternalIssuePayloadV2Provider = "azure_devops"
+	ClickUp      IncidentsConnectExternalIssuePayloadV2Provider = "click_up"
+	Freshservice IncidentsConnectExternalIssuePayloadV2Provider = "freshservice"
+	Github       IncidentsConnectExternalIssuePayloadV2Provider = "github"
+	Gitlab       IncidentsConnectExternalIssuePayloadV2Provider = "gitlab"
+	Jira         IncidentsConnectExternalIssuePayloadV2Provider = "jira"
+	JiraServer   IncidentsConnectExternalIssuePayloadV2Provider = "jira_server"
+	Linear       IncidentsConnectExternalIssuePayloadV2Provider = "linear"
+	Notion       IncidentsConnectExternalIssuePayloadV2Provider = "notion"
+	Salesforce   IncidentsConnectExternalIssuePayloadV2Provider = "salesforce"
+	ServiceNow   IncidentsConnectExternalIssuePayloadV2Provider = "service_now"
+	Shortcut     IncidentsConnectExternalIssuePayloadV2Provider = "shortcut"
 )
 
 // Valid indicates whether the value is a known member of the IncidentsConnectExternalIssuePayloadV2Provider enum.
 func (e IncidentsConnectExternalIssuePayloadV2Provider) Valid() bool {
 	switch e {
-	case IncidentsConnectExternalIssuePayloadV2ProviderAsana:
+	case Asana:
 		return true
-	case IncidentsConnectExternalIssuePayloadV2ProviderAzureDevops:
+	case AzureDevops:
 		return true
-	case IncidentsConnectExternalIssuePayloadV2ProviderClickUp:
+	case ClickUp:
 		return true
-	case IncidentsConnectExternalIssuePayloadV2ProviderFreshservice:
+	case Freshservice:
 		return true
-	case IncidentsConnectExternalIssuePayloadV2ProviderGithub:
+	case Github:
 		return true
-	case IncidentsConnectExternalIssuePayloadV2ProviderGitlab:
+	case Gitlab:
 		return true
-	case IncidentsConnectExternalIssuePayloadV2ProviderJira:
+	case Jira:
 		return true
-	case IncidentsConnectExternalIssuePayloadV2ProviderJiraServer:
+	case JiraServer:
 		return true
-	case IncidentsConnectExternalIssuePayloadV2ProviderLinear:
+	case Linear:
 		return true
-	case IncidentsConnectExternalIssuePayloadV2ProviderNotion:
+	case Notion:
 		return true
-	case IncidentsConnectExternalIssuePayloadV2ProviderSalesforce:
+	case Salesforce:
 		return true
-	case IncidentsConnectExternalIssuePayloadV2ProviderServiceNow:
+	case ServiceNow:
 		return true
-	case IncidentsConnectExternalIssuePayloadV2ProviderShortcut:
+	case Shortcut:
 		return true
 	default:
 		return false
@@ -6942,16 +7134,16 @@ func (e IncidentsCreatePayloadV2Mode) Valid() bool {
 
 // Defines values for IncidentsCreatePayloadV2Visibility.
 const (
-	IncidentsCreatePayloadV2VisibilityPrivate IncidentsCreatePayloadV2Visibility = "private"
-	IncidentsCreatePayloadV2VisibilityPublic  IncidentsCreatePayloadV2Visibility = "public"
+	Private IncidentsCreatePayloadV2Visibility = "private"
+	Public  IncidentsCreatePayloadV2Visibility = "public"
 )
 
 // Valid indicates whether the value is a known member of the IncidentsCreatePayloadV2Visibility enum.
 func (e IncidentsCreatePayloadV2Visibility) Valid() bool {
 	switch e {
-	case IncidentsCreatePayloadV2VisibilityPrivate:
+	case Private:
 		return true
-	case IncidentsCreatePayloadV2VisibilityPublic:
+	case Public:
 		return true
 	default:
 		return false
@@ -6981,26 +7173,28 @@ func (e ManagedResourceV2ManagedBy) Valid() bool {
 
 // Defines values for ManagedResourceV2ResourceType.
 const (
-	ManagedResourceV2ResourceTypeAccessGrant             ManagedResourceV2ResourceType = "access_grant"
-	ManagedResourceV2ResourceTypeAccessGroup             ManagedResourceV2ResourceType = "access_group"
-	ManagedResourceV2ResourceTypeAlertGroupingPreference ManagedResourceV2ResourceType = "alert_grouping_preference"
-	ManagedResourceV2ResourceTypeAlertRoute              ManagedResourceV2ResourceType = "alert_route"
-	ManagedResourceV2ResourceTypeAlertRule               ManagedResourceV2ResourceType = "alert_rule"
-	ManagedResourceV2ResourceTypeAlertSource             ManagedResourceV2ResourceType = "alert_source"
-	ManagedResourceV2ResourceTypeApiKey                  ManagedResourceV2ResourceType = "api_key"
-	ManagedResourceV2ResourceTypeEscalationPath          ManagedResourceV2ResourceType = "escalation_path"
-	ManagedResourceV2ResourceTypeEscalationPathTemplate  ManagedResourceV2ResourceType = "escalation_path_template"
-	ManagedResourceV2ResourceTypeIncidentForm            ManagedResourceV2ResourceType = "incident_form"
-	ManagedResourceV2ResourceTypeIncidentTemplate        ManagedResourceV2ResourceType = "incident_template"
-	ManagedResourceV2ResourceTypePolicy                  ManagedResourceV2ResourceType = "policy"
-	ManagedResourceV2ResourceTypeSchedule                ManagedResourceV2ResourceType = "schedule"
-	ManagedResourceV2ResourceTypeScheduleSyncRule        ManagedResourceV2ResourceType = "schedule_sync_rule"
-	ManagedResourceV2ResourceTypeScheduleSyncTarget      ManagedResourceV2ResourceType = "schedule_sync_target"
-	ManagedResourceV2ResourceTypeSecret                  ManagedResourceV2ResourceType = "secret"
-	ManagedResourceV2ResourceTypeStatusPageComponent     ManagedResourceV2ResourceType = "status_page_component"
-	ManagedResourceV2ResourceTypeStatusPageStructure     ManagedResourceV2ResourceType = "status_page_structure"
-	ManagedResourceV2ResourceTypeTeamGroupingPreference  ManagedResourceV2ResourceType = "team_grouping_preference"
-	ManagedResourceV2ResourceTypeWorkflow                ManagedResourceV2ResourceType = "workflow"
+	ManagedResourceV2ResourceTypeAccessGrant                       ManagedResourceV2ResourceType = "access_grant"
+	ManagedResourceV2ResourceTypeAccessGroup                       ManagedResourceV2ResourceType = "access_group"
+	ManagedResourceV2ResourceTypeAlertGroupingPreference           ManagedResourceV2ResourceType = "alert_grouping_preference"
+	ManagedResourceV2ResourceTypeAlertRoute                        ManagedResourceV2ResourceType = "alert_route"
+	ManagedResourceV2ResourceTypeAlertRule                         ManagedResourceV2ResourceType = "alert_rule"
+	ManagedResourceV2ResourceTypeAlertSource                       ManagedResourceV2ResourceType = "alert_source"
+	ManagedResourceV2ResourceTypeApiKey                            ManagedResourceV2ResourceType = "api_key"
+	ManagedResourceV2ResourceTypeEscalationPath                    ManagedResourceV2ResourceType = "escalation_path"
+	ManagedResourceV2ResourceTypeEscalationPathTemplate            ManagedResourceV2ResourceType = "escalation_path_template"
+	ManagedResourceV2ResourceTypeIncidentForm                      ManagedResourceV2ResourceType = "incident_form"
+	ManagedResourceV2ResourceTypeIncidentTemplate                  ManagedResourceV2ResourceType = "incident_template"
+	ManagedResourceV2ResourceTypePolicy                            ManagedResourceV2ResourceType = "policy"
+	ManagedResourceV2ResourceTypeSchedule                          ManagedResourceV2ResourceType = "schedule"
+	ManagedResourceV2ResourceTypeScheduleSyncRule                  ManagedResourceV2ResourceType = "schedule_sync_rule"
+	ManagedResourceV2ResourceTypeScheduleSyncTarget                ManagedResourceV2ResourceType = "schedule_sync_target"
+	ManagedResourceV2ResourceTypeSecret                            ManagedResourceV2ResourceType = "secret"
+	ManagedResourceV2ResourceTypeStatusPageComponent               ManagedResourceV2ResourceType = "status_page_component"
+	ManagedResourceV2ResourceTypeStatusPageComponentProperty       ManagedResourceV2ResourceType = "status_page_component_property"
+	ManagedResourceV2ResourceTypeStatusPageComponentPropertyOption ManagedResourceV2ResourceType = "status_page_component_property_option"
+	ManagedResourceV2ResourceTypeStatusPageStructure               ManagedResourceV2ResourceType = "status_page_structure"
+	ManagedResourceV2ResourceTypeTeamGroupingPreference            ManagedResourceV2ResourceType = "team_grouping_preference"
+	ManagedResourceV2ResourceTypeWorkflow                          ManagedResourceV2ResourceType = "workflow"
 )
 
 // Valid indicates whether the value is a known member of the ManagedResourceV2ResourceType enum.
@@ -7040,6 +7234,10 @@ func (e ManagedResourceV2ResourceType) Valid() bool {
 		return true
 	case ManagedResourceV2ResourceTypeStatusPageComponent:
 		return true
+	case ManagedResourceV2ResourceTypeStatusPageComponentProperty:
+		return true
+	case ManagedResourceV2ResourceTypeStatusPageComponentPropertyOption:
+		return true
 	case ManagedResourceV2ResourceTypeStatusPageStructure:
 		return true
 	case ManagedResourceV2ResourceTypeTeamGroupingPreference:
@@ -7053,26 +7251,28 @@ func (e ManagedResourceV2ResourceType) Valid() bool {
 
 // Defines values for ManagedResourcesCreateManagedResourcePayloadV2ResourceType.
 const (
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGrant             ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "access_grant"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGroup             ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "access_group"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertGroupingPreference ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "alert_grouping_preference"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertRoute              ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "alert_route"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertRule               ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "alert_rule"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertSource             ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "alert_source"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeApiKey                  ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "api_key"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeEscalationPath          ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "escalation_path"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeEscalationPathTemplate  ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "escalation_path_template"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeIncidentForm            ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "incident_form"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeIncidentTemplate        ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "incident_template"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypePolicy                  ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "policy"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeSchedule                ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "schedule"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeScheduleSyncRule        ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "schedule_sync_rule"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeScheduleSyncTarget      ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "schedule_sync_target"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeSecret                  ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "secret"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeStatusPageComponent     ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "status_page_component"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeStatusPageStructure     ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "status_page_structure"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeTeamGroupingPreference  ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "team_grouping_preference"
-	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeWorkflow                ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "workflow"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGrant                       ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "access_grant"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGroup                       ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "access_group"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertGroupingPreference           ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "alert_grouping_preference"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertRoute                        ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "alert_route"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertRule                         ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "alert_rule"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertSource                       ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "alert_source"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeApiKey                            ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "api_key"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeEscalationPath                    ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "escalation_path"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeEscalationPathTemplate            ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "escalation_path_template"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeIncidentForm                      ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "incident_form"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeIncidentTemplate                  ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "incident_template"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypePolicy                            ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "policy"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeSchedule                          ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "schedule"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeScheduleSyncRule                  ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "schedule_sync_rule"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeScheduleSyncTarget                ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "schedule_sync_target"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeSecret                            ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "secret"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeStatusPageComponent               ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "status_page_component"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeStatusPageComponentProperty       ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "status_page_component_property"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeStatusPageComponentPropertyOption ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "status_page_component_property_option"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeStatusPageStructure               ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "status_page_structure"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeTeamGroupingPreference            ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "team_grouping_preference"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeWorkflow                          ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "workflow"
 )
 
 // Valid indicates whether the value is a known member of the ManagedResourcesCreateManagedResourcePayloadV2ResourceType enum.
@@ -7111,6 +7311,10 @@ func (e ManagedResourcesCreateManagedResourcePayloadV2ResourceType) Valid() bool
 	case ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeSecret:
 		return true
 	case ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeStatusPageComponent:
+		return true
+	case ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeStatusPageComponentProperty:
+		return true
+	case ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeStatusPageComponentPropertyOption:
 		return true
 	case ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeStatusPageStructure:
 		return true
@@ -7222,6 +7426,24 @@ func (e OnCallNotificationRulePhoneDetailsPublicV2Channel) Valid() bool {
 	case OnCallNotificationRulePhoneDetailsPublicV2ChannelSms:
 		return true
 	case OnCallNotificationRulePhoneDetailsPublicV2ChannelVoice:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnCallNotificationRulePublicV2InterruptionLevel.
+const (
+	OnCallNotificationRulePublicV2InterruptionLevelHigh OnCallNotificationRulePublicV2InterruptionLevel = "high"
+	OnCallNotificationRulePublicV2InterruptionLevelLow  OnCallNotificationRulePublicV2InterruptionLevel = "low"
+)
+
+// Valid indicates whether the value is a known member of the OnCallNotificationRulePublicV2InterruptionLevel enum.
+func (e OnCallNotificationRulePublicV2InterruptionLevel) Valid() bool {
+	switch e {
+	case OnCallNotificationRulePublicV2InterruptionLevelHigh:
+		return true
+	case OnCallNotificationRulePublicV2InterruptionLevelLow:
 		return true
 	default:
 		return false
@@ -7888,18 +8110,36 @@ func (e PolicyFindingV2State) Valid() bool {
 	}
 }
 
+// Defines values for PolicyOnCallReadinessPayloadV2Enforcement.
+const (
+	PolicyOnCallReadinessPayloadV2EnforcementAdvisory PolicyOnCallReadinessPayloadV2Enforcement = "advisory"
+	PolicyOnCallReadinessPayloadV2EnforcementBlocking PolicyOnCallReadinessPayloadV2Enforcement = "blocking"
+)
+
+// Valid indicates whether the value is a known member of the PolicyOnCallReadinessPayloadV2Enforcement enum.
+func (e PolicyOnCallReadinessPayloadV2Enforcement) Valid() bool {
+	switch e {
+	case PolicyOnCallReadinessPayloadV2EnforcementAdvisory:
+		return true
+	case PolicyOnCallReadinessPayloadV2EnforcementBlocking:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PolicyOnCallReadinessV2Enforcement.
 const (
-	Advisory PolicyOnCallReadinessV2Enforcement = "advisory"
-	Blocking PolicyOnCallReadinessV2Enforcement = "blocking"
+	PolicyOnCallReadinessV2EnforcementAdvisory PolicyOnCallReadinessV2Enforcement = "advisory"
+	PolicyOnCallReadinessV2EnforcementBlocking PolicyOnCallReadinessV2Enforcement = "blocking"
 )
 
 // Valid indicates whether the value is a known member of the PolicyOnCallReadinessV2Enforcement enum.
 func (e PolicyOnCallReadinessV2Enforcement) Valid() bool {
 	switch e {
-	case Advisory:
+	case PolicyOnCallReadinessV2EnforcementAdvisory:
 		return true
-	case Blocking:
+	case PolicyOnCallReadinessV2EnforcementBlocking:
 		return true
 	default:
 		return false
@@ -9796,6 +10036,45 @@ func (e ActionsV3ListParamsIncidentMode) Valid() bool {
 	}
 }
 
+// Defines values for AlertGroupingPreferencesV3ListParamsKind.
+const (
+	AlertGroupingPreferencesV3ListParamsKindDefault AlertGroupingPreferencesV3ListParamsKind = "default"
+	AlertGroupingPreferencesV3ListParamsKindTeam    AlertGroupingPreferencesV3ListParamsKind = "team"
+)
+
+// Valid indicates whether the value is a known member of the AlertGroupingPreferencesV3ListParamsKind enum.
+func (e AlertGroupingPreferencesV3ListParamsKind) Valid() bool {
+	switch e {
+	case AlertGroupingPreferencesV3ListParamsKindDefault:
+		return true
+	case AlertGroupingPreferencesV3ListParamsKindTeam:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AlertRulesV3ListParamsKind.
+const (
+	AlertRulesV3ListParamsKindDefault  AlertRulesV3ListParamsKind = "default"
+	AlertRulesV3ListParamsKindRequired AlertRulesV3ListParamsKind = "required"
+	AlertRulesV3ListParamsKindTeam     AlertRulesV3ListParamsKind = "team"
+)
+
+// Valid indicates whether the value is a known member of the AlertRulesV3ListParamsKind enum.
+func (e AlertRulesV3ListParamsKind) Valid() bool {
+	switch e {
+	case AlertRulesV3ListParamsKindDefault:
+		return true
+	case AlertRulesV3ListParamsKindRequired:
+		return true
+	case AlertRulesV3ListParamsKindTeam:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FollowUpsV3ListParamsIncidentMode.
 const (
 	FollowUpsV3ListParamsIncidentModeRetrospective FollowUpsV3ListParamsIncidentMode = "retrospective"
@@ -9990,6 +10269,32 @@ type APIKeysUpdatePayloadV1TeamRoleNames string
 type APIKeysUpdateResultV1 struct {
 	ApiKey APIKeyV1 `json:"api_key"`
 }
+
+// AccessGroupV2 An access group is a named group of users. Access grants give a group its
+// privileges, and every member of the group gets them.
+//
+// Every organisation has base groups (Owner, Admin and Standard), which can be listed and
+// granted privileges but not changed or deleted. Membership is managed in the dashboard or
+// through SCIM, not through this API.
+type AccessGroupV2 struct {
+	// Description Optional description of who belongs in this group
+	Description *string `json:"description,omitempty"`
+
+	// Id Unique identifier for this access group
+	Id string `json:"id"`
+
+	// Name Human-readable name, unique within the organisation
+	Name string `json:"name"`
+
+	// Slug Stable identifier, unique within the organisation. Base groups use owner, admin and standard. Generated from the name when omitted on create, and cannot be changed later.
+	Slug string `json:"slug"`
+
+	// Type base for the groups every organisation has, which cannot be changed or deleted, or custom for groups you create
+	Type AccessGroupV2Type `json:"type"`
+}
+
+// AccessGroupV2Type base for the groups every organisation has, which cannot be changed or deleted, or custom for groups you create
+type AccessGroupV2Type string
 
 // ActionV1 defines model for ActionV1.
 type ActionV1 struct {
@@ -10636,10 +10941,145 @@ type AlertEventsCreateHTTPResultV2 struct {
 	Status string `json:"status"`
 }
 
+// AlertGroupingConditionalBranchV3 A grouping branch: the grouping settings for the alerts that match its conditions
+type AlertGroupingConditionalBranchV3 struct {
+	// ConditionGroups The branch matches an alert when every condition in any one group holds
+	ConditionGroups []ConditionGroupPayloadV3 `json:"condition_groups"`
+
+	// Id Identifier for this branch, a ULID. Omit it on a new branch and one is assigned. Send the ID you read back on every update: alert groups are keyed on it.
+	Id *string `json:"id,omitempty"`
+
+	// Settings How alerts are grouped together
+	Settings AlertGroupingSettingsV3 `json:"settings"`
+}
+
 // AlertGroupingConfigV3 defines model for AlertGroupingConfigV3.
 type AlertGroupingConfigV3 struct {
 	Default GroupingSettingsV3 `json:"default"`
 }
+
+// AlertGroupingDefaultBranchV3 The fallback branch: how to group the alerts that no conditional branch matches
+type AlertGroupingDefaultBranchV3 struct {
+	// Settings How alerts are grouped together
+	Settings AlertGroupingSettingsV3 `json:"settings"`
+}
+
+// AlertGroupingPreferenceV3 An alert grouping preference: one team's, or the organisation's default
+type AlertGroupingPreferenceV3 struct {
+	// Branches Grouping branches in order. Alert rules group an alert by the first branch whose conditions hold, else by the default. Alert routes only use the default.
+	Branches []AlertGroupingConditionalBranchV3 `json:"branches"`
+
+	// CreatedAt When this preference was created
+	CreatedAt time.Time `json:"created_at"`
+
+	// Default The fallback branch: how to group the alerts that no conditional branch matches
+	Default AlertGroupingDefaultBranchV3 `json:"default"`
+
+	// Expressions Expressions the branches' conditions test or compare against, as expressions["reference"]
+	Expressions []ExpressionPayloadV3 `json:"expressions"`
+
+	// Id Unique identifier for this preference
+	Id string `json:"id"`
+
+	// Kind Which preference this is. A team's preference groups the alerts of its team. The organisation's default groups alerts that no team's preference groups, and is used only by alert rules.
+	Kind AlertGroupingPreferenceV3Kind `json:"kind"`
+
+	// TeamId The catalog entry ID of the team, set only for a team's preference
+	TeamId *string `json:"team_id,omitempty"`
+
+	// UpdatedAt When this preference was last updated
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// Version The current version number. Every update writes the next version.
+	Version int64 `json:"version"`
+}
+
+// AlertGroupingPreferenceV3Kind Which preference this is. A team's preference groups the alerts of its team. The organisation's default groups alerts that no team's preference groups, and is used only by alert rules.
+type AlertGroupingPreferenceV3Kind string
+
+// AlertGroupingPreferencesCreatePayloadV3 defines model for AlertGroupingPreferencesCreatePayloadV3.
+type AlertGroupingPreferencesCreatePayloadV3 struct {
+	// Branches Grouping branches in order. Alert rules group an alert by the first branch whose conditions hold, else by the default. Alert routes only use the default. Omit it on an update to keep the current branches and expressions. Only organisations that use alert rules can add or change branches.
+	Branches *[]AlertGroupingConditionalBranchV3 `json:"branches,omitempty"`
+
+	// Default The fallback branch: how to group the alerts that no conditional branch matches
+	Default AlertGroupingDefaultBranchV3 `json:"default"`
+
+	// Expressions Expressions the branches' conditions test or compare against, as expressions["reference"]. Omit it on an update to keep the current expressions, which are also kept when branches are omitted.
+	Expressions *[]ExpressionPayloadV3 `json:"expressions,omitempty"`
+
+	// Kind Which preference this is. A team's preference groups the alerts of its team. The organisation's default groups alerts that no team's preference groups, and is used only by alert rules.
+	Kind AlertGroupingPreferencesCreatePayloadV3Kind `json:"kind"`
+
+	// TeamId The catalog entry ID of the team. Set it for a team's preference only.
+	TeamId *string `json:"team_id,omitempty"`
+}
+
+// AlertGroupingPreferencesCreatePayloadV3Kind Which preference this is. A team's preference groups the alerts of its team. The organisation's default groups alerts that no team's preference groups, and is used only by alert rules.
+type AlertGroupingPreferencesCreatePayloadV3Kind string
+
+// AlertGroupingPreferencesCreateResultV3 defines model for AlertGroupingPreferencesCreateResultV3.
+type AlertGroupingPreferencesCreateResultV3 struct {
+	// AlertGroupingPreference An alert grouping preference: one team's, or the organisation's default
+	AlertGroupingPreference AlertGroupingPreferenceV3 `json:"alert_grouping_preference"`
+}
+
+// AlertGroupingPreferencesListResultV3 defines model for AlertGroupingPreferencesListResultV3.
+type AlertGroupingPreferencesListResultV3 struct {
+	AlertGroupingPreferences []AlertGroupingPreferenceV3 `json:"alert_grouping_preferences"`
+	PaginationMeta           PaginationMetaResultV3      `json:"pagination_meta"`
+}
+
+// AlertGroupingPreferencesShowResultV3 defines model for AlertGroupingPreferencesShowResultV3.
+type AlertGroupingPreferencesShowResultV3 struct {
+	// AlertGroupingPreference An alert grouping preference: one team's, or the organisation's default
+	AlertGroupingPreference AlertGroupingPreferenceV3 `json:"alert_grouping_preference"`
+}
+
+// AlertGroupingPreferencesUpdatePayloadV3 defines model for AlertGroupingPreferencesUpdatePayloadV3.
+type AlertGroupingPreferencesUpdatePayloadV3 struct {
+	// Branches Grouping branches in order. Alert rules group an alert by the first branch whose conditions hold, else by the default. Alert routes only use the default. Omit it on an update to keep the current branches and expressions. Only organisations that use alert rules can add or change branches.
+	Branches *[]AlertGroupingConditionalBranchV3 `json:"branches,omitempty"`
+
+	// Default The fallback branch: how to group the alerts that no conditional branch matches
+	Default AlertGroupingDefaultBranchV3 `json:"default"`
+
+	// Expressions Expressions the branches' conditions test or compare against, as expressions["reference"]. Omit it on an update to keep the current expressions, which are also kept when branches are omitted.
+	Expressions *[]ExpressionPayloadV3 `json:"expressions,omitempty"`
+
+	// Version The version this update writes. When set, it must be one more than the preference's current version, so two editors can't overwrite each other. When omitted, the update applies to the current version.
+	Version *int64 `json:"version,omitempty"`
+}
+
+// AlertGroupingPreferencesUpdateResultV3 defines model for AlertGroupingPreferencesUpdateResultV3.
+type AlertGroupingPreferencesUpdateResultV3 struct {
+	// AlertGroupingPreference An alert grouping preference: one team's, or the organisation's default
+	AlertGroupingPreference AlertGroupingPreferenceV3 `json:"alert_grouping_preference"`
+}
+
+// AlertGroupingSettingsV3 How alerts are grouped together
+type AlertGroupingSettingsV3 struct {
+	// AiEnabled Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must be empty or only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
+	AiEnabled *bool `json:"ai_enabled,omitempty"`
+
+	// AiInstructions Optional instructions the model follows when AI groups these alerts, such as how the systems you run relate to each other. Up to 2000 characters.
+	AiInstructions *string `json:"ai_instructions,omitempty"`
+
+	// Enabled Whether these alerts are grouped. When false, none of them are grouped.
+	Enabled bool `json:"enabled"`
+
+	// GroupingKeys Which alert attributes these alerts are grouped by. Only set when grouping is enabled.
+	GroupingKeys *[]GroupingKeyV3 `json:"grouping_keys,omitempty"`
+
+	// WindowSeconds How long the grouping window is, in seconds. Must be between 60 (1 minute) and 172800 (48 hours). Only set when grouping is enabled.
+	WindowSeconds *int32 `json:"window_seconds,omitempty"`
+
+	// WindowType How the grouping window behaves. 'rolling' keeps the window open for window_seconds after the most recent alert, so the group stays open as long as alerts keep arriving. 'fixed' opens the window when the first alert arrives and always closes window_seconds later. Only set when grouping is enabled.
+	WindowType *AlertGroupingSettingsV3WindowType `json:"window_type,omitempty"`
+}
+
+// AlertGroupingSettingsV3WindowType How the grouping window behaves. 'rolling' keeps the window open for window_seconds after the most recent alert, so the group stays open as long as alerts keep arriving. 'fixed' opens the window when the first alert arrives and always closes window_seconds later. Only set when grouping is enabled.
+type AlertGroupingSettingsV3WindowType string
 
 // AlertMessageConfigPayloadV3 defines model for AlertMessageConfigPayloadV3.
 type AlertMessageConfigPayloadV3 struct {
@@ -11486,6 +11926,199 @@ type AlertRoutesUpdateResultV3 struct {
 	AlertRoute AlertRouteV3 `json:"alert_route"`
 }
 
+// AlertRuleActionV3 One action a branch takes. Set type, and the object of the same name with the action's parameters.
+type AlertRuleActionV3 struct {
+	// CreateIncident Create an incident from the alert, or attach it to the incident its group already has
+	CreateIncident *AlertRuleCreateIncidentActionV3 `json:"create_incident,omitempty"`
+
+	// Escalate Page escalation paths or users about the alert. Set escalation_paths, users, or both.
+	Escalate *AlertRuleEscalateActionV3 `json:"escalate,omitempty"`
+
+	// Id Identifier for this action, unique within the set. The server assigns one when it is omitted.
+	Id *string `json:"id,omitempty"`
+
+	// PostMicrosoftTeams Post the alert to chat channels
+	PostMicrosoftTeams *AlertRulePostActionV3 `json:"post_microsoft_teams,omitempty"`
+
+	// PostSlack Post the alert to chat channels
+	PostSlack *AlertRulePostActionV3 `json:"post_slack,omitempty"`
+
+	// Type Which action to take
+	Type AlertRuleActionV3Type `json:"type"`
+}
+
+// AlertRuleActionV3Type Which action to take
+type AlertRuleActionV3Type string
+
+// AlertRuleBlockV3 One block of rules. Inside a block, the first branch whose conditions hold runs.
+type AlertRuleBlockV3 struct {
+	// Branches One or two branches: an if branch, and optionally an else branch with no condition groups
+	Branches []AlertRuleBranchV3 `json:"branches"`
+
+	// Id Identifier for this block, unique within the set. Choose a readable key and send the same one on every update, so the block keeps its identity.
+	Id              string                       `json:"id"`
+	MessageTemplate *EngineParamBindingPayloadV3 `json:"message_template,omitempty"`
+}
+
+// AlertRuleBranchV3 A branch of a block, with the conditions that select it and the actions it takes
+type AlertRuleBranchV3 struct {
+	// Actions The actions to take when the branch holds
+	Actions []AlertRuleActionV3 `json:"actions"`
+
+	// Branches Branches nested one level deep. Each runs when this branch ran and its own conditions hold, and cannot nest further.
+	Branches *[]AlertRuleNestedBranchV3 `json:"branches,omitempty"`
+
+	// ConditionGroups The branch holds when every condition in any one group holds. A branch with no groups always holds.
+	ConditionGroups []ConditionGroupPayloadV3 `json:"condition_groups"`
+
+	// Id Identifier for this branch, unique within the set. Choose a readable key and send the same one on every update: alert groups are keyed on it.
+	Id string `json:"id"`
+}
+
+// AlertRuleCreateIncidentActionV3 Create an incident from the alert, or attach it to the incident its group already has
+type AlertRuleCreateIncidentActionV3 struct {
+	// AutoDecline Decline the incident if its alerts resolve before anyone accepts it. Defaults to false.
+	AutoDecline      *bool                        `json:"auto_decline,omitempty"`
+	IncidentTemplate *EngineParamBindingPayloadV3 `json:"incident_template,omitempty"`
+
+	// IsPrivate Create the incident as private. A private alert, or a template whose incident type allows only private incidents, makes it private anyway. Defaults to false.
+	IsPrivate       *bool                        `json:"is_private,omitempty"`
+	MembershipTeams *EngineParamBindingPayloadV3 `json:"membership_teams,omitempty"`
+}
+
+// AlertRuleEscalateActionV3 Page escalation paths or users about the alert. Set escalation_paths, users, or both.
+type AlertRuleEscalateActionV3 struct {
+	// AutoCancel Cancel the escalation when the alert resolves, or when every alert in its group resolves. Defaults to false.
+	AutoCancel      *bool                        `json:"auto_cancel,omitempty"`
+	EscalationPaths *EngineParamBindingPayloadV3 `json:"escalation_paths,omitempty"`
+
+	// GracePeriodSeconds How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on_each_new_alert.
+	GracePeriodSeconds *int32 `json:"grace_period_seconds,omitempty"`
+
+	// Mode How an alert that joins a group pages. on_each_new_alert pages for every alert. on_priority_increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on_each_new_alert.
+	Mode    *AlertRuleEscalateActionV3Mode `json:"mode,omitempty"`
+	Urgency *EngineParamBindingPayloadV3   `json:"urgency,omitempty"`
+	Users   *EngineParamBindingPayloadV3   `json:"users,omitempty"`
+}
+
+// AlertRuleEscalateActionV3Mode How an alert that joins a group pages. on_each_new_alert pages for every alert. on_priority_increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on_each_new_alert.
+type AlertRuleEscalateActionV3Mode string
+
+// AlertRuleNestedBranchV3 A branch nested inside another, with its own conditions and actions
+type AlertRuleNestedBranchV3 struct {
+	// Actions The actions to take when the branch holds
+	Actions []AlertRuleActionV3 `json:"actions"`
+
+	// ConditionGroups The branch holds when every condition in any one group holds. A branch with no groups always holds.
+	ConditionGroups []ConditionGroupPayloadV3 `json:"condition_groups"`
+
+	// Id Identifier for this branch, unique within the set
+	Id string `json:"id"`
+}
+
+// AlertRulePostActionV3 Post the alert to chat channels
+type AlertRulePostActionV3 struct {
+	// ChannelVisibility Whether the channels are public, or one private Slack channel entered by its ID. private needs channels to be exactly one literal Slack channel ID, and only post_slack supports it. Defaults to public.
+	ChannelVisibility *AlertRulePostActionV3ChannelVisibility `json:"channel_visibility,omitempty"`
+	Channels          EngineParamBindingPayloadV3             `json:"channels"`
+
+	// Mode per_alert posts one message per alert. group_summary posts one message for the alert's group, and one per alert that is not grouped.
+	Mode AlertRulePostActionV3Mode `json:"mode"`
+}
+
+// AlertRulePostActionV3ChannelVisibility Whether the channels are public, or one private Slack channel entered by its ID. private needs channels to be exactly one literal Slack channel ID, and only post_slack supports it. Defaults to public.
+type AlertRulePostActionV3ChannelVisibility string
+
+// AlertRulePostActionV3Mode per_alert posts one message per alert. group_summary posts one message for the alert's group, and one per alert that is not grouped.
+type AlertRulePostActionV3Mode string
+
+// AlertRuleSetV3 One set of alert rules: the organisation's required rules, its default rules, or one team's rules
+type AlertRuleSetV3 struct {
+	// Blocks The blocks of rules, in order. Every block runs for an alert.
+	Blocks []AlertRuleBlockV3 `json:"blocks"`
+
+	// CreatedAt When this set of rules was created
+	CreatedAt time.Time `json:"created_at"`
+
+	// Expressions Expressions the blocks' conditions and actions reference, such as a walk from the alert's team to its escalation path
+	Expressions []ExpressionPayloadV3 `json:"expressions"`
+
+	// Id Unique identifier for this set of rules
+	Id string `json:"id"`
+
+	// Kind Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran.
+	Kind            AlertRuleSetV3Kind           `json:"kind"`
+	MessageTemplate *EngineParamBindingPayloadV3 `json:"message_template,omitempty"`
+
+	// TeamId The catalog entry ID of the team, set only for team rules
+	TeamId *string `json:"team_id,omitempty"`
+
+	// UpdatedAt When the current version was written
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// Version The current version number. Every update writes the next version.
+	Version int64 `json:"version"`
+}
+
+// AlertRuleSetV3Kind Which set this is. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran.
+type AlertRuleSetV3Kind string
+
+// AlertRulesCreatePayloadV3 defines model for AlertRulesCreatePayloadV3.
+type AlertRulesCreatePayloadV3 struct {
+	// Blocks The blocks of rules, in order. Every block runs for an alert.
+	Blocks []AlertRuleBlockV3 `json:"blocks"`
+
+	// Expressions Expressions the blocks' conditions and actions reference. Omit it when the rules use none.
+	Expressions *[]ExpressionPayloadV3 `json:"expressions,omitempty"`
+
+	// Kind Which set to create. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran.
+	Kind            AlertRulesCreatePayloadV3Kind `json:"kind"`
+	MessageTemplate *EngineParamBindingPayloadV3  `json:"message_template,omitempty"`
+
+	// TeamId The catalog entry ID of the team. Set it for team rules only.
+	TeamId *string `json:"team_id,omitempty"`
+}
+
+// AlertRulesCreatePayloadV3Kind Which set to create. Required rules run for every alert. Team rules run for the alert's team. Default rules run when no team's rules ran.
+type AlertRulesCreatePayloadV3Kind string
+
+// AlertRulesCreateResultV3 defines model for AlertRulesCreateResultV3.
+type AlertRulesCreateResultV3 struct {
+	// AlertRuleSet One set of alert rules: the organisation's required rules, its default rules, or one team's rules
+	AlertRuleSet AlertRuleSetV3 `json:"alert_rule_set"`
+}
+
+// AlertRulesListResultV3 defines model for AlertRulesListResultV3.
+type AlertRulesListResultV3 struct {
+	AlertRuleSets  []AlertRuleSetV3       `json:"alert_rule_sets"`
+	PaginationMeta PaginationMetaResultV3 `json:"pagination_meta"`
+}
+
+// AlertRulesShowResultV3 defines model for AlertRulesShowResultV3.
+type AlertRulesShowResultV3 struct {
+	// AlertRuleSet One set of alert rules: the organisation's required rules, its default rules, or one team's rules
+	AlertRuleSet AlertRuleSetV3 `json:"alert_rule_set"`
+}
+
+// AlertRulesUpdatePayloadV3 defines model for AlertRulesUpdatePayloadV3.
+type AlertRulesUpdatePayloadV3 struct {
+	// Blocks The blocks of rules, in order. Every block runs for an alert.
+	Blocks []AlertRuleBlockV3 `json:"blocks"`
+
+	// Expressions Expressions the blocks' conditions and actions reference. Omit it when the rules use none.
+	Expressions     *[]ExpressionPayloadV3       `json:"expressions,omitempty"`
+	MessageTemplate *EngineParamBindingPayloadV3 `json:"message_template,omitempty"`
+
+	// Version The version this update writes. When set, it must be one more than the set's current version, so two editors can't overwrite each other. When omitted, the update applies to the current version.
+	Version *int64 `json:"version,omitempty"`
+}
+
+// AlertRulesUpdateResultV3 defines model for AlertRulesUpdateResultV3.
+type AlertRulesUpdateResultV3 struct {
+	// AlertRuleSet One set of alert rules: the organisation's required rules, its default rules, or one team's rules
+	AlertRuleSet AlertRuleSetV3 `json:"alert_rule_set"`
+}
+
 // AlertSlimV2 defines model for AlertSlimV2.
 type AlertSlimV2 struct {
 	// AlertGroupIds The IDs of every alert group this alert belongs to. Empty when the alert is not part of any group.
@@ -11526,6 +12159,12 @@ type AlertSlimV2 struct {
 
 // AlertSlimV2Status Statuses of an alert
 type AlertSlimV2Status string
+
+// AlertSourceAlertmanagerOptionsV2 defines model for AlertSourceAlertmanagerOptionsV2.
+type AlertSourceAlertmanagerOptionsV2 struct {
+	// OneAlertPerGroup Whether to create one alert per evaluation group or one alert per series within a group
+	OneAlertPerGroup bool `json:"one_alert_per_group"`
+}
 
 // AlertSourceAzureDevopsOptionsV2 defines model for AlertSourceAzureDevopsOptionsV2.
 type AlertSourceAzureDevopsOptionsV2 struct {
@@ -11611,7 +12250,8 @@ type AlertSourceRateLimitShardingV2 struct {
 // AlertSourceV2 defines model for AlertSourceV2.
 type AlertSourceV2 struct {
 	// AlertEventsUrl URL that can be used to send alert events to this source. This is only set for sources that accept webhook/HTTP events; email sources use the email_address field, and integration-based sources (like Jira) receive events through their native integrations.
-	AlertEventsUrl *string `json:"alert_events_url,omitempty"`
+	AlertEventsUrl      *string                           `json:"alert_events_url,omitempty"`
+	AlertmanagerOptions *AlertSourceAlertmanagerOptionsV2 `json:"alertmanager_options,omitempty"`
 
 	// AutoResolveIncidentAlerts Whether alerts from this source keep counting down to auto-resolve while attached to an incident. Defaults to true. Has no effect without auto_resolve_timeout_minutes.
 	AutoResolveIncidentAlerts *bool `json:"auto_resolve_incident_alerts,omitempty"`
@@ -11655,6 +12295,8 @@ type AlertSourceV2SourceType string
 
 // AlertSourcesCreatePayloadV2 defines model for AlertSourcesCreatePayloadV2.
 type AlertSourcesCreatePayloadV2 struct {
+	AlertmanagerOptions *AlertSourceAlertmanagerOptionsV2 `json:"alertmanager_options,omitempty"`
+
 	// AutoResolveIncidentAlerts Whether alerts from this source keep counting down to auto-resolve while attached to an incident. Defaults to true. Has no effect without auto_resolve_timeout_minutes.
 	AutoResolveIncidentAlerts *bool `json:"auto_resolve_incident_alerts,omitempty"`
 
@@ -11706,6 +12348,8 @@ type AlertSourcesShowResultV2 struct {
 
 // AlertSourcesUpdatePayloadV2 defines model for AlertSourcesUpdatePayloadV2.
 type AlertSourcesUpdatePayloadV2 struct {
+	AlertmanagerOptions *AlertSourceAlertmanagerOptionsV2 `json:"alertmanager_options,omitempty"`
+
 	// AutoResolveIncidentAlerts Whether alerts from this source keep counting down to auto-resolve while attached to an incident. Defaults to true. Has no effect without auto_resolve_timeout_minutes.
 	AutoResolveIncidentAlerts *bool `json:"auto_resolve_incident_alerts,omitempty"`
 
@@ -12434,7 +13078,7 @@ type CallRouteTargetV2 struct {
 	// Type Whether a call route target is a user or a schedule
 	Type CallRouteTargetV2Type `json:"type"`
 
-	// Urgency The urgency of this escalation path target
+	// Urgency The interruption level we notify this target at: high or low
 	Urgency CallRouteTargetV2Urgency `json:"urgency"`
 }
 
@@ -12444,7 +13088,7 @@ type CallRouteTargetV2ScheduleMode string
 // CallRouteTargetV2Type Whether a call route target is a user or a schedule
 type CallRouteTargetV2Type string
 
-// CallRouteTargetV2Urgency The urgency of this escalation path target
+// CallRouteTargetV2Urgency The interruption level we notify this target at: high or low
 type CallRouteTargetV2Urgency string
 
 // CallRouteV2 A call route is a phone number your customers can call to reach whoever is
@@ -12732,6 +13376,15 @@ type CallTranscriptEntryV2 struct {
 
 // CallTranscriptEntryV2Medium Whether this entry was spoken aloud or sent as an in-call chat message
 type CallTranscriptEntryV2Medium string
+
+// CatalogBulkArchiveEntriesPayloadV3 defines model for CatalogBulkArchiveEntriesPayloadV3.
+type CatalogBulkArchiveEntriesPayloadV3 struct {
+	// CatalogTypeId The ID of the catalog type that the entries belong to
+	CatalogTypeId string `json:"catalog_type_id"`
+
+	// EntryIds The IDs of the entries to archive. Maximum 250 entries per request.
+	EntryIds []string `json:"entry_ids"`
+}
 
 // CatalogBulkUpdateEntriesPayloadV3 defines model for CatalogBulkUpdateEntriesPayloadV3.
 type CatalogBulkUpdateEntriesPayloadV3 struct {
@@ -14809,7 +15462,7 @@ type EscalationPathTargetV2 struct {
 	// Type Controls what type of entity this target identifies, such as EscalationPolicy or User
 	Type EscalationPathTargetV2Type `json:"type"`
 
-	// Urgency The urgency of this escalation path target
+	// Urgency The interruption level we notify this target at: high or low
 	Urgency EscalationPathTargetV2Urgency `json:"urgency"`
 }
 
@@ -14819,7 +15472,7 @@ type EscalationPathTargetV2ScheduleMode string
 // EscalationPathTargetV2Type Controls what type of entity this target identifies, such as EscalationPolicy or User
 type EscalationPathTargetV2Type string
 
-// EscalationPathTargetV2Urgency The urgency of this escalation path target
+// EscalationPathTargetV2Urgency The interruption level we notify this target at: high or low
 type EscalationPathTargetV2Urgency string
 
 // EscalationPathTargetWithBindingPayloadV2 defines model for EscalationPathTargetWithBindingPayloadV2.
@@ -14838,7 +15491,7 @@ type EscalationPathTargetWithBindingPayloadV2 struct {
 	// Type Controls what type of entity this target identifies, such as EscalationPolicy or User
 	Type EscalationPathTargetWithBindingPayloadV2Type `json:"type"`
 
-	// Urgency The urgency of this escalation path target
+	// Urgency The interruption level we notify this target at: high or low
 	Urgency EscalationPathTargetWithBindingPayloadV2Urgency `json:"urgency"`
 }
 
@@ -14848,7 +15501,7 @@ type EscalationPathTargetWithBindingPayloadV2ScheduleMode string
 // EscalationPathTargetWithBindingPayloadV2Type Controls what type of entity this target identifies, such as EscalationPolicy or User
 type EscalationPathTargetWithBindingPayloadV2Type string
 
-// EscalationPathTargetWithBindingPayloadV2Urgency The urgency of this escalation path target
+// EscalationPathTargetWithBindingPayloadV2Urgency The interruption level we notify this target at: high or low
 type EscalationPathTargetWithBindingPayloadV2Urgency string
 
 // EscalationPathTargetWithBindingV2 defines model for EscalationPathTargetWithBindingV2.
@@ -14867,7 +15520,7 @@ type EscalationPathTargetWithBindingV2 struct {
 	// Type Controls what type of entity this target identifies, such as EscalationPolicy or User
 	Type EscalationPathTargetWithBindingV2Type `json:"type"`
 
-	// Urgency The urgency of this escalation path target
+	// Urgency The interruption level we notify this target at: high or low
 	Urgency EscalationPathTargetWithBindingV2Urgency `json:"urgency"`
 }
 
@@ -14877,7 +15530,7 @@ type EscalationPathTargetWithBindingV2ScheduleMode string
 // EscalationPathTargetWithBindingV2Type Controls what type of entity this target identifies, such as EscalationPolicy or User
 type EscalationPathTargetWithBindingV2Type string
 
-// EscalationPathTargetWithBindingV2Urgency The urgency of this escalation path target
+// EscalationPathTargetWithBindingV2Urgency The interruption level we notify this target at: high or low
 type EscalationPathTargetWithBindingV2Urgency string
 
 // EscalationPathTemplateNodeIfElsePayloadV2 defines model for EscalationPathTemplateNodeIfElsePayloadV2.
@@ -15101,6 +15754,83 @@ type EscalationPathV2 struct {
 // EscalationPathV2Kind Whether this path carries its own nodes, or is built from an escalation path template.
 type EscalationPathV2Kind string
 
+// EscalationPathsCreatePayloadV2 defines model for EscalationPathsCreatePayloadV2.
+type EscalationPathsCreatePayloadV2 struct {
+	// Kind Whether this path carries its own nodes, or is built from an escalation path template.
+	Kind *EscalationPathsCreatePayloadV2Kind `json:"kind,omitempty"`
+
+	// Name The name of this escalation path, for the user's reference.
+	Name string `json:"name"`
+
+	// ParamBindings For a templated path, the values to bind to the template's declared parameters, keyed by parameter name.
+	ParamBindings *map[string]EngineParamBindingPayloadV2 `json:"param_bindings,omitempty"`
+
+	// Path The nodes that form the levels and branches of this escalation path.
+	Path         []EscalationPathNodePayloadV2 `json:"path"`
+	RepeatConfig *EscalationPathRepeatConfigV2 `json:"repeat_config,omitempty"`
+
+	// TeamIds IDs of the teams that own this escalation path. This will automatically sync escalation paths with the right teams in Catalog. If you have an escalation paths attribute on your Teams, this attribute is required.
+	TeamIds *[]string `json:"team_ids,omitempty"`
+
+	// TemplateId For a templated path, the template to build it from. Required when kind is templated.
+	TemplateId *string `json:"template_id,omitempty"`
+
+	// WorkingHours The working hours for this escalation path.
+	WorkingHours *[]WeekdayIntervalConfigV2 `json:"working_hours,omitempty"`
+}
+
+// EscalationPathsCreatePayloadV2Kind Whether this path carries its own nodes, or is built from an escalation path template.
+type EscalationPathsCreatePayloadV2Kind string
+
+// EscalationPathsCreateResultV2 defines model for EscalationPathsCreateResultV2.
+type EscalationPathsCreateResultV2 struct {
+	EscalationPath EscalationPathV2 `json:"escalation_path"`
+}
+
+// EscalationPathsListResultV2 defines model for EscalationPathsListResultV2.
+type EscalationPathsListResultV2 struct {
+	EscalationPaths []EscalationPathV2     `json:"escalation_paths"`
+	PaginationMeta  PaginationMetaResultV2 `json:"pagination_meta"`
+}
+
+// EscalationPathsShowResultV2 defines model for EscalationPathsShowResultV2.
+type EscalationPathsShowResultV2 struct {
+	EscalationPath EscalationPathV2 `json:"escalation_path"`
+}
+
+// EscalationPathsUpdatePayloadV2 defines model for EscalationPathsUpdatePayloadV2.
+type EscalationPathsUpdatePayloadV2 struct {
+	// Kind Whether this path carries its own nodes, or is built from an escalation path template.
+	Kind *EscalationPathsUpdatePayloadV2Kind `json:"kind,omitempty"`
+
+	// Name The name of this escalation path, for the user's reference.
+	Name string `json:"name"`
+
+	// ParamBindings For a templated path, the values to bind to the template's declared parameters, keyed by parameter name.
+	ParamBindings *map[string]EngineParamBindingPayloadV2 `json:"param_bindings,omitempty"`
+
+	// Path The nodes that form the levels and branches of this escalation path.
+	Path         []EscalationPathNodePayloadV2 `json:"path"`
+	RepeatConfig *EscalationPathRepeatConfigV2 `json:"repeat_config,omitempty"`
+
+	// TeamIds IDs of the teams that own this escalation path. This will automatically sync escalation paths with the right teams in Catalog. If you have an escalation paths attribute on your Teams, this attribute is required.
+	TeamIds *[]string `json:"team_ids,omitempty"`
+
+	// TemplateId For a templated path, the template to build it from. Required when kind is templated.
+	TemplateId *string `json:"template_id,omitempty"`
+
+	// WorkingHours The working hours for this escalation path.
+	WorkingHours *[]WeekdayIntervalConfigV2 `json:"working_hours,omitempty"`
+}
+
+// EscalationPathsUpdatePayloadV2Kind Whether this path carries its own nodes, or is built from an escalation path template.
+type EscalationPathsUpdatePayloadV2Kind string
+
+// EscalationPathsUpdateResultV2 defines model for EscalationPathsUpdateResultV2.
+type EscalationPathsUpdateResultV2 struct {
+	EscalationPath EscalationPathV2 `json:"escalation_path"`
+}
+
 // EscalationPriorityV2 The priority associated with this escalation.
 type EscalationPriorityV2 struct {
 	// Name The human readable label for this priority
@@ -15182,39 +15912,6 @@ type EscalationsCheckEscalationPermissionsResultV2 struct {
 	ResponseOptions []EscalationUserResponseOptionsV2 `json:"response_options"`
 }
 
-// EscalationsCreatePathPayloadV2 defines model for EscalationsCreatePathPayloadV2.
-type EscalationsCreatePathPayloadV2 struct {
-	// Kind Whether this path carries its own nodes, or is built from an escalation path template.
-	Kind *EscalationsCreatePathPayloadV2Kind `json:"kind,omitempty"`
-
-	// Name The name of this escalation path, for the user's reference.
-	Name string `json:"name"`
-
-	// ParamBindings For a templated path, the values to bind to the template's declared parameters, keyed by parameter name.
-	ParamBindings *map[string]EngineParamBindingPayloadV2 `json:"param_bindings,omitempty"`
-
-	// Path The nodes that form the levels and branches of this escalation path.
-	Path         []EscalationPathNodePayloadV2 `json:"path"`
-	RepeatConfig *EscalationPathRepeatConfigV2 `json:"repeat_config,omitempty"`
-
-	// TeamIds IDs of the teams that own this escalation path. This will automatically sync escalation paths with the right teams in Catalog. If you have an escalation paths attribute on your Teams, this attribute is required.
-	TeamIds *[]string `json:"team_ids,omitempty"`
-
-	// TemplateId For a templated path, the template to build it from. Required when kind is templated.
-	TemplateId *string `json:"template_id,omitempty"`
-
-	// WorkingHours The working hours for this escalation path.
-	WorkingHours *[]WeekdayIntervalConfigV2 `json:"working_hours,omitempty"`
-}
-
-// EscalationsCreatePathPayloadV2Kind Whether this path carries its own nodes, or is built from an escalation path template.
-type EscalationsCreatePathPayloadV2Kind string
-
-// EscalationsCreatePathResultV2 defines model for EscalationsCreatePathResultV2.
-type EscalationsCreatePathResultV2 struct {
-	EscalationPath EscalationPathV2 `json:"escalation_path"`
-}
-
 // EscalationsCreatePayloadV2 defines model for EscalationsCreatePayloadV2.
 type EscalationsCreatePayloadV2 struct {
 	// Description Additional details about the escalation
@@ -15239,12 +15936,6 @@ type EscalationsCreatePayloadV2 struct {
 // EscalationsCreateResultV2 defines model for EscalationsCreateResultV2.
 type EscalationsCreateResultV2 struct {
 	Escalation EscalationV2 `json:"escalation"`
-}
-
-// EscalationsListPathsResultV2 defines model for EscalationsListPathsResultV2.
-type EscalationsListPathsResultV2 struct {
-	EscalationPaths []EscalationPathV2     `json:"escalation_paths"`
-	PaginationMeta  PaginationMetaResultV2 `json:"pagination_meta"`
 }
 
 // EscalationsListResultV2 defines model for EscalationsListResultV2.
@@ -15286,47 +15977,9 @@ type EscalationsRespondEscalationPayloadV2 struct {
 // EscalationsRespondEscalationPayloadV2Response Whether to acknowledge, decline or snooze the escalation
 type EscalationsRespondEscalationPayloadV2Response string
 
-// EscalationsShowPathResultV2 defines model for EscalationsShowPathResultV2.
-type EscalationsShowPathResultV2 struct {
-	EscalationPath EscalationPathV2 `json:"escalation_path"`
-}
-
 // EscalationsShowResultV2 defines model for EscalationsShowResultV2.
 type EscalationsShowResultV2 struct {
 	Escalation EscalationV2 `json:"escalation"`
-}
-
-// EscalationsUpdatePathPayloadV2 defines model for EscalationsUpdatePathPayloadV2.
-type EscalationsUpdatePathPayloadV2 struct {
-	// Kind Whether this path carries its own nodes, or is built from an escalation path template.
-	Kind *EscalationsUpdatePathPayloadV2Kind `json:"kind,omitempty"`
-
-	// Name The name of this escalation path, for the user's reference.
-	Name string `json:"name"`
-
-	// ParamBindings For a templated path, the values to bind to the template's declared parameters, keyed by parameter name.
-	ParamBindings *map[string]EngineParamBindingPayloadV2 `json:"param_bindings,omitempty"`
-
-	// Path The nodes that form the levels and branches of this escalation path.
-	Path         []EscalationPathNodePayloadV2 `json:"path"`
-	RepeatConfig *EscalationPathRepeatConfigV2 `json:"repeat_config,omitempty"`
-
-	// TeamIds IDs of the teams that own this escalation path. This will automatically sync escalation paths with the right teams in Catalog. If you have an escalation paths attribute on your Teams, this attribute is required.
-	TeamIds *[]string `json:"team_ids,omitempty"`
-
-	// TemplateId For a templated path, the template to build it from. Required when kind is templated.
-	TemplateId *string `json:"template_id,omitempty"`
-
-	// WorkingHours The working hours for this escalation path.
-	WorkingHours *[]WeekdayIntervalConfigV2 `json:"working_hours,omitempty"`
-}
-
-// EscalationsUpdatePathPayloadV2Kind Whether this path carries its own nodes, or is built from an escalation path template.
-type EscalationsUpdatePathPayloadV2Kind string
-
-// EscalationsUpdatePathResultV2 defines model for EscalationsUpdatePathResultV2.
-type EscalationsUpdatePathResultV2 struct {
-	EscalationPath EscalationPathV2 `json:"escalation_path"`
 }
 
 // ExpressionBranchPayloadV2 defines model for ExpressionBranchPayloadV2.
@@ -18353,21 +19006,27 @@ type OnCallNotificationRulePublicV2 struct {
 	DelaySeconds *int64 `json:"delay_seconds,omitempty"`
 
 	// Id Unique identifier for this notification rule
-	Id           string                                     `json:"id"`
-	MethodTarget OnCallNotificationRuleMethodTargetPublicV2 `json:"method_target"`
+	Id string `json:"id"`
+
+	// InterruptionLevel The interruption level of the pages this rule applies to: high or low.
+	InterruptionLevel OnCallNotificationRulePublicV2InterruptionLevel `json:"interruption_level"`
+	MethodTarget      OnCallNotificationRuleMethodTargetPublicV2      `json:"method_target"`
 
 	// MethodType The high-level type of notification method. Phone rules include phone details that distinguish SMS from voice calls.
 	MethodType OnCallNotificationRulePublicV2MethodType    `json:"method_type"`
 	Phone      *OnCallNotificationRulePhoneDetailsPublicV2 `json:"phone,omitempty"`
 
-	// RuleType The urgency level this rule applies to
+	// RuleType Deprecated: use interruption_level, which always has the same value.
 	RuleType OnCallNotificationRulePublicV2RuleType `json:"rule_type"`
 }
+
+// OnCallNotificationRulePublicV2InterruptionLevel The interruption level of the pages this rule applies to: high or low.
+type OnCallNotificationRulePublicV2InterruptionLevel string
 
 // OnCallNotificationRulePublicV2MethodType The high-level type of notification method. Phone rules include phone details that distinguish SMS from voice calls.
 type OnCallNotificationRulePublicV2MethodType string
 
-// OnCallNotificationRulePublicV2RuleType The urgency level this rule applies to
+// OnCallNotificationRulePublicV2RuleType Deprecated: use interruption_level, which always has the same value.
 type OnCallNotificationRulePublicV2RuleType string
 
 // PaginationMetaResultV1 defines model for PaginationMetaResultV1.
@@ -19019,7 +19678,7 @@ type PoliciesCreatePayloadV2 struct {
 	Name string `json:"name"`
 
 	// OnCallReadiness Set when policy_type is on_call_readiness. The assignee is always the user the finding is about and cannot be configured.
-	OnCallReadiness *PolicyOnCallReadinessV2 `json:"on_call_readiness,omitempty"`
+	OnCallReadiness *PolicyOnCallReadinessPayloadV2 `json:"on_call_readiness,omitempty"`
 
 	// PolicyType Type of the policy, specifying what this applies to. Cannot be changed after the policy is created.
 	PolicyType PoliciesCreatePayloadV2PolicyType `json:"policy_type"`
@@ -19079,7 +19738,7 @@ type PoliciesUpdatePayloadV2 struct {
 	Name string `json:"name"`
 
 	// OnCallReadiness Set when policy_type is on_call_readiness. The assignee is always the user the finding is about and cannot be configured.
-	OnCallReadiness *PolicyOnCallReadinessV2 `json:"on_call_readiness,omitempty"`
+	OnCallReadiness *PolicyOnCallReadinessPayloadV2 `json:"on_call_readiness,omitempty"`
 
 	// PolicyType Type of the policy, specifying what this applies to. Cannot be changed after the policy is created.
 	PolicyType PoliciesUpdatePayloadV2PolicyType `json:"policy_type"`
@@ -19223,10 +19882,16 @@ type PolicyFindingFollowUpV2 struct {
 
 // PolicyFindingOnCallReadinessV2 Set when policy_type is on_call_readiness. The user is always the one the finding is about.
 type PolicyFindingOnCallReadinessV2 struct {
-	// HighUrgency The high urgency rules the policy requires, and whether each was met
+	// HighInterruptionLevel The high interruption level rules the policy requires, and whether each was met.
+	HighInterruptionLevel []PolicyFindingReadinessRuleV2 `json:"high_interruption_level"`
+
+	// HighUrgency Deprecated: use high_interruption_level, which always has the same value.
 	HighUrgency []PolicyFindingReadinessRuleV2 `json:"high_urgency"`
 
-	// LowUrgency The low urgency rules the policy requires, and whether each was met
+	// LowInterruptionLevel The low interruption level rules the policy requires, and whether each was met.
+	LowInterruptionLevel []PolicyFindingReadinessRuleV2 `json:"low_interruption_level"`
+
+	// LowUrgency Deprecated: use low_interruption_level, which always has the same value.
 	LowUrgency []PolicyFindingReadinessRuleV2 `json:"low_urgency"`
 
 	// UserId The user whose notification rules fell short
@@ -19451,12 +20116,43 @@ type PolicyFollowUpV2 struct {
 	RunOnPrivateIncidents *bool `json:"run_on_private_incidents,omitempty"`
 }
 
+// PolicyOnCallReadinessPayloadV2 Set when policy_type is on_call_readiness. The assignee is always the user the finding is about and cannot be configured.
+type PolicyOnCallReadinessPayloadV2 struct {
+	// Enforcement advisory reports only; blocking also prevents users saving non-compliant notification rules. Defaults to advisory.
+	Enforcement *PolicyOnCallReadinessPayloadV2Enforcement `json:"enforcement,omitempty"`
+
+	// HighInterruptionLevel The high interruption level rules the policy requires.
+	HighInterruptionLevel *[]PolicyReadinessRuleV2 `json:"high_interruption_level,omitempty"`
+
+	// HighUrgency Deprecated: use high_interruption_level, which always has the same value.
+	HighUrgency *[]PolicyReadinessRuleV2 `json:"high_urgency,omitempty"`
+
+	// LowInterruptionLevel The low interruption level rules the policy requires.
+	LowInterruptionLevel *[]PolicyReadinessRuleV2 `json:"low_interruption_level,omitempty"`
+
+	// LowUrgency Deprecated: use low_interruption_level, which always has the same value.
+	LowUrgency *[]PolicyReadinessRuleV2 `json:"low_urgency,omitempty"`
+}
+
+// PolicyOnCallReadinessPayloadV2Enforcement advisory reports only; blocking also prevents users saving non-compliant notification rules. Defaults to advisory.
+type PolicyOnCallReadinessPayloadV2Enforcement string
+
 // PolicyOnCallReadinessV2 Set when policy_type is on_call_readiness. The assignee is always the user the finding is about and cannot be configured.
 type PolicyOnCallReadinessV2 struct {
 	// Enforcement advisory reports only; blocking also prevents users saving non-compliant notification rules. Defaults to advisory.
 	Enforcement *PolicyOnCallReadinessV2Enforcement `json:"enforcement,omitempty"`
-	HighUrgency *[]PolicyReadinessRuleV2            `json:"high_urgency,omitempty"`
-	LowUrgency  *[]PolicyReadinessRuleV2            `json:"low_urgency,omitempty"`
+
+	// HighInterruptionLevel The high interruption level rules the policy requires.
+	HighInterruptionLevel []PolicyReadinessRuleV2 `json:"high_interruption_level"`
+
+	// HighUrgency Deprecated: use high_interruption_level, which always has the same value.
+	HighUrgency *[]PolicyReadinessRuleV2 `json:"high_urgency,omitempty"`
+
+	// LowInterruptionLevel The low interruption level rules the policy requires.
+	LowInterruptionLevel []PolicyReadinessRuleV2 `json:"low_interruption_level"`
+
+	// LowUrgency Deprecated: use low_interruption_level, which always has the same value.
+	LowUrgency *[]PolicyReadinessRuleV2 `json:"low_urgency,omitempty"`
 }
 
 // PolicyOnCallReadinessV2Enforcement advisory reports only; blocking also prevents users saving non-compliant notification rules. Defaults to advisory.
@@ -19653,21 +20349,6 @@ type PostmortemDocumentsUpdateStatusPayloadV1Status string
 // PostmortemDocumentsUpdateStatusResultV1 defines model for PostmortemDocumentsUpdateStatusResultV1.
 type PostmortemDocumentsUpdateStatusResultV1 struct {
 	PostmortemDocument PostmortemDocumentV1 `json:"postmortem_document"`
-}
-
-// RBACRoleV2 defines model for RBACRoleV2.
-type RBACRoleV2 struct {
-	// Description Description of the purpose for the RBAC role
-	Description *string `json:"description,omitempty"`
-
-	// Id Unique identifier of the RBAC role
-	Id string `json:"id"`
-
-	// Name Name of the RBAC role
-	Name string `json:"name"`
-
-	// Slug Unique human-readable slug for the RBAC role
-	Slug string `json:"slug"`
 }
 
 // RetrospectiveIncidentOptionsV2 defines model for RetrospectiveIncidentOptionsV2.
@@ -21530,6 +22211,69 @@ type StepProgressV2Status string
 // StepProgressV2WebhookDeliveryState Whether this step's delivery can be shown, for a webhook.send step. Absent for all other step types
 type StepProgressV2WebhookDeliveryState string
 
+// TeamGroupingPreferenceV3 A team's alert grouping preference, which takes priority over the default grouping of every alert route its alerts match
+type TeamGroupingPreferenceV3 struct {
+	// CreatedAt When this preference was created
+	CreatedAt time.Time `json:"created_at"`
+
+	// Default The fallback branch: how to group the alerts that no conditional branch matches
+	Default AlertGroupingDefaultBranchV3 `json:"default"`
+
+	// Id Unique identifier for this preference
+	Id string `json:"id"`
+
+	// TeamId The catalog entry ID of the team this preference belongs to
+	TeamId string `json:"team_id"`
+
+	// UpdatedAt When this preference was last updated
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// Version The current version number, incremented on each update
+	Version int64 `json:"version"`
+}
+
+// TeamGroupingPreferencesCreatePayloadV3 defines model for TeamGroupingPreferencesCreatePayloadV3.
+type TeamGroupingPreferencesCreatePayloadV3 struct {
+	// Default The fallback branch: how to group the alerts that no conditional branch matches
+	Default AlertGroupingDefaultBranchV3 `json:"default"`
+
+	// TeamId The catalog entry ID of the team this preference belongs to
+	TeamId string `json:"team_id"`
+}
+
+// TeamGroupingPreferencesCreateResultV3 defines model for TeamGroupingPreferencesCreateResultV3.
+type TeamGroupingPreferencesCreateResultV3 struct {
+	// TeamGroupingPreference A team's alert grouping preference, which takes priority over the default grouping of every alert route its alerts match
+	TeamGroupingPreference TeamGroupingPreferenceV3 `json:"team_grouping_preference"`
+}
+
+// TeamGroupingPreferencesListResultV3 defines model for TeamGroupingPreferencesListResultV3.
+type TeamGroupingPreferencesListResultV3 struct {
+	PaginationMeta          PaginationMetaResultV3     `json:"pagination_meta"`
+	TeamGroupingPreferences []TeamGroupingPreferenceV3 `json:"team_grouping_preferences"`
+}
+
+// TeamGroupingPreferencesShowResultV3 defines model for TeamGroupingPreferencesShowResultV3.
+type TeamGroupingPreferencesShowResultV3 struct {
+	// TeamGroupingPreference A team's alert grouping preference, which takes priority over the default grouping of every alert route its alerts match
+	TeamGroupingPreference TeamGroupingPreferenceV3 `json:"team_grouping_preference"`
+}
+
+// TeamGroupingPreferencesUpdatePayloadV3 defines model for TeamGroupingPreferencesUpdatePayloadV3.
+type TeamGroupingPreferencesUpdatePayloadV3 struct {
+	// Default The fallback branch: how to group the alerts that no conditional branch matches
+	Default AlertGroupingDefaultBranchV3 `json:"default"`
+
+	// Version The version this update will create. It must be one more than the preference's latest version, otherwise the update is rejected - guarding against concurrent edits.
+	Version int64 `json:"version"`
+}
+
+// TeamGroupingPreferencesUpdateResultV3 defines model for TeamGroupingPreferencesUpdateResultV3.
+type TeamGroupingPreferencesUpdateResultV3 struct {
+	// TeamGroupingPreference A team's alert grouping preference, which takes priority over the default grouping of every alert route its alerts match
+	TeamGroupingPreference TeamGroupingPreferenceV3 `json:"team_grouping_preference"`
+}
+
 // TeamSlimV2 defines model for TeamSlimV2.
 type TeamSlimV2 struct {
 	// Id Unique ID of the team
@@ -21734,8 +22478,16 @@ type UserV3 struct {
 
 // UserWithRolesV2 defines model for UserWithRolesV2.
 type UserWithRolesV2 struct {
-	BaseRole    RBACRoleV2   `json:"base_role"`
-	CustomRoles []RBACRoleV2 `json:"custom_roles"`
+	// BaseRole An access group is a named group of users. Access grants give a group its
+	// privileges, and every member of the group gets them.
+	//
+	// Every organisation has base groups (Owner, Admin and Standard), which can be listed and
+	// granted privileges but not changed or deleted. Membership is managed in the dashboard or
+	// through SCIM, not through this API.
+	BaseRole AccessGroupV2 `json:"base_role"`
+
+	// CustomRoles The custom access groups the user is in
+	CustomRoles []AccessGroupV2 `json:"custom_roles"`
 
 	// Email Email address of the user.
 	Email *string `json:"email,omitempty"`
@@ -22729,8 +23481,8 @@ type EscalationPathTemplatesV2ListParams struct {
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 }
 
-// EscalationsV2ListPathsParams defines parameters for EscalationsV2ListPaths.
-type EscalationsV2ListPathsParams struct {
+// EscalationPathsV2ListParams defines parameters for EscalationPathsV2List.
+type EscalationPathsV2ListParams struct {
 	// PageSize Integer number of records to return
 	PageSize *int64 `form:"page_size,omitempty" json:"page_size,omitempty"`
 
@@ -23212,6 +23964,24 @@ type ActionsV3ListParams struct {
 // ActionsV3ListParamsIncidentMode defines parameters for ActionsV3List.
 type ActionsV3ListParamsIncidentMode string
 
+// AlertGroupingPreferencesV3ListParams defines parameters for AlertGroupingPreferencesV3List.
+type AlertGroupingPreferencesV3ListParams struct {
+	// PageSize Number of preferences to return per page
+	PageSize *int64 `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// After The ID of the last preference on the previous page
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Kind Return only preferences of this kind
+	Kind *AlertGroupingPreferencesV3ListParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
+
+	// TeamId Return only this team's preference
+	TeamId *string `form:"team_id,omitempty" json:"team_id,omitempty"`
+}
+
+// AlertGroupingPreferencesV3ListParamsKind defines parameters for AlertGroupingPreferencesV3List.
+type AlertGroupingPreferencesV3ListParamsKind string
+
 // AlertRoutesV3ListParams defines parameters for AlertRoutesV3List.
 type AlertRoutesV3ListParams struct {
 	// PageSize Number of alert routes to return per page
@@ -23220,6 +23990,24 @@ type AlertRoutesV3ListParams struct {
 	// After The ID of the last alert route on the previous page
 	After *string `form:"after,omitempty" json:"after,omitempty"`
 }
+
+// AlertRulesV3ListParams defines parameters for AlertRulesV3List.
+type AlertRulesV3ListParams struct {
+	// PageSize Number of sets to return per page
+	PageSize *int64 `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// After The ID of the last set on the previous page
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Kind Return only sets of this kind
+	Kind *AlertRulesV3ListParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
+
+	// TeamId Return only this team's rules
+	TeamId *string `form:"team_id,omitempty" json:"team_id,omitempty"`
+}
+
+// AlertRulesV3ListParamsKind defines parameters for AlertRulesV3List.
+type AlertRulesV3ListParamsKind string
 
 // CatalogV3ListEntriesParams defines parameters for CatalogV3ListEntries.
 type CatalogV3ListEntriesParams struct {
@@ -23278,6 +24066,18 @@ type IncidentFormsV3ListParams struct {
 
 	// After An incident form's ID. This endpoint will return a list of forms after this ID in relation to the API response order.
 	After *string `form:"after,omitempty" json:"after,omitempty"`
+}
+
+// TeamGroupingPreferencesV3ListParams defines parameters for TeamGroupingPreferencesV3List.
+type TeamGroupingPreferencesV3ListParams struct {
+	// PageSize Number of preferences to return per page
+	PageSize *int64 `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// After The ID of the last preference on the previous page
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// TeamId Return only this team's preference
+	TeamId *string `form:"team_id,omitempty" json:"team_id,omitempty"`
 }
 
 // TeamsV3ListParams defines parameters for TeamsV3List.
@@ -23472,11 +24272,11 @@ type EscalationPathTemplatesV2CreateJSONRequestBody = EscalationPathTemplatesCre
 // EscalationPathTemplatesV2UpdateJSONRequestBody defines body for EscalationPathTemplatesV2Update for application/json ContentType.
 type EscalationPathTemplatesV2UpdateJSONRequestBody = EscalationPathTemplatesUpdatePayloadV2
 
-// EscalationsV2CreatePathJSONRequestBody defines body for EscalationsV2CreatePath for application/json ContentType.
-type EscalationsV2CreatePathJSONRequestBody = EscalationsCreatePathPayloadV2
+// EscalationPathsV2CreateJSONRequestBody defines body for EscalationPathsV2Create for application/json ContentType.
+type EscalationPathsV2CreateJSONRequestBody = EscalationPathsCreatePayloadV2
 
-// EscalationsV2UpdatePathJSONRequestBody defines body for EscalationsV2UpdatePath for application/json ContentType.
-type EscalationsV2UpdatePathJSONRequestBody = EscalationsUpdatePathPayloadV2
+// EscalationPathsV2UpdateJSONRequestBody defines body for EscalationPathsV2Update for application/json ContentType.
+type EscalationPathsV2UpdateJSONRequestBody = EscalationPathsUpdatePayloadV2
 
 // EscalationsV2CreateJSONRequestBody defines body for EscalationsV2Create for application/json ContentType.
 type EscalationsV2CreateJSONRequestBody = EscalationsCreatePayloadV2
@@ -23664,14 +24464,29 @@ type ActionsV3CreateJSONRequestBody = ActionsCreatePayloadV3
 // ActionsV3UpdateJSONRequestBody defines body for ActionsV3Update for application/json ContentType.
 type ActionsV3UpdateJSONRequestBody = ActionsUpdatePayloadV3
 
+// AlertGroupingPreferencesV3CreateJSONRequestBody defines body for AlertGroupingPreferencesV3Create for application/json ContentType.
+type AlertGroupingPreferencesV3CreateJSONRequestBody = AlertGroupingPreferencesCreatePayloadV3
+
+// AlertGroupingPreferencesV3UpdateJSONRequestBody defines body for AlertGroupingPreferencesV3Update for application/json ContentType.
+type AlertGroupingPreferencesV3UpdateJSONRequestBody = AlertGroupingPreferencesUpdatePayloadV3
+
 // AlertRoutesV3CreateJSONRequestBody defines body for AlertRoutesV3Create for application/json ContentType.
 type AlertRoutesV3CreateJSONRequestBody = AlertRoutesCreatePayloadV3
 
 // AlertRoutesV3UpdateJSONRequestBody defines body for AlertRoutesV3Update for application/json ContentType.
 type AlertRoutesV3UpdateJSONRequestBody = AlertRoutesUpdatePayloadV3
 
+// AlertRulesV3CreateJSONRequestBody defines body for AlertRulesV3Create for application/json ContentType.
+type AlertRulesV3CreateJSONRequestBody = AlertRulesCreatePayloadV3
+
+// AlertRulesV3UpdateJSONRequestBody defines body for AlertRulesV3Update for application/json ContentType.
+type AlertRulesV3UpdateJSONRequestBody = AlertRulesUpdatePayloadV3
+
 // CatalogV3CreateEntryJSONRequestBody defines body for CatalogV3CreateEntry for application/json ContentType.
 type CatalogV3CreateEntryJSONRequestBody = CatalogCreateEntryPayloadV3
+
+// CatalogV3BulkArchiveEntriesJSONRequestBody defines body for CatalogV3BulkArchiveEntries for application/json ContentType.
+type CatalogV3BulkArchiveEntriesJSONRequestBody = CatalogBulkArchiveEntriesPayloadV3
 
 // CatalogV3BulkUpdateEntriesJSONRequestBody defines body for CatalogV3BulkUpdateEntries for application/json ContentType.
 type CatalogV3BulkUpdateEntriesJSONRequestBody = CatalogBulkUpdateEntriesPayloadV3
@@ -23705,6 +24520,12 @@ type IncidentFormsV3CreateJSONRequestBody = IncidentFormsCreatePayloadV3
 
 // IncidentFormsV3UpdateJSONRequestBody defines body for IncidentFormsV3Update for application/json ContentType.
 type IncidentFormsV3UpdateJSONRequestBody = IncidentFormsUpdatePayloadV3
+
+// TeamGroupingPreferencesV3CreateJSONRequestBody defines body for TeamGroupingPreferencesV3Create for application/json ContentType.
+type TeamGroupingPreferencesV3CreateJSONRequestBody = TeamGroupingPreferencesCreatePayloadV3
+
+// TeamGroupingPreferencesV3UpdateJSONRequestBody defines body for TeamGroupingPreferencesV3Update for application/json ContentType.
+type TeamGroupingPreferencesV3UpdateJSONRequestBody = TeamGroupingPreferencesUpdatePayloadV3
 
 // RequestEditorFn  is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
@@ -24357,24 +25178,24 @@ type ClientInterface interface {
 
 	EscalationPathTemplatesV2Update(ctx context.Context, id string, body EscalationPathTemplatesV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// EscalationsV2ListPaths request
-	EscalationsV2ListPaths(ctx context.Context, params *EscalationsV2ListPathsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// EscalationPathsV2List request
+	EscalationPathsV2List(ctx context.Context, params *EscalationPathsV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// EscalationsV2CreatePathWithBody request with any body
-	EscalationsV2CreatePathWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// EscalationPathsV2CreateWithBody request with any body
+	EscalationPathsV2CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	EscalationsV2CreatePath(ctx context.Context, body EscalationsV2CreatePathJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EscalationPathsV2Create(ctx context.Context, body EscalationPathsV2CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// EscalationsV2DestroyPath request
-	EscalationsV2DestroyPath(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// EscalationPathsV2Destroy request
+	EscalationPathsV2Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// EscalationsV2ShowPath request
-	EscalationsV2ShowPath(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// EscalationPathsV2Show request
+	EscalationPathsV2Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// EscalationsV2UpdatePathWithBody request with any body
-	EscalationsV2UpdatePathWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// EscalationPathsV2UpdateWithBody request with any body
+	EscalationPathsV2UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	EscalationsV2UpdatePath(ctx context.Context, id string, body EscalationsV2UpdatePathJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EscalationPathsV2Update(ctx context.Context, id string, body EscalationPathsV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EscalationsV2List request
 	EscalationsV2List(ctx context.Context, params *EscalationsV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -24962,6 +25783,25 @@ type ClientInterface interface {
 
 	ActionsV3Update(ctx context.Context, id string, body ActionsV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AlertGroupingPreferencesV3List request
+	AlertGroupingPreferencesV3List(ctx context.Context, params *AlertGroupingPreferencesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AlertGroupingPreferencesV3CreateWithBody request with any body
+	AlertGroupingPreferencesV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	AlertGroupingPreferencesV3Create(ctx context.Context, body AlertGroupingPreferencesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AlertGroupingPreferencesV3Delete request
+	AlertGroupingPreferencesV3Delete(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AlertGroupingPreferencesV3Show request
+	AlertGroupingPreferencesV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AlertGroupingPreferencesV3UpdateWithBody request with any body
+	AlertGroupingPreferencesV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	AlertGroupingPreferencesV3Update(ctx context.Context, id string, body AlertGroupingPreferencesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AlertRoutesV3List request
 	AlertRoutesV3List(ctx context.Context, params *AlertRoutesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -24981,6 +25821,25 @@ type ClientInterface interface {
 
 	AlertRoutesV3Update(ctx context.Context, id string, body AlertRoutesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AlertRulesV3List request
+	AlertRulesV3List(ctx context.Context, params *AlertRulesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AlertRulesV3CreateWithBody request with any body
+	AlertRulesV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	AlertRulesV3Create(ctx context.Context, body AlertRulesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AlertRulesV3Delete request
+	AlertRulesV3Delete(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AlertRulesV3Show request
+	AlertRulesV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AlertRulesV3UpdateWithBody request with any body
+	AlertRulesV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	AlertRulesV3Update(ctx context.Context, id string, body AlertRulesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CatalogV3ListEntries request
 	CatalogV3ListEntries(ctx context.Context, params *CatalogV3ListEntriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -24988,6 +25847,11 @@ type ClientInterface interface {
 	CatalogV3CreateEntryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	CatalogV3CreateEntry(ctx context.Context, body CatalogV3CreateEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CatalogV3BulkArchiveEntriesWithBody request with any body
+	CatalogV3BulkArchiveEntriesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CatalogV3BulkArchiveEntries(ctx context.Context, body CatalogV3BulkArchiveEntriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CatalogV3BulkUpdateEntriesWithBody request with any body
 	CatalogV3BulkUpdateEntriesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -25079,6 +25943,25 @@ type ClientInterface interface {
 	IncidentFormsV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	IncidentFormsV3Update(ctx context.Context, id string, body IncidentFormsV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamGroupingPreferencesV3List request
+	TeamGroupingPreferencesV3List(ctx context.Context, params *TeamGroupingPreferencesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamGroupingPreferencesV3CreateWithBody request with any body
+	TeamGroupingPreferencesV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	TeamGroupingPreferencesV3Create(ctx context.Context, body TeamGroupingPreferencesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamGroupingPreferencesV3Delete request
+	TeamGroupingPreferencesV3Delete(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamGroupingPreferencesV3Show request
+	TeamGroupingPreferencesV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamGroupingPreferencesV3UpdateWithBody request with any body
+	TeamGroupingPreferencesV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	TeamGroupingPreferencesV3Update(ctx context.Context, id string, body TeamGroupingPreferencesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TeamsV3List request
 	TeamsV3List(ctx context.Context, params *TeamsV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -27731,8 +28614,8 @@ func (c *Client) EscalationPathTemplatesV2Update(ctx context.Context, id string,
 	return c.Client.Do(req)
 }
 
-func (c *Client) EscalationsV2ListPaths(ctx context.Context, params *EscalationsV2ListPathsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := newEscalationsV2ListPathsRequest(c.Server, params)
+func (c *Client) EscalationPathsV2List(ctx context.Context, params *EscalationPathsV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV2ListRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -27743,8 +28626,8 @@ func (c *Client) EscalationsV2ListPaths(ctx context.Context, params *Escalations
 	return c.Client.Do(req)
 }
 
-func (c *Client) EscalationsV2CreatePathWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := newEscalationsV2CreatePathRequestWithBody(c.Server, contentType, body)
+func (c *Client) EscalationPathsV2CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV2CreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -27755,8 +28638,8 @@ func (c *Client) EscalationsV2CreatePathWithBody(ctx context.Context, contentTyp
 	return c.Client.Do(req)
 }
 
-func (c *Client) EscalationsV2CreatePath(ctx context.Context, body EscalationsV2CreatePathJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := newEscalationsV2CreatePathRequest(c.Server, body)
+func (c *Client) EscalationPathsV2Create(ctx context.Context, body EscalationPathsV2CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV2CreateRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -27767,8 +28650,8 @@ func (c *Client) EscalationsV2CreatePath(ctx context.Context, body EscalationsV2
 	return c.Client.Do(req)
 }
 
-func (c *Client) EscalationsV2DestroyPath(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := newEscalationsV2DestroyPathRequest(c.Server, id)
+func (c *Client) EscalationPathsV2Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV2DestroyRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -27779,8 +28662,8 @@ func (c *Client) EscalationsV2DestroyPath(ctx context.Context, id string, reqEdi
 	return c.Client.Do(req)
 }
 
-func (c *Client) EscalationsV2ShowPath(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := newEscalationsV2ShowPathRequest(c.Server, id)
+func (c *Client) EscalationPathsV2Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV2ShowRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -27791,8 +28674,8 @@ func (c *Client) EscalationsV2ShowPath(ctx context.Context, id string, reqEditor
 	return c.Client.Do(req)
 }
 
-func (c *Client) EscalationsV2UpdatePathWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := newEscalationsV2UpdatePathRequestWithBody(c.Server, id, contentType, body)
+func (c *Client) EscalationPathsV2UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV2UpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -27803,8 +28686,8 @@ func (c *Client) EscalationsV2UpdatePathWithBody(ctx context.Context, id string,
 	return c.Client.Do(req)
 }
 
-func (c *Client) EscalationsV2UpdatePath(ctx context.Context, id string, body EscalationsV2UpdatePathJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := newEscalationsV2UpdatePathRequest(c.Server, id, body)
+func (c *Client) EscalationPathsV2Update(ctx context.Context, id string, body EscalationPathsV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV2UpdateRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -30425,6 +31308,90 @@ func (c *Client) ActionsV3Update(ctx context.Context, id string, body ActionsV3U
 	return c.Client.Do(req)
 }
 
+func (c *Client) AlertGroupingPreferencesV3List(ctx context.Context, params *AlertGroupingPreferencesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertGroupingPreferencesV3ListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) AlertGroupingPreferencesV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertGroupingPreferencesV3CreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) AlertGroupingPreferencesV3Create(ctx context.Context, body AlertGroupingPreferencesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertGroupingPreferencesV3CreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) AlertGroupingPreferencesV3Delete(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertGroupingPreferencesV3DeleteRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) AlertGroupingPreferencesV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertGroupingPreferencesV3ShowRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) AlertGroupingPreferencesV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertGroupingPreferencesV3UpdateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) AlertGroupingPreferencesV3Update(ctx context.Context, id string, body AlertGroupingPreferencesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertGroupingPreferencesV3UpdateRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) AlertRoutesV3List(ctx context.Context, params *AlertRoutesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newAlertRoutesV3ListRequest(c.Server, params)
 	if err != nil {
@@ -30509,6 +31476,90 @@ func (c *Client) AlertRoutesV3Update(ctx context.Context, id string, body AlertR
 	return c.Client.Do(req)
 }
 
+func (c *Client) AlertRulesV3List(ctx context.Context, params *AlertRulesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertRulesV3ListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) AlertRulesV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertRulesV3CreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) AlertRulesV3Create(ctx context.Context, body AlertRulesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertRulesV3CreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) AlertRulesV3Delete(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertRulesV3DeleteRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) AlertRulesV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertRulesV3ShowRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) AlertRulesV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertRulesV3UpdateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) AlertRulesV3Update(ctx context.Context, id string, body AlertRulesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newAlertRulesV3UpdateRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) CatalogV3ListEntries(ctx context.Context, params *CatalogV3ListEntriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCatalogV3ListEntriesRequest(c.Server, params)
 	if err != nil {
@@ -30535,6 +31586,30 @@ func (c *Client) CatalogV3CreateEntryWithBody(ctx context.Context, contentType s
 
 func (c *Client) CatalogV3CreateEntry(ctx context.Context, body CatalogV3CreateEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCatalogV3CreateEntryRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CatalogV3BulkArchiveEntriesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCatalogV3BulkArchiveEntriesRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CatalogV3BulkArchiveEntries(ctx context.Context, body CatalogV3BulkArchiveEntriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCatalogV3BulkArchiveEntriesRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -30943,6 +32018,90 @@ func (c *Client) IncidentFormsV3UpdateWithBody(ctx context.Context, id string, c
 
 func (c *Client) IncidentFormsV3Update(ctx context.Context, id string, body IncidentFormsV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newIncidentFormsV3UpdateRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) TeamGroupingPreferencesV3List(ctx context.Context, params *TeamGroupingPreferencesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newTeamGroupingPreferencesV3ListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) TeamGroupingPreferencesV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newTeamGroupingPreferencesV3CreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) TeamGroupingPreferencesV3Create(ctx context.Context, body TeamGroupingPreferencesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newTeamGroupingPreferencesV3CreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) TeamGroupingPreferencesV3Delete(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newTeamGroupingPreferencesV3DeleteRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) TeamGroupingPreferencesV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newTeamGroupingPreferencesV3ShowRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) TeamGroupingPreferencesV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newTeamGroupingPreferencesV3UpdateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) TeamGroupingPreferencesV3Update(ctx context.Context, id string, body TeamGroupingPreferencesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newTeamGroupingPreferencesV3UpdateRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -37802,8 +38961,8 @@ func newEscalationPathTemplatesV2UpdateRequestWithBody(server string, id string,
 	return req, nil
 }
 
-// NewEscalationsV2ListPathsRequest generates requests for EscalationsV2ListPaths
-func newEscalationsV2ListPathsRequest(server string, params *EscalationsV2ListPathsParams) (*http.Request, error) {
+// NewEscalationPathsV2ListRequest generates requests for EscalationPathsV2List
+func newEscalationPathsV2ListRequest(server string, params *EscalationPathsV2ListParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -37867,19 +39026,19 @@ func newEscalationsV2ListPathsRequest(server string, params *EscalationsV2ListPa
 	return req, nil
 }
 
-// NewEscalationsV2CreatePathRequest calls the generic EscalationsV2CreatePath builder with application/json body
-func newEscalationsV2CreatePathRequest(server string, body EscalationsV2CreatePathJSONRequestBody) (*http.Request, error) {
+// NewEscalationPathsV2CreateRequest calls the generic EscalationPathsV2Create builder with application/json body
+func newEscalationPathsV2CreateRequest(server string, body EscalationPathsV2CreateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return newEscalationsV2CreatePathRequestWithBody(server, "application/json", bodyReader)
+	return newEscalationPathsV2CreateRequestWithBody(server, "application/json", bodyReader)
 }
 
-// NewEscalationsV2CreatePathRequestWithBody generates requests for EscalationsV2CreatePath with any type of body
-func newEscalationsV2CreatePathRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+// NewEscalationPathsV2CreateRequestWithBody generates requests for EscalationPathsV2Create with any type of body
+func newEscalationPathsV2CreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -37907,8 +39066,8 @@ func newEscalationsV2CreatePathRequestWithBody(server string, contentType string
 	return req, nil
 }
 
-// NewEscalationsV2DestroyPathRequest generates requests for EscalationsV2DestroyPath
-func newEscalationsV2DestroyPathRequest(server string, id string) (*http.Request, error) {
+// NewEscalationPathsV2DestroyRequest generates requests for EscalationPathsV2Destroy
+func newEscalationPathsV2DestroyRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -37941,8 +39100,8 @@ func newEscalationsV2DestroyPathRequest(server string, id string) (*http.Request
 	return req, nil
 }
 
-// NewEscalationsV2ShowPathRequest generates requests for EscalationsV2ShowPath
-func newEscalationsV2ShowPathRequest(server string, id string) (*http.Request, error) {
+// NewEscalationPathsV2ShowRequest generates requests for EscalationPathsV2Show
+func newEscalationPathsV2ShowRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -37975,19 +39134,19 @@ func newEscalationsV2ShowPathRequest(server string, id string) (*http.Request, e
 	return req, nil
 }
 
-// NewEscalationsV2UpdatePathRequest calls the generic EscalationsV2UpdatePath builder with application/json body
-func newEscalationsV2UpdatePathRequest(server string, id string, body EscalationsV2UpdatePathJSONRequestBody) (*http.Request, error) {
+// NewEscalationPathsV2UpdateRequest calls the generic EscalationPathsV2Update builder with application/json body
+func newEscalationPathsV2UpdateRequest(server string, id string, body EscalationPathsV2UpdateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return newEscalationsV2UpdatePathRequestWithBody(server, id, "application/json", bodyReader)
+	return newEscalationPathsV2UpdateRequestWithBody(server, id, "application/json", bodyReader)
 }
 
-// NewEscalationsV2UpdatePathRequestWithBody generates requests for EscalationsV2UpdatePath with any type of body
-func newEscalationsV2UpdatePathRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+// NewEscalationPathsV2UpdateRequestWithBody generates requests for EscalationPathsV2Update with any type of body
+func newEscalationPathsV2UpdateRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -45845,6 +47004,258 @@ func newActionsV3UpdateRequestWithBody(server string, id string, contentType str
 	return req, nil
 }
 
+// NewAlertGroupingPreferencesV3ListRequest generates requests for AlertGroupingPreferencesV3List
+func newAlertGroupingPreferencesV3ListRequest(server string, params *AlertGroupingPreferencesV3ListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/alert_grouping_preferences")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.After != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Kind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "kind", *params.Kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "team_id", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAlertGroupingPreferencesV3CreateRequest calls the generic AlertGroupingPreferencesV3Create builder with application/json body
+func newAlertGroupingPreferencesV3CreateRequest(server string, body AlertGroupingPreferencesV3CreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newAlertGroupingPreferencesV3CreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAlertGroupingPreferencesV3CreateRequestWithBody generates requests for AlertGroupingPreferencesV3Create with any type of body
+func newAlertGroupingPreferencesV3CreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/alert_grouping_preferences")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAlertGroupingPreferencesV3DeleteRequest generates requests for AlertGroupingPreferencesV3Delete
+func newAlertGroupingPreferencesV3DeleteRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/alert_grouping_preferences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAlertGroupingPreferencesV3ShowRequest generates requests for AlertGroupingPreferencesV3Show
+func newAlertGroupingPreferencesV3ShowRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/alert_grouping_preferences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAlertGroupingPreferencesV3UpdateRequest calls the generic AlertGroupingPreferencesV3Update builder with application/json body
+func newAlertGroupingPreferencesV3UpdateRequest(server string, id string, body AlertGroupingPreferencesV3UpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newAlertGroupingPreferencesV3UpdateRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewAlertGroupingPreferencesV3UpdateRequestWithBody generates requests for AlertGroupingPreferencesV3Update with any type of body
+func newAlertGroupingPreferencesV3UpdateRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/alert_grouping_preferences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewAlertRoutesV3ListRequest generates requests for AlertRoutesV3List
 func newAlertRoutesV3ListRequest(server string, params *AlertRoutesV3ListParams) (*http.Request, error) {
 	var err error
@@ -46065,6 +47476,258 @@ func newAlertRoutesV3UpdateRequestWithBody(server string, id string, contentType
 	return req, nil
 }
 
+// NewAlertRulesV3ListRequest generates requests for AlertRulesV3List
+func newAlertRulesV3ListRequest(server string, params *AlertRulesV3ListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/alert_rules")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.After != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Kind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "kind", *params.Kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "team_id", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAlertRulesV3CreateRequest calls the generic AlertRulesV3Create builder with application/json body
+func newAlertRulesV3CreateRequest(server string, body AlertRulesV3CreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newAlertRulesV3CreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAlertRulesV3CreateRequestWithBody generates requests for AlertRulesV3Create with any type of body
+func newAlertRulesV3CreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/alert_rules")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAlertRulesV3DeleteRequest generates requests for AlertRulesV3Delete
+func newAlertRulesV3DeleteRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/alert_rules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAlertRulesV3ShowRequest generates requests for AlertRulesV3Show
+func newAlertRulesV3ShowRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/alert_rules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAlertRulesV3UpdateRequest calls the generic AlertRulesV3Update builder with application/json body
+func newAlertRulesV3UpdateRequest(server string, id string, body AlertRulesV3UpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newAlertRulesV3UpdateRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewAlertRulesV3UpdateRequestWithBody generates requests for AlertRulesV3Update with any type of body
+func newAlertRulesV3UpdateRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/alert_rules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewCatalogV3ListEntriesRequest generates requests for CatalogV3ListEntries
 func newCatalogV3ListEntriesRequest(server string, params *CatalogV3ListEntriesParams) (*http.Request, error) {
 	var err error
@@ -46175,6 +47838,46 @@ func newCatalogV3CreateEntryRequestWithBody(server string, contentType string, b
 	}
 
 	operationPath := fmt.Sprintf("/v3/catalog_entries")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCatalogV3BulkArchiveEntriesRequest calls the generic CatalogV3BulkArchiveEntries builder with application/json body
+func newCatalogV3BulkArchiveEntriesRequest(server string, body CatalogV3BulkArchiveEntriesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newCatalogV3BulkArchiveEntriesRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCatalogV3BulkArchiveEntriesRequestWithBody generates requests for CatalogV3BulkArchiveEntries with any type of body
+func newCatalogV3BulkArchiveEntriesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/catalog_entries/actions/bulk_archive")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -47234,6 +48937,242 @@ func newIncidentFormsV3UpdateRequestWithBody(server string, id string, contentTy
 	return req, nil
 }
 
+// NewTeamGroupingPreferencesV3ListRequest generates requests for TeamGroupingPreferencesV3List
+func newTeamGroupingPreferencesV3ListRequest(server string, params *TeamGroupingPreferencesV3ListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/team_grouping_preferences")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.After != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "team_id", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamGroupingPreferencesV3CreateRequest calls the generic TeamGroupingPreferencesV3Create builder with application/json body
+func newTeamGroupingPreferencesV3CreateRequest(server string, body TeamGroupingPreferencesV3CreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newTeamGroupingPreferencesV3CreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewTeamGroupingPreferencesV3CreateRequestWithBody generates requests for TeamGroupingPreferencesV3Create with any type of body
+func newTeamGroupingPreferencesV3CreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/team_grouping_preferences")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewTeamGroupingPreferencesV3DeleteRequest generates requests for TeamGroupingPreferencesV3Delete
+func newTeamGroupingPreferencesV3DeleteRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/team_grouping_preferences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamGroupingPreferencesV3ShowRequest generates requests for TeamGroupingPreferencesV3Show
+func newTeamGroupingPreferencesV3ShowRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/team_grouping_preferences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamGroupingPreferencesV3UpdateRequest calls the generic TeamGroupingPreferencesV3Update builder with application/json body
+func newTeamGroupingPreferencesV3UpdateRequest(server string, id string, body TeamGroupingPreferencesV3UpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newTeamGroupingPreferencesV3UpdateRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewTeamGroupingPreferencesV3UpdateRequestWithBody generates requests for TeamGroupingPreferencesV3Update with any type of body
+func newTeamGroupingPreferencesV3UpdateRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/team_grouping_preferences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewTeamsV3ListRequest generates requests for TeamsV3List
 func newTeamsV3ListRequest(server string, params *TeamsV3ListParams) (*http.Request, error) {
 	var err error
@@ -47954,24 +49893,24 @@ type ClientWithResponsesInterface interface {
 
 	EscalationPathTemplatesV2UpdateWithResponse(ctx context.Context, id string, body EscalationPathTemplatesV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV2UpdateResponse, error)
 
-	// EscalationsV2ListPathsWithResponse request
-	EscalationsV2ListPathsWithResponse(ctx context.Context, params *EscalationsV2ListPathsParams, reqEditors ...RequestEditorFn) (*EscalationsV2ListPathsResponse, error)
+	// EscalationPathsV2ListWithResponse request
+	EscalationPathsV2ListWithResponse(ctx context.Context, params *EscalationPathsV2ListParams, reqEditors ...RequestEditorFn) (*EscalationPathsV2ListResponse, error)
 
-	// EscalationsV2CreatePathWithBodyWithResponse request with any body
-	EscalationsV2CreatePathWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV2CreatePathResponse, error)
+	// EscalationPathsV2CreateWithBodyWithResponse request with any body
+	EscalationPathsV2CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathsV2CreateResponse, error)
 
-	EscalationsV2CreatePathWithResponse(ctx context.Context, body EscalationsV2CreatePathJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV2CreatePathResponse, error)
+	EscalationPathsV2CreateWithResponse(ctx context.Context, body EscalationPathsV2CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathsV2CreateResponse, error)
 
-	// EscalationsV2DestroyPathWithResponse request
-	EscalationsV2DestroyPathWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationsV2DestroyPathResponse, error)
+	// EscalationPathsV2DestroyWithResponse request
+	EscalationPathsV2DestroyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathsV2DestroyResponse, error)
 
-	// EscalationsV2ShowPathWithResponse request
-	EscalationsV2ShowPathWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationsV2ShowPathResponse, error)
+	// EscalationPathsV2ShowWithResponse request
+	EscalationPathsV2ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathsV2ShowResponse, error)
 
-	// EscalationsV2UpdatePathWithBodyWithResponse request with any body
-	EscalationsV2UpdatePathWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV2UpdatePathResponse, error)
+	// EscalationPathsV2UpdateWithBodyWithResponse request with any body
+	EscalationPathsV2UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathsV2UpdateResponse, error)
 
-	EscalationsV2UpdatePathWithResponse(ctx context.Context, id string, body EscalationsV2UpdatePathJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV2UpdatePathResponse, error)
+	EscalationPathsV2UpdateWithResponse(ctx context.Context, id string, body EscalationPathsV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathsV2UpdateResponse, error)
 
 	// EscalationsV2ListWithResponse request
 	EscalationsV2ListWithResponse(ctx context.Context, params *EscalationsV2ListParams, reqEditors ...RequestEditorFn) (*EscalationsV2ListResponse, error)
@@ -48559,6 +50498,25 @@ type ClientWithResponsesInterface interface {
 
 	ActionsV3UpdateWithResponse(ctx context.Context, id string, body ActionsV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionsV3UpdateResponse, error)
 
+	// AlertGroupingPreferencesV3ListWithResponse request
+	AlertGroupingPreferencesV3ListWithResponse(ctx context.Context, params *AlertGroupingPreferencesV3ListParams, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3ListResponse, error)
+
+	// AlertGroupingPreferencesV3CreateWithBodyWithResponse request with any body
+	AlertGroupingPreferencesV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3CreateResponse, error)
+
+	AlertGroupingPreferencesV3CreateWithResponse(ctx context.Context, body AlertGroupingPreferencesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3CreateResponse, error)
+
+	// AlertGroupingPreferencesV3DeleteWithResponse request
+	AlertGroupingPreferencesV3DeleteWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3DeleteResponse, error)
+
+	// AlertGroupingPreferencesV3ShowWithResponse request
+	AlertGroupingPreferencesV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3ShowResponse, error)
+
+	// AlertGroupingPreferencesV3UpdateWithBodyWithResponse request with any body
+	AlertGroupingPreferencesV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3UpdateResponse, error)
+
+	AlertGroupingPreferencesV3UpdateWithResponse(ctx context.Context, id string, body AlertGroupingPreferencesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3UpdateResponse, error)
+
 	// AlertRoutesV3ListWithResponse request
 	AlertRoutesV3ListWithResponse(ctx context.Context, params *AlertRoutesV3ListParams, reqEditors ...RequestEditorFn) (*AlertRoutesV3ListResponse, error)
 
@@ -48578,6 +50536,25 @@ type ClientWithResponsesInterface interface {
 
 	AlertRoutesV3UpdateWithResponse(ctx context.Context, id string, body AlertRoutesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AlertRoutesV3UpdateResponse, error)
 
+	// AlertRulesV3ListWithResponse request
+	AlertRulesV3ListWithResponse(ctx context.Context, params *AlertRulesV3ListParams, reqEditors ...RequestEditorFn) (*AlertRulesV3ListResponse, error)
+
+	// AlertRulesV3CreateWithBodyWithResponse request with any body
+	AlertRulesV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AlertRulesV3CreateResponse, error)
+
+	AlertRulesV3CreateWithResponse(ctx context.Context, body AlertRulesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*AlertRulesV3CreateResponse, error)
+
+	// AlertRulesV3DeleteWithResponse request
+	AlertRulesV3DeleteWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*AlertRulesV3DeleteResponse, error)
+
+	// AlertRulesV3ShowWithResponse request
+	AlertRulesV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*AlertRulesV3ShowResponse, error)
+
+	// AlertRulesV3UpdateWithBodyWithResponse request with any body
+	AlertRulesV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AlertRulesV3UpdateResponse, error)
+
+	AlertRulesV3UpdateWithResponse(ctx context.Context, id string, body AlertRulesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AlertRulesV3UpdateResponse, error)
+
 	// CatalogV3ListEntriesWithResponse request
 	CatalogV3ListEntriesWithResponse(ctx context.Context, params *CatalogV3ListEntriesParams, reqEditors ...RequestEditorFn) (*CatalogV3ListEntriesResponse, error)
 
@@ -48585,6 +50562,11 @@ type ClientWithResponsesInterface interface {
 	CatalogV3CreateEntryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CatalogV3CreateEntryResponse, error)
 
 	CatalogV3CreateEntryWithResponse(ctx context.Context, body CatalogV3CreateEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*CatalogV3CreateEntryResponse, error)
+
+	// CatalogV3BulkArchiveEntriesWithBodyWithResponse request with any body
+	CatalogV3BulkArchiveEntriesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CatalogV3BulkArchiveEntriesResponse, error)
+
+	CatalogV3BulkArchiveEntriesWithResponse(ctx context.Context, body CatalogV3BulkArchiveEntriesJSONRequestBody, reqEditors ...RequestEditorFn) (*CatalogV3BulkArchiveEntriesResponse, error)
 
 	// CatalogV3BulkUpdateEntriesWithBodyWithResponse request with any body
 	CatalogV3BulkUpdateEntriesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CatalogV3BulkUpdateEntriesResponse, error)
@@ -48676,6 +50658,25 @@ type ClientWithResponsesInterface interface {
 	IncidentFormsV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IncidentFormsV3UpdateResponse, error)
 
 	IncidentFormsV3UpdateWithResponse(ctx context.Context, id string, body IncidentFormsV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*IncidentFormsV3UpdateResponse, error)
+
+	// TeamGroupingPreferencesV3ListWithResponse request
+	TeamGroupingPreferencesV3ListWithResponse(ctx context.Context, params *TeamGroupingPreferencesV3ListParams, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3ListResponse, error)
+
+	// TeamGroupingPreferencesV3CreateWithBodyWithResponse request with any body
+	TeamGroupingPreferencesV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3CreateResponse, error)
+
+	TeamGroupingPreferencesV3CreateWithResponse(ctx context.Context, body TeamGroupingPreferencesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3CreateResponse, error)
+
+	// TeamGroupingPreferencesV3DeleteWithResponse request
+	TeamGroupingPreferencesV3DeleteWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3DeleteResponse, error)
+
+	// TeamGroupingPreferencesV3ShowWithResponse request
+	TeamGroupingPreferencesV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3ShowResponse, error)
+
+	// TeamGroupingPreferencesV3UpdateWithBodyWithResponse request with any body
+	TeamGroupingPreferencesV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3UpdateResponse, error)
+
+	TeamGroupingPreferencesV3UpdateWithResponse(ctx context.Context, id string, body TeamGroupingPreferencesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3UpdateResponse, error)
 
 	// TeamsV3ListWithResponse request
 	TeamsV3ListWithResponse(ctx context.Context, params *TeamsV3ListParams, reqEditors ...RequestEditorFn) (*TeamsV3ListResponse, error)
@@ -53978,10 +55979,10 @@ func (r EscalationPathTemplatesV2UpdateResponse) StatusCode() int {
 	return 0
 }
 
-type EscalationsV2ListPathsResponse struct {
+type EscalationPathsV2ListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *EscalationsListPathsResultV2
+	JSON200      *EscalationPathsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
 	JSON403      *ErrorResponse
@@ -53998,7 +55999,7 @@ type EscalationsV2ListPathsResponse struct {
 }
 
 // Status returns HTTPResponse.Status
-func (r EscalationsV2ListPathsResponse) Status() string {
+func (r EscalationPathsV2ListResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -54006,17 +56007,17 @@ func (r EscalationsV2ListPathsResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r EscalationsV2ListPathsResponse) StatusCode() int {
+func (r EscalationPathsV2ListResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
 	return 0
 }
 
-type EscalationsV2CreatePathResponse struct {
+type EscalationPathsV2CreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON201      *EscalationsCreatePathResultV2
+	JSON201      *EscalationPathsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
 	JSON403      *ErrorResponse
@@ -54033,7 +56034,7 @@ type EscalationsV2CreatePathResponse struct {
 }
 
 // Status returns HTTPResponse.Status
-func (r EscalationsV2CreatePathResponse) Status() string {
+func (r EscalationPathsV2CreateResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -54041,14 +56042,14 @@ func (r EscalationsV2CreatePathResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r EscalationsV2CreatePathResponse) StatusCode() int {
+func (r EscalationPathsV2CreateResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
 	return 0
 }
 
-type EscalationsV2DestroyPathResponse struct {
+type EscalationPathsV2DestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
@@ -54067,7 +56068,7 @@ type EscalationsV2DestroyPathResponse struct {
 }
 
 // Status returns HTTPResponse.Status
-func (r EscalationsV2DestroyPathResponse) Status() string {
+func (r EscalationPathsV2DestroyResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -54075,17 +56076,17 @@ func (r EscalationsV2DestroyPathResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r EscalationsV2DestroyPathResponse) StatusCode() int {
+func (r EscalationPathsV2DestroyResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
 	return 0
 }
 
-type EscalationsV2ShowPathResponse struct {
+type EscalationPathsV2ShowResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *EscalationsShowPathResultV2
+	JSON200      *EscalationPathsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
 	JSON403      *ErrorResponse
@@ -54102,7 +56103,7 @@ type EscalationsV2ShowPathResponse struct {
 }
 
 // Status returns HTTPResponse.Status
-func (r EscalationsV2ShowPathResponse) Status() string {
+func (r EscalationPathsV2ShowResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -54110,17 +56111,17 @@ func (r EscalationsV2ShowPathResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r EscalationsV2ShowPathResponse) StatusCode() int {
+func (r EscalationPathsV2ShowResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
 	return 0
 }
 
-type EscalationsV2UpdatePathResponse struct {
+type EscalationPathsV2UpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *EscalationsUpdatePathResultV2
+	JSON200      *EscalationPathsUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
 	JSON403      *ErrorResponse
@@ -54137,7 +56138,7 @@ type EscalationsV2UpdatePathResponse struct {
 }
 
 // Status returns HTTPResponse.Status
-func (r EscalationsV2UpdatePathResponse) Status() string {
+func (r EscalationPathsV2UpdateResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -54145,7 +56146,7 @@ func (r EscalationsV2UpdatePathResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r EscalationsV2UpdatePathResponse) StatusCode() int {
+func (r EscalationPathsV2UpdateResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -59516,6 +61517,180 @@ func (r ActionsV3UpdateResponse) StatusCode() int {
 	return 0
 }
 
+type AlertGroupingPreferencesV3ListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AlertGroupingPreferencesListResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r AlertGroupingPreferencesV3ListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AlertGroupingPreferencesV3ListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AlertGroupingPreferencesV3CreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *AlertGroupingPreferencesCreateResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r AlertGroupingPreferencesV3CreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AlertGroupingPreferencesV3CreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AlertGroupingPreferencesV3DeleteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r AlertGroupingPreferencesV3DeleteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AlertGroupingPreferencesV3DeleteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AlertGroupingPreferencesV3ShowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AlertGroupingPreferencesShowResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r AlertGroupingPreferencesV3ShowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AlertGroupingPreferencesV3ShowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AlertGroupingPreferencesV3UpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AlertGroupingPreferencesUpdateResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r AlertGroupingPreferencesV3UpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AlertGroupingPreferencesV3UpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type AlertRoutesV3ListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -59690,6 +61865,180 @@ func (r AlertRoutesV3UpdateResponse) StatusCode() int {
 	return 0
 }
 
+type AlertRulesV3ListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AlertRulesListResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r AlertRulesV3ListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AlertRulesV3ListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AlertRulesV3CreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *AlertRulesCreateResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r AlertRulesV3CreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AlertRulesV3CreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AlertRulesV3DeleteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r AlertRulesV3DeleteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AlertRulesV3DeleteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AlertRulesV3ShowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AlertRulesShowResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r AlertRulesV3ShowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AlertRulesV3ShowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AlertRulesV3UpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AlertRulesUpdateResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r AlertRulesV3UpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AlertRulesV3UpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type CatalogV3ListEntriesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -59754,6 +62103,40 @@ func (r CatalogV3CreateEntryResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r CatalogV3CreateEntryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CatalogV3BulkArchiveEntriesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CatalogV3BulkArchiveEntriesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CatalogV3BulkArchiveEntriesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -60554,6 +62937,180 @@ func (r IncidentFormsV3UpdateResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r IncidentFormsV3UpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type TeamGroupingPreferencesV3ListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *TeamGroupingPreferencesListResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamGroupingPreferencesV3ListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamGroupingPreferencesV3ListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type TeamGroupingPreferencesV3CreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *TeamGroupingPreferencesCreateResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamGroupingPreferencesV3CreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamGroupingPreferencesV3CreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type TeamGroupingPreferencesV3DeleteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamGroupingPreferencesV3DeleteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamGroupingPreferencesV3DeleteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type TeamGroupingPreferencesV3ShowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *TeamGroupingPreferencesShowResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamGroupingPreferencesV3ShowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamGroupingPreferencesV3ShowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type TeamGroupingPreferencesV3UpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *TeamGroupingPreferencesUpdateResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamGroupingPreferencesV3UpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamGroupingPreferencesV3UpdateResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -62606,65 +65163,65 @@ func (c *ClientWithResponses) EscalationPathTemplatesV2UpdateWithResponse(ctx co
 	return parseEscalationPathTemplatesV2UpdateResponse(rsp)
 }
 
-// EscalationsV2ListPathsWithResponse request returning *EscalationsV2ListPathsResponse
-func (c *ClientWithResponses) EscalationsV2ListPathsWithResponse(ctx context.Context, params *EscalationsV2ListPathsParams, reqEditors ...RequestEditorFn) (*EscalationsV2ListPathsResponse, error) {
-	rsp, err := c.EscalationsV2ListPaths(ctx, params, reqEditors...)
+// EscalationPathsV2ListWithResponse request returning *EscalationPathsV2ListResponse
+func (c *ClientWithResponses) EscalationPathsV2ListWithResponse(ctx context.Context, params *EscalationPathsV2ListParams, reqEditors ...RequestEditorFn) (*EscalationPathsV2ListResponse, error) {
+	rsp, err := c.EscalationPathsV2List(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return parseEscalationsV2ListPathsResponse(rsp)
+	return parseEscalationPathsV2ListResponse(rsp)
 }
 
-// EscalationsV2CreatePathWithBodyWithResponse request with arbitrary body returning *EscalationsV2CreatePathResponse
-func (c *ClientWithResponses) EscalationsV2CreatePathWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV2CreatePathResponse, error) {
-	rsp, err := c.EscalationsV2CreatePathWithBody(ctx, contentType, body, reqEditors...)
+// EscalationPathsV2CreateWithBodyWithResponse request with arbitrary body returning *EscalationPathsV2CreateResponse
+func (c *ClientWithResponses) EscalationPathsV2CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathsV2CreateResponse, error) {
+	rsp, err := c.EscalationPathsV2CreateWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return parseEscalationsV2CreatePathResponse(rsp)
+	return parseEscalationPathsV2CreateResponse(rsp)
 }
 
-func (c *ClientWithResponses) EscalationsV2CreatePathWithResponse(ctx context.Context, body EscalationsV2CreatePathJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV2CreatePathResponse, error) {
-	rsp, err := c.EscalationsV2CreatePath(ctx, body, reqEditors...)
+func (c *ClientWithResponses) EscalationPathsV2CreateWithResponse(ctx context.Context, body EscalationPathsV2CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathsV2CreateResponse, error) {
+	rsp, err := c.EscalationPathsV2Create(ctx, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return parseEscalationsV2CreatePathResponse(rsp)
+	return parseEscalationPathsV2CreateResponse(rsp)
 }
 
-// EscalationsV2DestroyPathWithResponse request returning *EscalationsV2DestroyPathResponse
-func (c *ClientWithResponses) EscalationsV2DestroyPathWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationsV2DestroyPathResponse, error) {
-	rsp, err := c.EscalationsV2DestroyPath(ctx, id, reqEditors...)
+// EscalationPathsV2DestroyWithResponse request returning *EscalationPathsV2DestroyResponse
+func (c *ClientWithResponses) EscalationPathsV2DestroyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathsV2DestroyResponse, error) {
+	rsp, err := c.EscalationPathsV2Destroy(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return parseEscalationsV2DestroyPathResponse(rsp)
+	return parseEscalationPathsV2DestroyResponse(rsp)
 }
 
-// EscalationsV2ShowPathWithResponse request returning *EscalationsV2ShowPathResponse
-func (c *ClientWithResponses) EscalationsV2ShowPathWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationsV2ShowPathResponse, error) {
-	rsp, err := c.EscalationsV2ShowPath(ctx, id, reqEditors...)
+// EscalationPathsV2ShowWithResponse request returning *EscalationPathsV2ShowResponse
+func (c *ClientWithResponses) EscalationPathsV2ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathsV2ShowResponse, error) {
+	rsp, err := c.EscalationPathsV2Show(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return parseEscalationsV2ShowPathResponse(rsp)
+	return parseEscalationPathsV2ShowResponse(rsp)
 }
 
-// EscalationsV2UpdatePathWithBodyWithResponse request with arbitrary body returning *EscalationsV2UpdatePathResponse
-func (c *ClientWithResponses) EscalationsV2UpdatePathWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV2UpdatePathResponse, error) {
-	rsp, err := c.EscalationsV2UpdatePathWithBody(ctx, id, contentType, body, reqEditors...)
+// EscalationPathsV2UpdateWithBodyWithResponse request with arbitrary body returning *EscalationPathsV2UpdateResponse
+func (c *ClientWithResponses) EscalationPathsV2UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathsV2UpdateResponse, error) {
+	rsp, err := c.EscalationPathsV2UpdateWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return parseEscalationsV2UpdatePathResponse(rsp)
+	return parseEscalationPathsV2UpdateResponse(rsp)
 }
 
-func (c *ClientWithResponses) EscalationsV2UpdatePathWithResponse(ctx context.Context, id string, body EscalationsV2UpdatePathJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV2UpdatePathResponse, error) {
-	rsp, err := c.EscalationsV2UpdatePath(ctx, id, body, reqEditors...)
+func (c *ClientWithResponses) EscalationPathsV2UpdateWithResponse(ctx context.Context, id string, body EscalationPathsV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathsV2UpdateResponse, error) {
+	rsp, err := c.EscalationPathsV2Update(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return parseEscalationsV2UpdatePathResponse(rsp)
+	return parseEscalationPathsV2UpdateResponse(rsp)
 }
 
 // EscalationsV2ListWithResponse request returning *EscalationsV2ListResponse
@@ -64573,6 +67130,67 @@ func (c *ClientWithResponses) ActionsV3UpdateWithResponse(ctx context.Context, i
 	return parseActionsV3UpdateResponse(rsp)
 }
 
+// AlertGroupingPreferencesV3ListWithResponse request returning *AlertGroupingPreferencesV3ListResponse
+func (c *ClientWithResponses) AlertGroupingPreferencesV3ListWithResponse(ctx context.Context, params *AlertGroupingPreferencesV3ListParams, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3ListResponse, error) {
+	rsp, err := c.AlertGroupingPreferencesV3List(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertGroupingPreferencesV3ListResponse(rsp)
+}
+
+// AlertGroupingPreferencesV3CreateWithBodyWithResponse request with arbitrary body returning *AlertGroupingPreferencesV3CreateResponse
+func (c *ClientWithResponses) AlertGroupingPreferencesV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3CreateResponse, error) {
+	rsp, err := c.AlertGroupingPreferencesV3CreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertGroupingPreferencesV3CreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) AlertGroupingPreferencesV3CreateWithResponse(ctx context.Context, body AlertGroupingPreferencesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3CreateResponse, error) {
+	rsp, err := c.AlertGroupingPreferencesV3Create(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertGroupingPreferencesV3CreateResponse(rsp)
+}
+
+// AlertGroupingPreferencesV3DeleteWithResponse request returning *AlertGroupingPreferencesV3DeleteResponse
+func (c *ClientWithResponses) AlertGroupingPreferencesV3DeleteWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3DeleteResponse, error) {
+	rsp, err := c.AlertGroupingPreferencesV3Delete(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertGroupingPreferencesV3DeleteResponse(rsp)
+}
+
+// AlertGroupingPreferencesV3ShowWithResponse request returning *AlertGroupingPreferencesV3ShowResponse
+func (c *ClientWithResponses) AlertGroupingPreferencesV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3ShowResponse, error) {
+	rsp, err := c.AlertGroupingPreferencesV3Show(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertGroupingPreferencesV3ShowResponse(rsp)
+}
+
+// AlertGroupingPreferencesV3UpdateWithBodyWithResponse request with arbitrary body returning *AlertGroupingPreferencesV3UpdateResponse
+func (c *ClientWithResponses) AlertGroupingPreferencesV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3UpdateResponse, error) {
+	rsp, err := c.AlertGroupingPreferencesV3UpdateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertGroupingPreferencesV3UpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) AlertGroupingPreferencesV3UpdateWithResponse(ctx context.Context, id string, body AlertGroupingPreferencesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AlertGroupingPreferencesV3UpdateResponse, error) {
+	rsp, err := c.AlertGroupingPreferencesV3Update(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertGroupingPreferencesV3UpdateResponse(rsp)
+}
+
 // AlertRoutesV3ListWithResponse request returning *AlertRoutesV3ListResponse
 func (c *ClientWithResponses) AlertRoutesV3ListWithResponse(ctx context.Context, params *AlertRoutesV3ListParams, reqEditors ...RequestEditorFn) (*AlertRoutesV3ListResponse, error) {
 	rsp, err := c.AlertRoutesV3List(ctx, params, reqEditors...)
@@ -64634,6 +67252,67 @@ func (c *ClientWithResponses) AlertRoutesV3UpdateWithResponse(ctx context.Contex
 	return parseAlertRoutesV3UpdateResponse(rsp)
 }
 
+// AlertRulesV3ListWithResponse request returning *AlertRulesV3ListResponse
+func (c *ClientWithResponses) AlertRulesV3ListWithResponse(ctx context.Context, params *AlertRulesV3ListParams, reqEditors ...RequestEditorFn) (*AlertRulesV3ListResponse, error) {
+	rsp, err := c.AlertRulesV3List(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertRulesV3ListResponse(rsp)
+}
+
+// AlertRulesV3CreateWithBodyWithResponse request with arbitrary body returning *AlertRulesV3CreateResponse
+func (c *ClientWithResponses) AlertRulesV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AlertRulesV3CreateResponse, error) {
+	rsp, err := c.AlertRulesV3CreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertRulesV3CreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) AlertRulesV3CreateWithResponse(ctx context.Context, body AlertRulesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*AlertRulesV3CreateResponse, error) {
+	rsp, err := c.AlertRulesV3Create(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertRulesV3CreateResponse(rsp)
+}
+
+// AlertRulesV3DeleteWithResponse request returning *AlertRulesV3DeleteResponse
+func (c *ClientWithResponses) AlertRulesV3DeleteWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*AlertRulesV3DeleteResponse, error) {
+	rsp, err := c.AlertRulesV3Delete(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertRulesV3DeleteResponse(rsp)
+}
+
+// AlertRulesV3ShowWithResponse request returning *AlertRulesV3ShowResponse
+func (c *ClientWithResponses) AlertRulesV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*AlertRulesV3ShowResponse, error) {
+	rsp, err := c.AlertRulesV3Show(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertRulesV3ShowResponse(rsp)
+}
+
+// AlertRulesV3UpdateWithBodyWithResponse request with arbitrary body returning *AlertRulesV3UpdateResponse
+func (c *ClientWithResponses) AlertRulesV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AlertRulesV3UpdateResponse, error) {
+	rsp, err := c.AlertRulesV3UpdateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertRulesV3UpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) AlertRulesV3UpdateWithResponse(ctx context.Context, id string, body AlertRulesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AlertRulesV3UpdateResponse, error) {
+	rsp, err := c.AlertRulesV3Update(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseAlertRulesV3UpdateResponse(rsp)
+}
+
 // CatalogV3ListEntriesWithResponse request returning *CatalogV3ListEntriesResponse
 func (c *ClientWithResponses) CatalogV3ListEntriesWithResponse(ctx context.Context, params *CatalogV3ListEntriesParams, reqEditors ...RequestEditorFn) (*CatalogV3ListEntriesResponse, error) {
 	rsp, err := c.CatalogV3ListEntries(ctx, params, reqEditors...)
@@ -64658,6 +67337,23 @@ func (c *ClientWithResponses) CatalogV3CreateEntryWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return parseCatalogV3CreateEntryResponse(rsp)
+}
+
+// CatalogV3BulkArchiveEntriesWithBodyWithResponse request with arbitrary body returning *CatalogV3BulkArchiveEntriesResponse
+func (c *ClientWithResponses) CatalogV3BulkArchiveEntriesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CatalogV3BulkArchiveEntriesResponse, error) {
+	rsp, err := c.CatalogV3BulkArchiveEntriesWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCatalogV3BulkArchiveEntriesResponse(rsp)
+}
+
+func (c *ClientWithResponses) CatalogV3BulkArchiveEntriesWithResponse(ctx context.Context, body CatalogV3BulkArchiveEntriesJSONRequestBody, reqEditors ...RequestEditorFn) (*CatalogV3BulkArchiveEntriesResponse, error) {
+	rsp, err := c.CatalogV3BulkArchiveEntries(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCatalogV3BulkArchiveEntriesResponse(rsp)
 }
 
 // CatalogV3BulkUpdateEntriesWithBodyWithResponse request with arbitrary body returning *CatalogV3BulkUpdateEntriesResponse
@@ -64953,6 +67649,67 @@ func (c *ClientWithResponses) IncidentFormsV3UpdateWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return parseIncidentFormsV3UpdateResponse(rsp)
+}
+
+// TeamGroupingPreferencesV3ListWithResponse request returning *TeamGroupingPreferencesV3ListResponse
+func (c *ClientWithResponses) TeamGroupingPreferencesV3ListWithResponse(ctx context.Context, params *TeamGroupingPreferencesV3ListParams, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3ListResponse, error) {
+	rsp, err := c.TeamGroupingPreferencesV3List(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseTeamGroupingPreferencesV3ListResponse(rsp)
+}
+
+// TeamGroupingPreferencesV3CreateWithBodyWithResponse request with arbitrary body returning *TeamGroupingPreferencesV3CreateResponse
+func (c *ClientWithResponses) TeamGroupingPreferencesV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3CreateResponse, error) {
+	rsp, err := c.TeamGroupingPreferencesV3CreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseTeamGroupingPreferencesV3CreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) TeamGroupingPreferencesV3CreateWithResponse(ctx context.Context, body TeamGroupingPreferencesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3CreateResponse, error) {
+	rsp, err := c.TeamGroupingPreferencesV3Create(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseTeamGroupingPreferencesV3CreateResponse(rsp)
+}
+
+// TeamGroupingPreferencesV3DeleteWithResponse request returning *TeamGroupingPreferencesV3DeleteResponse
+func (c *ClientWithResponses) TeamGroupingPreferencesV3DeleteWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3DeleteResponse, error) {
+	rsp, err := c.TeamGroupingPreferencesV3Delete(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseTeamGroupingPreferencesV3DeleteResponse(rsp)
+}
+
+// TeamGroupingPreferencesV3ShowWithResponse request returning *TeamGroupingPreferencesV3ShowResponse
+func (c *ClientWithResponses) TeamGroupingPreferencesV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3ShowResponse, error) {
+	rsp, err := c.TeamGroupingPreferencesV3Show(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseTeamGroupingPreferencesV3ShowResponse(rsp)
+}
+
+// TeamGroupingPreferencesV3UpdateWithBodyWithResponse request with arbitrary body returning *TeamGroupingPreferencesV3UpdateResponse
+func (c *ClientWithResponses) TeamGroupingPreferencesV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3UpdateResponse, error) {
+	rsp, err := c.TeamGroupingPreferencesV3UpdateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseTeamGroupingPreferencesV3UpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) TeamGroupingPreferencesV3UpdateWithResponse(ctx context.Context, id string, body TeamGroupingPreferencesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamGroupingPreferencesV3UpdateResponse, error) {
+	rsp, err := c.TeamGroupingPreferencesV3Update(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseTeamGroupingPreferencesV3UpdateResponse(rsp)
 }
 
 // TeamsV3ListWithResponse request returning *TeamsV3ListResponse
@@ -82575,22 +85332,22 @@ func parseEscalationPathTemplatesV2UpdateResponse(rsp *http.Response) (*Escalati
 	return response, nil
 }
 
-// ParseEscalationsV2ListPathsResponse parses an HTTP response from a EscalationsV2ListPathsWithResponse call
-func parseEscalationsV2ListPathsResponse(rsp *http.Response) (*EscalationsV2ListPathsResponse, error) {
+// ParseEscalationPathsV2ListResponse parses an HTTP response from a EscalationPathsV2ListWithResponse call
+func parseEscalationPathsV2ListResponse(rsp *http.Response) (*EscalationPathsV2ListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &EscalationsV2ListPathsResponse{
+	response := &EscalationPathsV2ListResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest EscalationsListPathsResultV2
+		var dest EscalationPathsListResultV2
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -82692,22 +85449,22 @@ func parseEscalationsV2ListPathsResponse(rsp *http.Response) (*EscalationsV2List
 	return response, nil
 }
 
-// ParseEscalationsV2CreatePathResponse parses an HTTP response from a EscalationsV2CreatePathWithResponse call
-func parseEscalationsV2CreatePathResponse(rsp *http.Response) (*EscalationsV2CreatePathResponse, error) {
+// ParseEscalationPathsV2CreateResponse parses an HTTP response from a EscalationPathsV2CreateWithResponse call
+func parseEscalationPathsV2CreateResponse(rsp *http.Response) (*EscalationPathsV2CreateResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &EscalationsV2CreatePathResponse{
+	response := &EscalationPathsV2CreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest EscalationsCreatePathResultV2
+		var dest EscalationPathsCreateResultV2
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -82809,15 +85566,15 @@ func parseEscalationsV2CreatePathResponse(rsp *http.Response) (*EscalationsV2Cre
 	return response, nil
 }
 
-// ParseEscalationsV2DestroyPathResponse parses an HTTP response from a EscalationsV2DestroyPathWithResponse call
-func parseEscalationsV2DestroyPathResponse(rsp *http.Response) (*EscalationsV2DestroyPathResponse, error) {
+// ParseEscalationPathsV2DestroyResponse parses an HTTP response from a EscalationPathsV2DestroyWithResponse call
+func parseEscalationPathsV2DestroyResponse(rsp *http.Response) (*EscalationPathsV2DestroyResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &EscalationsV2DestroyPathResponse{
+	response := &EscalationPathsV2DestroyResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -82919,22 +85676,22 @@ func parseEscalationsV2DestroyPathResponse(rsp *http.Response) (*EscalationsV2De
 	return response, nil
 }
 
-// ParseEscalationsV2ShowPathResponse parses an HTTP response from a EscalationsV2ShowPathWithResponse call
-func parseEscalationsV2ShowPathResponse(rsp *http.Response) (*EscalationsV2ShowPathResponse, error) {
+// ParseEscalationPathsV2ShowResponse parses an HTTP response from a EscalationPathsV2ShowWithResponse call
+func parseEscalationPathsV2ShowResponse(rsp *http.Response) (*EscalationPathsV2ShowResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &EscalationsV2ShowPathResponse{
+	response := &EscalationPathsV2ShowResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest EscalationsShowPathResultV2
+		var dest EscalationPathsShowResultV2
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -83036,22 +85793,22 @@ func parseEscalationsV2ShowPathResponse(rsp *http.Response) (*EscalationsV2ShowP
 	return response, nil
 }
 
-// ParseEscalationsV2UpdatePathResponse parses an HTTP response from a EscalationsV2UpdatePathWithResponse call
-func parseEscalationsV2UpdatePathResponse(rsp *http.Response) (*EscalationsV2UpdatePathResponse, error) {
+// ParseEscalationPathsV2UpdateResponse parses an HTTP response from a EscalationPathsV2UpdateWithResponse call
+func parseEscalationPathsV2UpdateResponse(rsp *http.Response) (*EscalationPathsV2UpdateResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &EscalationsV2UpdatePathResponse{
+	response := &EscalationPathsV2UpdateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest EscalationsUpdatePathResultV2
+		var dest EscalationPathsUpdateResultV2
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -100989,6 +103746,584 @@ func parseActionsV3UpdateResponse(rsp *http.Response) (*ActionsV3UpdateResponse,
 	return response, nil
 }
 
+// ParseAlertGroupingPreferencesV3ListResponse parses an HTTP response from a AlertGroupingPreferencesV3ListWithResponse call
+func parseAlertGroupingPreferencesV3ListResponse(rsp *http.Response) (*AlertGroupingPreferencesV3ListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AlertGroupingPreferencesV3ListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertGroupingPreferencesListResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAlertGroupingPreferencesV3CreateResponse parses an HTTP response from a AlertGroupingPreferencesV3CreateWithResponse call
+func parseAlertGroupingPreferencesV3CreateResponse(rsp *http.Response) (*AlertGroupingPreferencesV3CreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AlertGroupingPreferencesV3CreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AlertGroupingPreferencesCreateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAlertGroupingPreferencesV3DeleteResponse parses an HTTP response from a AlertGroupingPreferencesV3DeleteWithResponse call
+func parseAlertGroupingPreferencesV3DeleteResponse(rsp *http.Response) (*AlertGroupingPreferencesV3DeleteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AlertGroupingPreferencesV3DeleteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAlertGroupingPreferencesV3ShowResponse parses an HTTP response from a AlertGroupingPreferencesV3ShowWithResponse call
+func parseAlertGroupingPreferencesV3ShowResponse(rsp *http.Response) (*AlertGroupingPreferencesV3ShowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AlertGroupingPreferencesV3ShowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertGroupingPreferencesShowResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAlertGroupingPreferencesV3UpdateResponse parses an HTTP response from a AlertGroupingPreferencesV3UpdateWithResponse call
+func parseAlertGroupingPreferencesV3UpdateResponse(rsp *http.Response) (*AlertGroupingPreferencesV3UpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AlertGroupingPreferencesV3UpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertGroupingPreferencesUpdateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseAlertRoutesV3ListResponse parses an HTTP response from a AlertRoutesV3ListWithResponse call
 func parseAlertRoutesV3ListResponse(rsp *http.Response) (*AlertRoutesV3ListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -101567,6 +104902,584 @@ func parseAlertRoutesV3UpdateResponse(rsp *http.Response) (*AlertRoutesV3UpdateR
 	return response, nil
 }
 
+// ParseAlertRulesV3ListResponse parses an HTTP response from a AlertRulesV3ListWithResponse call
+func parseAlertRulesV3ListResponse(rsp *http.Response) (*AlertRulesV3ListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AlertRulesV3ListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRulesListResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAlertRulesV3CreateResponse parses an HTTP response from a AlertRulesV3CreateWithResponse call
+func parseAlertRulesV3CreateResponse(rsp *http.Response) (*AlertRulesV3CreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AlertRulesV3CreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AlertRulesCreateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAlertRulesV3DeleteResponse parses an HTTP response from a AlertRulesV3DeleteWithResponse call
+func parseAlertRulesV3DeleteResponse(rsp *http.Response) (*AlertRulesV3DeleteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AlertRulesV3DeleteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAlertRulesV3ShowResponse parses an HTTP response from a AlertRulesV3ShowWithResponse call
+func parseAlertRulesV3ShowResponse(rsp *http.Response) (*AlertRulesV3ShowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AlertRulesV3ShowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRulesShowResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAlertRulesV3UpdateResponse parses an HTTP response from a AlertRulesV3UpdateWithResponse call
+func parseAlertRulesV3UpdateResponse(rsp *http.Response) (*AlertRulesV3UpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AlertRulesV3UpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRulesUpdateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCatalogV3ListEntriesResponse parses an HTTP response from a CatalogV3ListEntriesWithResponse call
 func parseCatalogV3ListEntriesResponse(rsp *http.Response) (*CatalogV3ListEntriesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -101705,6 +105618,116 @@ func parseCatalogV3CreateEntryResponse(rsp *http.Response) (*CatalogV3CreateEntr
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCatalogV3BulkArchiveEntriesResponse parses an HTTP response from a CatalogV3BulkArchiveEntriesWithResponse call
+func parseCatalogV3BulkArchiveEntriesResponse(rsp *http.Response) (*CatalogV3BulkArchiveEntriesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CatalogV3BulkArchiveEntriesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -104356,6 +108379,584 @@ func parseIncidentFormsV3UpdateResponse(rsp *http.Response) (*IncidentFormsV3Upd
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest IncidentFormsUpdateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamGroupingPreferencesV3ListResponse parses an HTTP response from a TeamGroupingPreferencesV3ListWithResponse call
+func parseTeamGroupingPreferencesV3ListResponse(rsp *http.Response) (*TeamGroupingPreferencesV3ListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamGroupingPreferencesV3ListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamGroupingPreferencesListResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamGroupingPreferencesV3CreateResponse parses an HTTP response from a TeamGroupingPreferencesV3CreateWithResponse call
+func parseTeamGroupingPreferencesV3CreateResponse(rsp *http.Response) (*TeamGroupingPreferencesV3CreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamGroupingPreferencesV3CreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest TeamGroupingPreferencesCreateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamGroupingPreferencesV3DeleteResponse parses an HTTP response from a TeamGroupingPreferencesV3DeleteWithResponse call
+func parseTeamGroupingPreferencesV3DeleteResponse(rsp *http.Response) (*TeamGroupingPreferencesV3DeleteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamGroupingPreferencesV3DeleteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamGroupingPreferencesV3ShowResponse parses an HTTP response from a TeamGroupingPreferencesV3ShowWithResponse call
+func parseTeamGroupingPreferencesV3ShowResponse(rsp *http.Response) (*TeamGroupingPreferencesV3ShowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamGroupingPreferencesV3ShowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamGroupingPreferencesShowResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamGroupingPreferencesV3UpdateResponse parses an HTTP response from a TeamGroupingPreferencesV3UpdateWithResponse call
+func parseTeamGroupingPreferencesV3UpdateResponse(rsp *http.Response) (*TeamGroupingPreferencesV3UpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamGroupingPreferencesV3UpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamGroupingPreferencesUpdateResultV3
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
