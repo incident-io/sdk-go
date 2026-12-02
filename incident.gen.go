@@ -15843,9 +15843,9 @@ type EscalationPathsUpdateResultV2 struct {
 	EscalationPath EscalationPathV2 `json:"escalation_path"`
 }
 
-// EscalationPriorityV2 The priority associated with this escalation.
+// EscalationPriorityV2 The escalation urgency this escalation pages with. This used to be the alert priority.
 type EscalationPriorityV2 struct {
-	// Name The human readable label for this priority
+	// Name The name of the escalation urgency this escalation pages with
 	Name string `json:"name"`
 }
 
@@ -15890,7 +15890,7 @@ type EscalationV2 struct {
 	// Id Unique ID of the escalation
 	Id string `json:"id"`
 
-	// Priority The priority associated with this escalation.
+	// Priority The escalation urgency this escalation pages with. This used to be the alert priority.
 	Priority EscalationPriorityV2 `json:"priority"`
 
 	// RelatedAlerts Alerts related to this escalation

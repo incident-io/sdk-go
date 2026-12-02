@@ -90593,14 +90593,14 @@
         "type": "object"
       },
       "EscalationPriorityV2": {
-        "description": "The priority associated with this escalation.",
+        "description": "The escalation urgency this escalation pages with. This used to be the alert priority.",
         "example": {
-          "name": "P1"
+          "name": "High"
         },
         "properties": {
           "name": {
-            "description": "The human readable label for this priority",
-            "example": "P1",
+            "description": "The name of the escalation urgency this escalation pages with",
+            "example": "High",
             "type": "string"
           }
         },
@@ -90723,7 +90723,7 @@
           ],
           "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
           "priority": {
-            "name": "P1"
+            "name": "High"
           },
           "related_alerts": [
             {
@@ -90973,7 +90973,7 @@
             ],
             "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
             "priority": {
-              "name": "P1"
+              "name": "High"
             },
             "related_alerts": [
               {
@@ -91224,7 +91224,7 @@
             ],
             "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
             "priority": {
-              "name": "P1"
+              "name": "High"
             },
             "related_alerts": [
               {
@@ -91320,7 +91320,7 @@
               ],
               "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
               "priority": {
-                "name": "P1"
+                "name": "High"
               },
               "related_alerts": [
                 {
@@ -91411,7 +91411,7 @@
                 ],
                 "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
                 "priority": {
-                  "name": "P1"
+                  "name": "High"
                 },
                 "related_alerts": [
                   {
@@ -91559,7 +91559,7 @@
             ],
             "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
             "priority": {
-              "name": "P1"
+              "name": "High"
             },
             "related_alerts": [
               {
@@ -91682,7 +91682,7 @@
             ],
             "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
             "priority": {
-              "name": "P1"
+              "name": "High"
             },
             "related_alerts": [
               {
@@ -136531,7 +136531,7 @@
             ],
             "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
             "priority": {
-              "name": "P1"
+              "name": "High"
             },
             "related_alerts": [
               {
@@ -136695,7 +136695,7 @@
               ],
               "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
               "priority": {
-                "name": "P1"
+                "name": "High"
               },
               "related_alerts": [
                 {
@@ -184943,7 +184943,7 @@
                       ],
                       "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
                       "priority": {
-                        "name": "P1"
+                        "name": "High"
                       },
                       "related_alerts": [
                         {
@@ -185136,7 +185136,7 @@
         ]
       },
       "post": {
-        "description": "Create an escalation.\n\nAn escalation pages people, either according to an escalation path, or directly to\nspecific users. You must provide either an escalation_path_id OR user_ids, but not both.\n\nWhen escalating via an escalation path, the escalation will follow the configured path\nwith its levels and timeouts, using your default [alert\npriority](https://app.incident.io/~/settings/alerts/configuration/priorities).\n\nWhen escalating directly to users, they will receive a high-urgency\nnotification, based on their notification rules.\n\nThis endpoint is rate-limited to 60 requests per minute, since it is intended for\ninteractive use cases (for example someone clicking a \"escalate to team\" button\nin your internal developer platform). To escalate based on automated alerts, we\nrecommend sending events to an alert source instead.\n\nIf your API key's permissions are scoped to teams, you can only escalate via an\nescalation path that one of those teams owns. Escalating directly to user_ids\nneeds the permission at the account level, because an escalation aimed at a\nperson has no owning team.\n",
+        "description": "Create an escalation.\n\nAn escalation pages people, either according to an escalation path, or directly to\nspecific users. You must provide either an escalation_path_id OR user_ids, but not both.\n\nEach escalation pages at your default escalation urgency, and its priority field returns\nthat urgency's name.\n\nWhen escalating via an escalation path, the escalation will follow the configured path\nwith its levels and timeouts.\n\nWhen escalating directly to users, they're notified at that urgency's default\ninterruption level (high or low), based on their notification rules.\n\nThis endpoint is rate-limited to 60 requests per minute, since it is intended for\ninteractive use cases (for example someone clicking a \"escalate to team\" button\nin your internal developer platform). To escalate based on automated alerts, we\nrecommend sending events to an alert source instead.\n\nIf your API key's permissions are scoped to teams, you can only escalate via an\nescalation path that one of those teams owns. Escalating directly to user_ids\nneeds the permission at the account level, because an escalation aimed at a\nperson has no owning team.\n",
         "operationId": "Escalations V2#Create",
         "requestBody": {
           "content": {
@@ -185212,7 +185212,7 @@
                     ],
                     "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
                     "priority": {
-                      "name": "P1"
+                      "name": "High"
                     },
                     "related_alerts": [
                       {
@@ -185605,7 +185605,7 @@
     },
     "/v2/escalations/{escalation_id}/actions/reassign": {
       "post": {
-        "description": "Reassign an escalation to a different escalation path or set of users.\n\nUse this when a page reached the wrong people. Reassigning creates a new escalation\naimed at the targets you give, linked back to the original, and carries over the\noriginal's title, description, priority, incident and alert so the page stays attached\nto the same alert and acknowledgements keep grouping under it.\n\nYou must provide either an escalation_path_id OR user_ids, but not both. Both name\nincident.io escalation paths and users, so an escalation cannot be reassigned to an\nexternal escalator such as PagerDuty or Opsgenie.\n\nBy default the original escalation is resolved, so the first targets stop being paged.\nPass resolve_original=false to leave it running alongside the new one. Resolving the\noriginal additionally needs the \"escalations.respond\" permission, since it stops a page\nsomeone else may be responding to.\n\nAn escalation can only be reassigned once: calling this again for the same escalation\nis rejected. Retrying a request whose response you never saw is safe in the sense that\nmatters — a reassignment that already happened is never repeated, so nobody is paged\ntwice — but the retry is rejected rather than returning the escalation the first call\ncreated, so keep the ID from the original response.\n\nTo use this API, you will need an API key with the \"Create and manage escalations\"\npermission. The reassignment is attributed to the key; to attribute it to one of your\nusers instead, set the X-Incident-User header, which needs the\n\"api_keys.act_on_behalf_of_users\" scope and no team permissions on the key.\n\nIf your API key's permissions are scoped to teams, the escalation you're reassigning\nmust be owned by one of those teams, and you can only reassign via an escalation path\none of them owns. Reassigning directly to user_ids needs the permission at the account\nlevel, because an escalation aimed at a person has no owning team.",
+        "description": "Reassign an escalation to a different escalation path or set of users.\n\nUse this when a page reached the wrong people. Reassigning creates a new escalation\naimed at the targets you give, linked back to the original, and carries over the\noriginal's title, description, escalation urgency, incident and alert so the page stays attached\nto the same alert and acknowledgements keep grouping under it.\n\nYou must provide either an escalation_path_id OR user_ids, but not both. Both name\nincident.io escalation paths and users, so an escalation cannot be reassigned to an\nexternal escalator such as PagerDuty or Opsgenie.\n\nBy default the original escalation is resolved, so the first targets stop being paged.\nPass resolve_original=false to leave it running alongside the new one. Resolving the\noriginal additionally needs the \"escalations.respond\" permission, since it stops a page\nsomeone else may be responding to.\n\nAn escalation can only be reassigned once: calling this again for the same escalation\nis rejected. Retrying a request whose response you never saw is safe in the sense that\nmatters — a reassignment that already happened is never repeated, so nobody is paged\ntwice — but the retry is rejected rather than returning the escalation the first call\ncreated, so keep the ID from the original response.\n\nTo use this API, you will need an API key with the \"Create and manage escalations\"\npermission. The reassignment is attributed to the key; to attribute it to one of your\nusers instead, set the X-Incident-User header, which needs the\n\"api_keys.act_on_behalf_of_users\" scope and no team permissions on the key.\n\nIf your API key's permissions are scoped to teams, the escalation you're reassigning\nmust be owned by one of those teams, and you can only reassign via an escalation path\none of them owns. Reassigning directly to user_ids needs the permission at the account\nlevel, because an escalation aimed at a person has no owning team.",
         "operationId": "Escalations V2#ReassignEscalation",
         "parameters": [
           {
@@ -185694,7 +185694,7 @@
                     ],
                     "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
                     "priority": {
-                      "name": "P1"
+                      "name": "High"
                     },
                     "related_alerts": [
                       {
@@ -186138,7 +186138,7 @@
                     ],
                     "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
                     "priority": {
-                      "name": "P1"
+                      "name": "High"
                     },
                     "related_alerts": [
                       {
@@ -265368,7 +265368,7 @@
                     ],
                     "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
                     "priority": {
-                      "name": "P1"
+                      "name": "High"
                     },
                     "related_alerts": [
                       {
@@ -265496,7 +265496,7 @@
                       ],
                       "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
                       "priority": {
-                        "name": "P1"
+                        "name": "High"
                       },
                       "related_alerts": [
                         {
