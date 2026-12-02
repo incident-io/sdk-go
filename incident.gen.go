@@ -56,6 +56,7 @@ const (
 	APIKeyRoleV1NamePostIncidentFlowOptOut              APIKeyRoleV1Name = "post_incident_flow_opt_out"
 	APIKeyRoleV1NamePostmortemsManage                   APIKeyRoleV1Name = "postmortems_manage"
 	APIKeyRoleV1NamePrivateEscalationWorkflowsEditor    APIKeyRoleV1Name = "private_escalation_workflows_editor"
+	APIKeyRoleV1NamePrivatePoliciesEditor               APIKeyRoleV1Name = "private_policies_editor"
 	APIKeyRoleV1NamePrivateWorkflowsEditor              APIKeyRoleV1Name = "private_workflows_editor"
 	APIKeyRoleV1NameScheduleOverridesEditor             APIKeyRoleV1Name = "schedule_overrides_editor"
 	APIKeyRoleV1NameSchedulesEditor                     APIKeyRoleV1Name = "schedules_editor"
@@ -142,6 +143,8 @@ func (e APIKeyRoleV1Name) Valid() bool {
 	case APIKeyRoleV1NamePostmortemsManage:
 		return true
 	case APIKeyRoleV1NamePrivateEscalationWorkflowsEditor:
+		return true
+	case APIKeyRoleV1NamePrivatePoliciesEditor:
 		return true
 	case APIKeyRoleV1NamePrivateWorkflowsEditor:
 		return true
@@ -272,6 +275,7 @@ const (
 	APIKeysCreatePayloadV1RoleNamesPostIncidentFlowOptOut              APIKeysCreatePayloadV1RoleNames = "post_incident_flow_opt_out"
 	APIKeysCreatePayloadV1RoleNamesPostmortemsManage                   APIKeysCreatePayloadV1RoleNames = "postmortems_manage"
 	APIKeysCreatePayloadV1RoleNamesPrivateEscalationWorkflowsEditor    APIKeysCreatePayloadV1RoleNames = "private_escalation_workflows_editor"
+	APIKeysCreatePayloadV1RoleNamesPrivatePoliciesEditor               APIKeysCreatePayloadV1RoleNames = "private_policies_editor"
 	APIKeysCreatePayloadV1RoleNamesPrivateWorkflowsEditor              APIKeysCreatePayloadV1RoleNames = "private_workflows_editor"
 	APIKeysCreatePayloadV1RoleNamesScheduleOverridesEditor             APIKeysCreatePayloadV1RoleNames = "schedule_overrides_editor"
 	APIKeysCreatePayloadV1RoleNamesSchedulesEditor                     APIKeysCreatePayloadV1RoleNames = "schedules_editor"
@@ -358,6 +362,8 @@ func (e APIKeysCreatePayloadV1RoleNames) Valid() bool {
 	case APIKeysCreatePayloadV1RoleNamesPostmortemsManage:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesPrivateEscalationWorkflowsEditor:
+		return true
+	case APIKeysCreatePayloadV1RoleNamesPrivatePoliciesEditor:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesPrivateWorkflowsEditor:
 		return true
@@ -488,6 +494,7 @@ const (
 	APIKeysUpdatePayloadV1RoleNamesPostIncidentFlowOptOut              APIKeysUpdatePayloadV1RoleNames = "post_incident_flow_opt_out"
 	APIKeysUpdatePayloadV1RoleNamesPostmortemsManage                   APIKeysUpdatePayloadV1RoleNames = "postmortems_manage"
 	APIKeysUpdatePayloadV1RoleNamesPrivateEscalationWorkflowsEditor    APIKeysUpdatePayloadV1RoleNames = "private_escalation_workflows_editor"
+	APIKeysUpdatePayloadV1RoleNamesPrivatePoliciesEditor               APIKeysUpdatePayloadV1RoleNames = "private_policies_editor"
 	APIKeysUpdatePayloadV1RoleNamesPrivateWorkflowsEditor              APIKeysUpdatePayloadV1RoleNames = "private_workflows_editor"
 	APIKeysUpdatePayloadV1RoleNamesScheduleOverridesEditor             APIKeysUpdatePayloadV1RoleNames = "schedule_overrides_editor"
 	APIKeysUpdatePayloadV1RoleNamesSchedulesEditor                     APIKeysUpdatePayloadV1RoleNames = "schedules_editor"
@@ -574,6 +581,8 @@ func (e APIKeysUpdatePayloadV1RoleNames) Valid() bool {
 	case APIKeysUpdatePayloadV1RoleNamesPostmortemsManage:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesPrivateEscalationWorkflowsEditor:
+		return true
+	case APIKeysUpdatePayloadV1RoleNamesPrivatePoliciesEditor:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesPrivateWorkflowsEditor:
 		return true
@@ -5789,6 +5798,7 @@ const (
 	IdentityV1RolesPostIncidentFlowOptOut              IdentityV1Roles = "post_incident_flow_opt_out"
 	IdentityV1RolesPostmortemsManage                   IdentityV1Roles = "postmortems_manage"
 	IdentityV1RolesPrivateEscalationWorkflowsEditor    IdentityV1Roles = "private_escalation_workflows_editor"
+	IdentityV1RolesPrivatePoliciesEditor               IdentityV1Roles = "private_policies_editor"
 	IdentityV1RolesPrivateWorkflowsEditor              IdentityV1Roles = "private_workflows_editor"
 	IdentityV1RolesScheduleOverridesEditor             IdentityV1Roles = "schedule_overrides_editor"
 	IdentityV1RolesSchedulesEditor                     IdentityV1Roles = "schedules_editor"
@@ -5875,6 +5885,8 @@ func (e IdentityV1Roles) Valid() bool {
 	case IdentityV1RolesPostmortemsManage:
 		return true
 	case IdentityV1RolesPrivateEscalationWorkflowsEditor:
+		return true
+	case IdentityV1RolesPrivatePoliciesEditor:
 		return true
 	case IdentityV1RolesPrivateWorkflowsEditor:
 		return true
