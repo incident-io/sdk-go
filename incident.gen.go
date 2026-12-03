@@ -27,6 +27,7 @@ const (
 	APIKeyRoleV1NameAccessControlManage                 APIKeyRoleV1Name = "access_control_manage"
 	APIKeyRoleV1NameActOnBehalfOfUsers                  APIKeyRoleV1Name = "act_on_behalf_of_users"
 	APIKeyRoleV1NameApiKeysManage                       APIKeyRoleV1Name = "api_keys_manage"
+	APIKeyRoleV1NameAuditLogsViewer                     APIKeyRoleV1Name = "audit_logs_viewer"
 	APIKeyRoleV1NameCallTranscriptsViewer               APIKeyRoleV1Name = "call_transcripts_viewer"
 	APIKeyRoleV1NameCatalogEditor                       APIKeyRoleV1Name = "catalog_editor"
 	APIKeyRoleV1NameCatalogViewer                       APIKeyRoleV1Name = "catalog_viewer"
@@ -85,6 +86,8 @@ func (e APIKeyRoleV1Name) Valid() bool {
 	case APIKeyRoleV1NameActOnBehalfOfUsers:
 		return true
 	case APIKeyRoleV1NameApiKeysManage:
+		return true
+	case APIKeyRoleV1NameAuditLogsViewer:
 		return true
 	case APIKeyRoleV1NameCallTranscriptsViewer:
 		return true
@@ -246,6 +249,7 @@ const (
 	APIKeysCreatePayloadV1RoleNamesAccessControlManage                 APIKeysCreatePayloadV1RoleNames = "access_control_manage"
 	APIKeysCreatePayloadV1RoleNamesActOnBehalfOfUsers                  APIKeysCreatePayloadV1RoleNames = "act_on_behalf_of_users"
 	APIKeysCreatePayloadV1RoleNamesApiKeysManage                       APIKeysCreatePayloadV1RoleNames = "api_keys_manage"
+	APIKeysCreatePayloadV1RoleNamesAuditLogsViewer                     APIKeysCreatePayloadV1RoleNames = "audit_logs_viewer"
 	APIKeysCreatePayloadV1RoleNamesCallTranscriptsViewer               APIKeysCreatePayloadV1RoleNames = "call_transcripts_viewer"
 	APIKeysCreatePayloadV1RoleNamesCatalogEditor                       APIKeysCreatePayloadV1RoleNames = "catalog_editor"
 	APIKeysCreatePayloadV1RoleNamesCatalogViewer                       APIKeysCreatePayloadV1RoleNames = "catalog_viewer"
@@ -304,6 +308,8 @@ func (e APIKeysCreatePayloadV1RoleNames) Valid() bool {
 	case APIKeysCreatePayloadV1RoleNamesActOnBehalfOfUsers:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesApiKeysManage:
+		return true
+	case APIKeysCreatePayloadV1RoleNamesAuditLogsViewer:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesCallTranscriptsViewer:
 		return true
@@ -465,6 +471,7 @@ const (
 	APIKeysUpdatePayloadV1RoleNamesAccessControlManage                 APIKeysUpdatePayloadV1RoleNames = "access_control_manage"
 	APIKeysUpdatePayloadV1RoleNamesActOnBehalfOfUsers                  APIKeysUpdatePayloadV1RoleNames = "act_on_behalf_of_users"
 	APIKeysUpdatePayloadV1RoleNamesApiKeysManage                       APIKeysUpdatePayloadV1RoleNames = "api_keys_manage"
+	APIKeysUpdatePayloadV1RoleNamesAuditLogsViewer                     APIKeysUpdatePayloadV1RoleNames = "audit_logs_viewer"
 	APIKeysUpdatePayloadV1RoleNamesCallTranscriptsViewer               APIKeysUpdatePayloadV1RoleNames = "call_transcripts_viewer"
 	APIKeysUpdatePayloadV1RoleNamesCatalogEditor                       APIKeysUpdatePayloadV1RoleNames = "catalog_editor"
 	APIKeysUpdatePayloadV1RoleNamesCatalogViewer                       APIKeysUpdatePayloadV1RoleNames = "catalog_viewer"
@@ -523,6 +530,8 @@ func (e APIKeysUpdatePayloadV1RoleNames) Valid() bool {
 	case APIKeysUpdatePayloadV1RoleNamesActOnBehalfOfUsers:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesApiKeysManage:
+		return true
+	case APIKeysUpdatePayloadV1RoleNamesAuditLogsViewer:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesCallTranscriptsViewer:
 		return true
@@ -5769,6 +5778,7 @@ const (
 	IdentityV1RolesAccessControlManage                 IdentityV1Roles = "access_control_manage"
 	IdentityV1RolesActOnBehalfOfUsers                  IdentityV1Roles = "act_on_behalf_of_users"
 	IdentityV1RolesApiKeysManage                       IdentityV1Roles = "api_keys_manage"
+	IdentityV1RolesAuditLogsViewer                     IdentityV1Roles = "audit_logs_viewer"
 	IdentityV1RolesCallTranscriptsViewer               IdentityV1Roles = "call_transcripts_viewer"
 	IdentityV1RolesCatalogEditor                       IdentityV1Roles = "catalog_editor"
 	IdentityV1RolesCatalogViewer                       IdentityV1Roles = "catalog_viewer"
@@ -5827,6 +5837,8 @@ func (e IdentityV1Roles) Valid() bool {
 	case IdentityV1RolesActOnBehalfOfUsers:
 		return true
 	case IdentityV1RolesApiKeysManage:
+		return true
+	case IdentityV1RolesAuditLogsViewer:
 		return true
 	case IdentityV1RolesCallTranscriptsViewer:
 		return true
