@@ -4425,6 +4425,7 @@ const (
 	NotAcceptable       ErrorResponseType = "not_acceptable"
 	NotFound            ErrorResponseType = "not_found"
 	PayloadTooLarge     ErrorResponseType = "payload_too_large"
+	PaymentRequired     ErrorResponseType = "payment_required"
 	PreconditionFailed  ErrorResponseType = "precondition_failed"
 	RateLimitReached    ErrorResponseType = "rate_limit_reached"
 	RequestTimeout      ErrorResponseType = "request_timeout"
@@ -4453,6 +4454,8 @@ func (e ErrorResponseType) Valid() bool {
 	case NotFound:
 		return true
 	case PayloadTooLarge:
+		return true
+	case PaymentRequired:
 		return true
 	case PreconditionFailed:
 		return true
@@ -50715,6 +50718,7 @@ type ActionsV1ListResponse struct {
 	JSON200      *ActionsListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -50750,6 +50754,7 @@ type ActionsV1ShowResponse struct {
 	JSON200      *ActionsShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -50785,6 +50790,7 @@ type AlertNotesV1ListResponse struct {
 	JSON200      *AlertNotesListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -50820,6 +50826,7 @@ type AlertNotesV1CreateResponse struct {
 	JSON201      *AlertNotesCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -50854,6 +50861,7 @@ type AlertNotesV1DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -50889,6 +50897,7 @@ type AlertNotesV1ShowResponse struct {
 	JSON200      *AlertNotesShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -50924,6 +50933,7 @@ type AlertNotesV1UpdateResponse struct {
 	JSON200      *AlertNotesUpdateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -50959,6 +50969,7 @@ type APIKeysV1ListResponse struct {
 	JSON200      *APIKeysListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -50994,6 +51005,7 @@ type APIKeysV1CreateResponse struct {
 	JSON201      *APIKeysCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51028,6 +51040,7 @@ type APIKeysV1DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51063,6 +51076,7 @@ type APIKeysV1ShowResponse struct {
 	JSON200      *APIKeysShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51098,6 +51112,7 @@ type APIKeysV1UpdateResponse struct {
 	JSON200      *APIKeysUpdateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51133,6 +51148,7 @@ type APIKeysV1RotateResponse struct {
 	JSON201      *APIKeysRotateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51168,6 +51184,7 @@ type CustomFieldOptionsV1ListResponse struct {
 	JSON200      *CustomFieldOptionsListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51203,6 +51220,7 @@ type CustomFieldOptionsV1CreateResponse struct {
 	JSON201      *CustomFieldOptionsCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51237,6 +51255,7 @@ type CustomFieldOptionsV1DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51272,6 +51291,7 @@ type CustomFieldOptionsV1ShowResponse struct {
 	JSON200      *CustomFieldOptionsShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51307,6 +51327,7 @@ type CustomFieldOptionsV1UpdateResponse struct {
 	JSON200      *CustomFieldOptionsUpdateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51342,6 +51363,7 @@ type CustomFieldsV1ListResponse struct {
 	JSON200      *CustomFieldsListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51377,6 +51399,7 @@ type CustomFieldsV1CreateResponse struct {
 	JSON201      *CustomFieldsCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51411,6 +51434,7 @@ type CustomFieldsV1DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51446,6 +51470,7 @@ type CustomFieldsV1ShowResponse struct {
 	JSON200      *CustomFieldsShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51481,6 +51506,7 @@ type CustomFieldsV1UpdateResponse struct {
 	JSON200      *CustomFieldsUpdateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51516,6 +51542,7 @@ type UtilitiesV1IdentityResponse struct {
 	JSON200      *UtilitiesIdentityResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51551,6 +51578,7 @@ type IncidentAttachmentsV1ListResponse struct {
 	JSON200      *IncidentAttachmentsListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51586,6 +51614,7 @@ type IncidentAttachmentsV1CreateResponse struct {
 	JSON201      *IncidentAttachmentsCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51620,6 +51649,7 @@ type IncidentAttachmentsV1DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51655,6 +51685,7 @@ type IncidentMembershipsV1CreateResponse struct {
 	JSON201      *IncidentMembershipsCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51689,6 +51720,7 @@ type IncidentMembershipsV1RevokeResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51724,6 +51756,7 @@ type IncidentRelationshipsV1ListResponse struct {
 	JSON200      *IncidentRelationshipsListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51759,6 +51792,7 @@ type IncidentRolesV1ListResponse struct {
 	JSON200      *IncidentRolesListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51794,6 +51828,7 @@ type IncidentRolesV1CreateResponse struct {
 	JSON201      *IncidentRolesCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51828,6 +51863,7 @@ type IncidentRolesV1DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51863,6 +51899,7 @@ type IncidentRolesV1ShowResponse struct {
 	JSON200      *IncidentRolesShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51898,6 +51935,7 @@ type IncidentRolesV1UpdateResponse struct {
 	JSON200      *IncidentRolesUpdateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51933,6 +51971,7 @@ type IncidentStatusesV1ListResponse struct {
 	JSON200      *IncidentStatusesListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -51968,6 +52007,7 @@ type IncidentStatusesV1CreateResponse struct {
 	JSON201      *IncidentStatusesCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52002,6 +52042,7 @@ type IncidentStatusesV1DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52037,6 +52078,7 @@ type IncidentStatusesV1ShowResponse struct {
 	JSON200      *IncidentStatusesShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52072,6 +52114,7 @@ type IncidentStatusesV1UpdateResponse struct {
 	JSON200      *IncidentStatusesUpdateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52107,6 +52150,7 @@ type IncidentTeamMembershipsV1CreateResponse struct {
 	JSON201      *IncidentTeamMembershipsCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52141,6 +52185,7 @@ type IncidentTeamMembershipsV1RevokeResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52176,6 +52221,7 @@ type IncidentTemplatesV1ListResponse struct {
 	JSON200      *IncidentTemplatesListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52211,6 +52257,7 @@ type IncidentTemplatesV1CreateResponse struct {
 	JSON201      *IncidentTemplatesCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52246,6 +52293,7 @@ type IncidentTemplatesV1ValidateResponse struct {
 	JSON200      *IncidentTemplatesValidateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52280,6 +52328,7 @@ type IncidentTemplatesV1DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52315,6 +52364,7 @@ type IncidentTemplatesV1ShowResponse struct {
 	JSON200      *IncidentTemplatesShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52350,6 +52400,7 @@ type IncidentTemplatesV1UpdateResponse struct {
 	JSON200      *IncidentTemplatesUpdateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52385,6 +52436,7 @@ type IncidentTypesV1ListResponse struct {
 	JSON200      *IncidentTypesListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52420,6 +52472,7 @@ type IncidentTypesV1ShowResponse struct {
 	JSON200      *IncidentTypesShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52455,6 +52508,7 @@ type IncidentsV1ListResponse struct {
 	JSON200      *IncidentsListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52490,6 +52544,7 @@ type IncidentsV1CreateResponse struct {
 	JSON200      *IncidentsCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52525,6 +52580,7 @@ type IncidentsV1ShowResponse struct {
 	JSON200      *IncidentsShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52560,6 +52616,7 @@ type IPAllowlistsV1ShowIPAllowlistResponse struct {
 	JSON200      *IPAllowlistsShowIPAllowlistResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52595,6 +52652,7 @@ type IPAllowlistsV1UpdateIPAllowlistResponse struct {
 	JSON200      *IPAllowlistsUpdateIPAllowlistResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52630,6 +52688,7 @@ type UtilitiesV1IPRangesResponse struct {
 	JSON200      *UtilitiesIPRangesResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52665,6 +52724,7 @@ type MaintenanceWindowsV1ListResponse struct {
 	JSON200      *MaintenanceWindowsListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52700,6 +52760,7 @@ type MaintenanceWindowsV1CreateResponse struct {
 	JSON201      *MaintenanceWindowsCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52734,6 +52795,7 @@ type MaintenanceWindowsV1DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52769,6 +52831,7 @@ type MaintenanceWindowsV1ShowResponse struct {
 	JSON200      *MaintenanceWindowsShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52804,6 +52867,7 @@ type MaintenanceWindowsV1UpdateResponse struct {
 	JSON200      *MaintenanceWindowsUpdateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52839,6 +52903,7 @@ type UtilitiesV1OpenAPIV3Response struct {
 	JSON200      *openapi_types.File
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52874,6 +52939,7 @@ type PostmortemDocumentsV1ListResponse struct {
 	JSON200      *PostmortemDocumentsListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52909,6 +52975,7 @@ type PostmortemDocumentsV1AttachResponse struct {
 	JSON201      *PostmortemDocumentsAttachResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52944,6 +53011,7 @@ type PostmortemDocumentsV1ShowResponse struct {
 	JSON200      *PostmortemDocumentsShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -52979,6 +53047,7 @@ type PostmortemDocumentsV1UpdateStatusResponse struct {
 	JSON200      *PostmortemDocumentsUpdateStatusResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53014,6 +53083,7 @@ type PostmortemDocumentsV1ShowContentResponse struct {
 	JSON200      *PostmortemDocumentsShowContentResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53049,6 +53119,7 @@ type SeveritiesV1ListResponse struct {
 	JSON200      *SeveritiesListResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53084,6 +53155,7 @@ type SeveritiesV1CreateResponse struct {
 	JSON201      *SeveritiesCreateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53118,6 +53190,7 @@ type SeveritiesV1DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53153,6 +53226,7 @@ type SeveritiesV1ShowResponse struct {
 	JSON200      *SeveritiesShowResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53188,6 +53262,7 @@ type SeveritiesV1UpdateResponse struct {
 	JSON200      *SeveritiesUpdateResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53223,6 +53298,7 @@ type StatusPagesV1ListResponseIncidentsResponse struct {
 	JSON200      *StatusPagesListResponseIncidentsResultV1
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53258,6 +53334,7 @@ type ActionsV2ListResponse struct {
 	JSON200      *ActionsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53293,6 +53370,7 @@ type ActionsV2CreateResponse struct {
 	JSON201      *ActionsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53327,6 +53405,7 @@ type ActionsV2DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53362,6 +53441,7 @@ type ActionsV2ShowResponse struct {
 	JSON200      *ActionsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53397,6 +53477,7 @@ type ActionsV2UpdateResponse struct {
 	JSON200      *ActionsUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53432,6 +53513,7 @@ type AlertAttachmentsV2ListResponse struct {
 	JSON200      *AlertAttachmentsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53467,6 +53549,7 @@ type AlertAttachmentsV2CreateResponse struct {
 	JSON201      *AlertAttachmentsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53501,6 +53584,7 @@ type AlertAttachmentsV2DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53536,6 +53620,7 @@ type AlertAttributesV2ListResponse struct {
 	JSON200      *AlertAttributesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53571,6 +53656,7 @@ type AlertAttributesV2CreateResponse struct {
 	JSON201      *AlertAttributesCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53605,6 +53691,7 @@ type AlertAttributesV2DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53640,6 +53727,7 @@ type AlertAttributesV2ShowResponse struct {
 	JSON200      *AlertAttributesShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53675,6 +53763,7 @@ type AlertAttributesV2UpdateResponse struct {
 	JSON200      *AlertAttributesUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53710,6 +53799,7 @@ type AlertEventsV2CreateHTTPResponse struct {
 	JSON202      *AlertEventsCreateHTTPResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53745,6 +53835,7 @@ type AlertRoutesV2ListResponse struct {
 	JSON200      *AlertRoutesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53780,6 +53871,7 @@ type AlertRoutesV2CreateResponse struct {
 	JSON201      *AlertRoutesCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53814,6 +53906,7 @@ type AlertRoutesV2DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53849,6 +53942,7 @@ type AlertRoutesV2ShowResponse struct {
 	JSON200      *AlertRoutesShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53884,6 +53978,7 @@ type AlertRoutesV2UpdateResponse struct {
 	JSON200      *AlertRoutesUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53919,6 +54014,7 @@ type AlertSourcesV2ListResponse struct {
 	JSON200      *AlertSourcesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53954,6 +54050,7 @@ type AlertSourcesV2CreateResponse struct {
 	JSON200      *AlertSourcesCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -53988,6 +54085,7 @@ type AlertSourcesV2ValidateResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54022,6 +54120,7 @@ type AlertSourcesV2DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54057,6 +54156,7 @@ type AlertSourcesV2ShowResponse struct {
 	JSON200      *AlertSourcesShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54092,6 +54192,7 @@ type AlertSourcesV2UpdateResponse struct {
 	JSON200      *AlertSourcesUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54127,6 +54228,7 @@ type AlertsV2ListAlertTagsResponse struct {
 	JSON200      *AlertsListAlertTagsResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54162,6 +54264,7 @@ type AlertsV2ListResponse struct {
 	JSON200      *AlertsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54197,6 +54300,7 @@ type AlertsV2ShowResponse struct {
 	JSON200      *AlertsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54232,6 +54336,7 @@ type AlertsV2AddTagsResponse struct {
 	JSON200      *AlertsAddTagsResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54267,6 +54372,7 @@ type AlertsV2RemoveTagsResponse struct {
 	JSON200      *AlertsRemoveTagsResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54302,6 +54408,7 @@ type AlertsV2ResolveResponse struct {
 	JSON200      *AlertsResolveResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54337,6 +54444,7 @@ type AlertsV2SetTagsResponse struct {
 	JSON200      *AlertsSetTagsResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54372,6 +54480,7 @@ type AnnouncementRulesV2ListResponse struct {
 	JSON200      *AnnouncementRulesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54407,6 +54516,7 @@ type AnnouncementRulesV2CreateResponse struct {
 	JSON201      *AnnouncementRulesCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54441,6 +54551,7 @@ type AnnouncementRulesV2DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54476,6 +54587,7 @@ type AnnouncementRulesV2ShowResponse struct {
 	JSON200      *AnnouncementRulesShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54511,6 +54623,7 @@ type AnnouncementRulesV2UpdateResponse struct {
 	JSON200      *AnnouncementRulesUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54546,6 +54659,7 @@ type AnnouncementTemplatesV2ListResponse struct {
 	JSON200      *AnnouncementTemplatesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54581,6 +54695,7 @@ type AnnouncementTemplatesV2CreateResponse struct {
 	JSON201      *AnnouncementTemplatesCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54615,6 +54730,7 @@ type AnnouncementTemplatesV2DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54650,6 +54766,7 @@ type AnnouncementTemplatesV2ShowResponse struct {
 	JSON200      *AnnouncementTemplatesShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54685,6 +54802,7 @@ type AnnouncementTemplatesV2UpdateResponse struct {
 	JSON200      *AnnouncementTemplatesUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54720,6 +54838,7 @@ type CallRoutesV2ListResponse struct {
 	JSON200      *CallRoutesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54755,6 +54874,7 @@ type CallRoutesV2ListAllowedCallersResponse struct {
 	JSON200      *CallRoutesListAllowedCallersResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54790,6 +54910,7 @@ type CallRoutesV2CreateAllowedCallerResponse struct {
 	JSON201      *CallRoutesCreateAllowedCallerResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54824,6 +54945,7 @@ type CallRoutesV2DestroyAllowedCallerResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54859,6 +54981,7 @@ type CallRoutesV2ShowAllowedCallerResponse struct {
 	JSON200      *CallRoutesShowAllowedCallerResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54894,6 +55017,7 @@ type CallRoutesV2UpdateAllowedCallerResponse struct {
 	JSON200      *CallRoutesUpdateAllowedCallerResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54929,6 +55053,7 @@ type CallRoutesV2ListOptionsResponse struct {
 	JSON200      *CallRoutesListOptionsResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54964,6 +55089,7 @@ type CallRoutesV2CreateOptionResponse struct {
 	JSON201      *CallRoutesCreateOptionResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -54998,6 +55124,7 @@ type CallRoutesV2DestroyOptionResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55033,6 +55160,7 @@ type CallRoutesV2ShowOptionResponse struct {
 	JSON200      *CallRoutesShowOptionResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55068,6 +55196,7 @@ type CallRoutesV2UpdateOptionResponse struct {
 	JSON200      *CallRoutesUpdateOptionResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55103,6 +55232,7 @@ type CallRoutesV2ShowResponse struct {
 	JSON200      *CallRoutesShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55138,6 +55268,7 @@ type CallRoutesV2UpdateResponse struct {
 	JSON200      *CallRoutesUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55173,6 +55304,7 @@ type CallSessionsV2ListResponse struct {
 	JSON200      *CallSessionsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55208,6 +55340,7 @@ type CallTranscriptEntriesV2ListResponse struct {
 	JSON200      *CallTranscriptEntriesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55243,6 +55376,7 @@ type CatalogV2ListEntriesResponse struct {
 	JSON200      *CatalogListEntriesResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55278,6 +55412,7 @@ type CatalogV2CreateEntryResponse struct {
 	JSON201      *CatalogCreateEntryResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55312,6 +55447,7 @@ type CatalogV2DestroyEntryResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55347,6 +55483,7 @@ type CatalogV2ShowEntryResponse struct {
 	JSON200      *CatalogShowEntryResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55382,6 +55519,7 @@ type CatalogV2UpdateEntryResponse struct {
 	JSON200      *CatalogUpdateEntryResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55417,6 +55555,7 @@ type CatalogV2ListResourcesResponse struct {
 	JSON200      *CatalogListResourcesResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55452,6 +55591,7 @@ type CatalogV2ListTypesResponse struct {
 	JSON200      *CatalogListTypesResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55487,6 +55627,7 @@ type CatalogV2CreateTypeResponse struct {
 	JSON201      *CatalogCreateTypeResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55521,6 +55662,7 @@ type CatalogV2DestroyTypeResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55556,6 +55698,7 @@ type CatalogV2ShowTypeResponse struct {
 	JSON200      *CatalogShowTypeResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55591,6 +55734,7 @@ type CatalogV2UpdateTypeResponse struct {
 	JSON200      *CatalogUpdateTypeResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55626,6 +55770,7 @@ type CatalogV2UpdateTypeSchemaResponse struct {
 	JSON200      *CatalogUpdateTypeSchemaResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55661,6 +55806,7 @@ type CustomFieldsV2ListResponse struct {
 	JSON200      *CustomFieldsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55696,6 +55842,7 @@ type CustomFieldsV2CreateResponse struct {
 	JSON201      *CustomFieldsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55730,6 +55877,7 @@ type CustomFieldsV2DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55765,6 +55913,7 @@ type CustomFieldsV2ShowResponse struct {
 	JSON200      *CustomFieldsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55800,6 +55949,7 @@ type CustomFieldsV2UpdateResponse struct {
 	JSON200      *CustomFieldsUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55835,6 +55985,7 @@ type EscalationPathTemplatesV2ListResponse struct {
 	JSON200      *EscalationPathTemplatesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55870,6 +56021,7 @@ type EscalationPathTemplatesV2CreateResponse struct {
 	JSON201      *EscalationPathTemplatesCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55904,6 +56056,7 @@ type EscalationPathTemplatesV2DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55939,6 +56092,7 @@ type EscalationPathTemplatesV2ShowResponse struct {
 	JSON200      *EscalationPathTemplatesShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -55974,6 +56128,7 @@ type EscalationPathTemplatesV2UpdateResponse struct {
 	JSON200      *EscalationPathTemplatesUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56009,6 +56164,7 @@ type EscalationPathsV2ListResponse struct {
 	JSON200      *EscalationPathsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56044,6 +56200,7 @@ type EscalationPathsV2CreateResponse struct {
 	JSON201      *EscalationPathsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56078,6 +56235,7 @@ type EscalationPathsV2DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56113,6 +56271,7 @@ type EscalationPathsV2ShowResponse struct {
 	JSON200      *EscalationPathsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56148,6 +56307,7 @@ type EscalationPathsV2UpdateResponse struct {
 	JSON200      *EscalationPathsUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56183,6 +56343,7 @@ type EscalationsV2ListResponse struct {
 	JSON200      *EscalationsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56218,6 +56379,7 @@ type EscalationsV2CreateResponse struct {
 	JSON201      *EscalationsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56253,6 +56415,7 @@ type EscalationsV2CheckEscalationPermissionsResponse struct {
 	JSON200      *EscalationsCheckEscalationPermissionsResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56288,6 +56451,7 @@ type EscalationsV2ReassignEscalationResponse struct {
 	JSON201      *EscalationsReassignEscalationResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56322,6 +56486,7 @@ type EscalationsV2RespondEscalationResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56357,6 +56522,7 @@ type EscalationsV2ShowResponse struct {
 	JSON200      *EscalationsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56391,6 +56557,7 @@ type EscalationsV2CancelEscalationResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56426,6 +56593,7 @@ type FollowUpsV2ListResponse struct {
 	JSON200      *FollowUpsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56461,6 +56629,7 @@ type FollowUpsV2CreateResponse struct {
 	JSON201      *FollowUpsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56495,6 +56664,7 @@ type FollowUpsV2DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56530,6 +56700,7 @@ type FollowUpsV2ShowResponse struct {
 	JSON200      *FollowUpsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56565,6 +56736,7 @@ type FollowUpsV2UpdateResponse struct {
 	JSON200      *FollowUpsUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56600,6 +56772,7 @@ type FollowUpsV2ConnectExternalIssueResponse struct {
 	JSON200      *FollowUpsConnectExternalIssueResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56635,6 +56808,7 @@ type GlossaryEntriesV2ListResponse struct {
 	JSON200      *GlossaryEntriesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56670,6 +56844,7 @@ type GlossaryEntriesV2CreateResponse struct {
 	JSON201      *GlossaryEntriesCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56705,6 +56880,7 @@ type GlossaryEntriesV2UpdateRanksResponse struct {
 	JSON200      *GlossaryEntriesUpdateRanksResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56739,6 +56915,7 @@ type GlossaryEntriesV2DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56774,6 +56951,7 @@ type GlossaryEntriesV2ShowResponse struct {
 	JSON200      *GlossaryEntriesShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56809,6 +56987,7 @@ type GlossaryEntriesV2UpdateResponse struct {
 	JSON200      *GlossaryEntriesUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56843,6 +57022,7 @@ type HeartbeatV2Ping1Response struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56877,6 +57057,7 @@ type HeartbeatV2PingResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56912,6 +57093,7 @@ type IncidentActivityLogEntriesV2ListResponse struct {
 	JSON200      *IncidentActivityLogEntriesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56947,6 +57129,7 @@ type AlertsV2ListIncidentAlertsResponse struct {
 	JSON200      *AlertsListIncidentAlertsResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -56982,6 +57165,7 @@ type AlertsV2CreateIncidentAlertResponse struct {
 	JSON201      *AlertsCreateIncidentAlertResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57017,6 +57201,7 @@ type AlertsV2TransitionIncidentAlertResponse struct {
 	JSON200      *AlertsTransitionIncidentAlertResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57052,6 +57237,7 @@ type IncidentParticipantWorkloadsV2ListHoursResponse struct {
 	JSON200      *IncidentParticipantWorkloadsListHoursResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57087,6 +57273,7 @@ type IncidentParticipantWorkloadsV2ListResponse struct {
 	JSON200      *IncidentParticipantWorkloadsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57122,6 +57309,7 @@ type IncidentParticipantsV2ListResponse struct {
 	JSON200      *IncidentParticipantsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57157,6 +57345,7 @@ type IncidentRolesV2ListResponse struct {
 	JSON200      *IncidentRolesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57192,6 +57381,7 @@ type IncidentRolesV2CreateResponse struct {
 	JSON201      *IncidentRolesCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57226,6 +57416,7 @@ type IncidentRolesV2DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57261,6 +57452,7 @@ type IncidentRolesV2ShowResponse struct {
 	JSON200      *IncidentRolesShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57296,6 +57488,7 @@ type IncidentRolesV2UpdateResponse struct {
 	JSON200      *IncidentRolesUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57331,6 +57524,7 @@ type IncidentTimelineItemsV2ListResponse struct {
 	JSON200      *IncidentTimelineItemsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57366,6 +57560,7 @@ type IncidentTimelineItemsV2CreateResponse struct {
 	JSON201      *IncidentTimelineItemsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57401,6 +57596,7 @@ type IncidentTimelineItemsV2UpdateResponse struct {
 	JSON200      *IncidentTimelineItemsUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57436,6 +57632,7 @@ type IncidentTimestampsV2ListResponse struct {
 	JSON200      *IncidentTimestampsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57471,6 +57668,7 @@ type IncidentTimestampsV2ShowResponse struct {
 	JSON200      *IncidentTimestampsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57506,6 +57704,7 @@ type IncidentUpdatesV2ListResponse struct {
 	JSON200      *IncidentUpdatesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57541,6 +57740,7 @@ type IncidentUpdatesV2CreateResponse struct {
 	JSON201      *IncidentUpdatesCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57576,6 +57776,7 @@ type IncidentsV2ListResponse struct {
 	JSON200      *IncidentsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57611,6 +57812,7 @@ type IncidentsV2CreateResponse struct {
 	JSON200      *IncidentsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57646,6 +57848,7 @@ type IncidentsV2ShowResponse struct {
 	JSON200      *IncidentsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57680,6 +57883,7 @@ type IncidentsV2ConnectExternalIssueResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57715,6 +57919,7 @@ type IncidentsV2EditResponse struct {
 	JSON200      *IncidentsEditResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57750,6 +57955,7 @@ type IncidentsV2ImportPostmortemDocumentResponse struct {
 	JSON201      *IncidentsImportPostmortemDocumentResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57785,6 +57991,7 @@ type ManagedResourcesV2CreateManagedResourceResponse struct {
 	JSON200      *ManagedResourcesCreateManagedResourceResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57820,6 +58027,7 @@ type OnCallNotificationPausesV2ListResponse struct {
 	JSON200      *OnCallNotificationPausesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57855,6 +58063,7 @@ type OnCallNotificationPausesV2ShowResponse struct {
 	JSON200      *OnCallNotificationPausesShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57890,6 +58099,7 @@ type PayConfigsV2ListResponse struct {
 	JSON200      *PayConfigsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57925,6 +58135,7 @@ type PayConfigsV2CreateResponse struct {
 	JSON201      *PayConfigsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57959,6 +58170,7 @@ type PayConfigsV2DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -57994,6 +58206,7 @@ type PayConfigsV2ShowResponse struct {
 	JSON200      *PayConfigsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58029,6 +58242,7 @@ type PayConfigsV2UpdateResponse struct {
 	JSON200      *PayConfigsUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58064,6 +58278,7 @@ type PayConfigsV2ListOneOffRulesResponse struct {
 	JSON200      *PayConfigsListOneOffRulesResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58099,6 +58314,7 @@ type PayConfigsV2CreateOneOffRuleResponse struct {
 	JSON201      *PayConfigsCreateOneOffRuleResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58133,6 +58349,7 @@ type PayConfigsV2DestroyOneOffRuleResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58168,6 +58385,7 @@ type PayConfigsV2ShowOneOffRuleResponse struct {
 	JSON200      *PayConfigsShowOneOffRuleResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58203,6 +58421,7 @@ type PayConfigsV2UpdateOneOffRuleResponse struct {
 	JSON200      *PayConfigsUpdateOneOffRuleResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58238,6 +58457,7 @@ type PayConfigsV2ListWeeklyRulesResponse struct {
 	JSON200      *PayConfigsListWeeklyRulesResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58273,6 +58493,7 @@ type PayConfigsV2CreateWeeklyRuleResponse struct {
 	JSON201      *PayConfigsCreateWeeklyRuleResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58307,6 +58528,7 @@ type PayConfigsV2DestroyWeeklyRuleResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58342,6 +58564,7 @@ type PayConfigsV2ShowWeeklyRuleResponse struct {
 	JSON200      *PayConfigsShowWeeklyRuleResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58377,6 +58600,7 @@ type PayConfigsV2UpdateWeeklyRuleResponse struct {
 	JSON200      *PayConfigsUpdateWeeklyRuleResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58412,6 +58636,7 @@ type PayReportsV2ListResponse struct {
 	JSON200      *PayReportsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58447,6 +58672,7 @@ type PayReportsV2CreateResponse struct {
 	JSON202      *PayReportsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58481,6 +58707,7 @@ type PayReportsV2DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58516,6 +58743,7 @@ type PayReportsV2ShowResponse struct {
 	JSON200      *PayReportsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58551,6 +58779,7 @@ type PayReportsV2PublishResponse struct {
 	JSON200      *PayReportsPublishResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58586,6 +58815,7 @@ type PayReportsV2UnpublishResponse struct {
 	JSON200      *PayReportsUnpublishResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58620,6 +58850,7 @@ type PayReportsV2DownloadResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58655,6 +58886,7 @@ type PoliciesV2ListResponse struct {
 	JSON200      *PoliciesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58690,6 +58922,7 @@ type PoliciesV2CreateResponse struct {
 	JSON201      *PoliciesCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58724,6 +58957,7 @@ type PoliciesV2DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58759,6 +58993,7 @@ type PoliciesV2ShowResponse struct {
 	JSON200      *PoliciesShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58794,6 +59029,7 @@ type PoliciesV2UpdateResponse struct {
 	JSON200      *PoliciesUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58829,6 +59065,7 @@ type PolicyFindingsV2ListResponse struct {
 	JSON200      *PolicyFindingsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58864,6 +59101,7 @@ type PolicyFindingsV2ShowResponse struct {
 	JSON200      *PolicyFindingsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58899,6 +59137,7 @@ type PolicyFindingsV2DismissResponse struct {
 	JSON200      *PolicyFindingsDismissResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58934,6 +59173,7 @@ type PolicyFindingsV2RestoreResponse struct {
 	JSON200      *PolicyFindingsRestoreResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -58969,6 +59209,7 @@ type SchedulesV2ListScheduleEntriesResponse struct {
 	JSON200      *SchedulesListScheduleEntriesResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59004,6 +59245,7 @@ type SchedulesV2ListOverridesResponse struct {
 	JSON200      *SchedulesListOverridesResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59039,6 +59281,7 @@ type SchedulesV2CreateOverrideResponse struct {
 	JSON201      *SchedulesCreateOverrideResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59073,6 +59316,7 @@ type SchedulesV2DestroyOverrideResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59108,6 +59352,7 @@ type SchedulesV2ShowOverrideResponse struct {
 	JSON200      *SchedulesShowOverrideResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59143,6 +59388,7 @@ type SchedulesV2UpdateOverrideResponse struct {
 	JSON200      *SchedulesUpdateOverrideResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59178,6 +59424,7 @@ type ScheduleSyncTargetsV2ListResponse struct {
 	JSON200      *ScheduleSyncTargetsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59213,6 +59460,7 @@ type ScheduleSyncTargetsV2CreateResponse struct {
 	JSON201      *ScheduleSyncTargetsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59247,6 +59495,7 @@ type ScheduleSyncTargetsV2DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59282,6 +59531,7 @@ type ScheduleSyncTargetsV2ShowResponse struct {
 	JSON200      *ScheduleSyncTargetsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59317,6 +59567,7 @@ type ScheduleSyncTargetsV2UpdateResponse struct {
 	JSON200      *ScheduleSyncTargetsUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59352,6 +59603,7 @@ type SchedulesV2ListResponse struct {
 	JSON200      *SchedulesListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59387,6 +59639,7 @@ type SchedulesV2CreateResponse struct {
 	JSON201      *SchedulesCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59421,6 +59674,7 @@ type SchedulesV2DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59456,6 +59710,7 @@ type SchedulesV2ShowResponse struct {
 	JSON200      *SchedulesShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59491,6 +59746,7 @@ type SchedulesV2UpdateResponse struct {
 	JSON200      *SchedulesUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59526,6 +59782,7 @@ type SchedulesV2PreviewScheduleEntriesResponse struct {
 	JSON200      *SchedulesPreviewScheduleEntriesResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59561,6 +59818,7 @@ type SchedulesV2ListScheduleReplicasResponse struct {
 	JSON200      *SchedulesListScheduleReplicasResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59596,6 +59854,7 @@ type SchedulesV2CreateScheduleReplicaResponse struct {
 	JSON201      *SchedulesCreateScheduleReplicaResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59630,6 +59889,7 @@ type SchedulesV2DestroyScheduleReplicaResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59665,6 +59925,7 @@ type SchedulesV2ShowScheduleReplicaResponse struct {
 	JSON200      *SchedulesShowScheduleReplicaResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59700,6 +59961,7 @@ type SchedulesV2ListScheduleSyncRulesResponse struct {
 	JSON200      *SchedulesListScheduleSyncRulesResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59735,6 +59997,7 @@ type SchedulesV2CreateScheduleSyncRuleResponse struct {
 	JSON201      *SchedulesCreateScheduleSyncRuleResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59769,6 +60032,7 @@ type SchedulesV2DestroyScheduleSyncRuleResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59804,6 +60068,7 @@ type SchedulesV2ShowScheduleSyncRuleResponse struct {
 	JSON200      *SchedulesShowScheduleSyncRuleResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59839,6 +60104,7 @@ type SchedulesV2UpdateScheduleSyncRuleResponse struct {
 	JSON200      *SchedulesUpdateScheduleSyncRuleResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59874,6 +60140,7 @@ type SecretsV2ListResponse struct {
 	JSON200      *SecretsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59909,6 +60176,7 @@ type SecretsV2CreateResponse struct {
 	JSON201      *SecretsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59943,6 +60211,7 @@ type SecretsV2DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -59978,6 +60247,7 @@ type SecretsV2ShowResponse struct {
 	JSON200      *SecretsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60013,6 +60283,7 @@ type SecretsV2UpdateResponse struct {
 	JSON200      *SecretsUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60048,6 +60319,7 @@ type SecretsV2RotateResponse struct {
 	JSON200      *SecretsRotateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60083,6 +60355,7 @@ type StatusPageComponentsV2ListResponse struct {
 	JSON200      *StatusPageComponentsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60118,6 +60391,7 @@ type StatusPageComponentsV2CreateResponse struct {
 	JSON201      *StatusPageComponentsCreateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60152,6 +60426,7 @@ type StatusPageComponentsV2DestroyResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60187,6 +60462,7 @@ type StatusPageComponentsV2ShowResponse struct {
 	JSON200      *StatusPageComponentsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60222,6 +60498,7 @@ type StatusPageComponentsV2UpdateResponse struct {
 	JSON200      *StatusPageComponentsUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60257,6 +60534,7 @@ type StatusPagesV2CreateStatusPageIncidentUpdateResponse struct {
 	JSON201      *StatusPagesCreateStatusPageIncidentUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60292,6 +60570,7 @@ type StatusPagesV2ListStatusPageIncidentsResponse struct {
 	JSON200      *StatusPagesListStatusPageIncidentsResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60327,6 +60606,7 @@ type StatusPagesV2CreateStatusPageIncidentResponse struct {
 	JSON201      *StatusPagesCreateStatusPageIncidentResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60362,6 +60642,7 @@ type StatusPagesV2ShowStatusPageIncidentResponse struct {
 	JSON200      *StatusPagesShowStatusPageIncidentResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60397,6 +60678,7 @@ type StatusPagesV2UpdateStatusPageIncidentResponse struct {
 	JSON200      *StatusPagesUpdateStatusPageIncidentResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60432,6 +60714,7 @@ type StatusPagesV2CreateStatusPageMaintenanceUpdateResponse struct {
 	JSON201      *StatusPagesCreateStatusPageMaintenanceUpdateResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60467,6 +60750,7 @@ type StatusPagesV2ListStatusPageMaintenancesResponse struct {
 	JSON200      *StatusPagesListStatusPageMaintenancesResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60502,6 +60786,7 @@ type StatusPagesV2CreateStatusPageMaintenanceResponse struct {
 	JSON201      *StatusPagesCreateStatusPageMaintenanceResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60536,6 +60821,7 @@ type StatusPagesV2DeleteStatusPageMaintenanceResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60571,6 +60857,7 @@ type StatusPagesV2ShowStatusPageMaintenanceResponse struct {
 	JSON200      *StatusPagesShowStatusPageMaintenanceResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60606,6 +60893,7 @@ type StatusPagesV2UpdateStatusPageMaintenanceResponse struct {
 	JSON200      *StatusPagesUpdateStatusPageMaintenanceResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60641,6 +60929,7 @@ type StatusPagesV2CreateStatusPageRetrospectiveIncidentResponse struct {
 	JSON201      *StatusPagesCreateStatusPageRetrospectiveIncidentResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60676,6 +60965,7 @@ type StatusPagesV2ShowStatusPageStructureResponse struct {
 	JSON200      *StatusPagesShowStatusPageStructureResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60711,6 +61001,7 @@ type StatusPagesV2ListStatusPagesResponse struct {
 	JSON200      *StatusPagesListStatusPagesResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60746,6 +61037,7 @@ type StatusPagesV2ShowStatusPageResponse struct {
 	JSON200      *StatusPagesShowStatusPageResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60781,6 +61073,7 @@ type StatusPagesV2ShowStatusPageComponentAvailabilityResponse struct {
 	JSON200      *StatusPagesShowStatusPageComponentAvailabilityResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60816,6 +61109,7 @@ type StatusPagesV2ShowStatusPageCustomerPageResponse struct {
 	JSON200      *StatusPagesShowStatusPageCustomerPageResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60851,6 +61145,7 @@ type TelemetryV2UpdateDataSourceResponse struct {
 	JSON200      *TelemetryUpdateDataSourceResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60886,6 +61181,7 @@ type UsersV2ListResponse struct {
 	JSON200      *UsersListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60921,6 +61217,7 @@ type UsersV2ShowResponse struct {
 	JSON200      *UsersShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60955,6 +61252,7 @@ type UsersV2RevokeSessionsResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -60990,6 +61288,7 @@ type UsersV2ListNotificationMethodsResponse struct {
 	JSON200      *UsersListNotificationMethodsResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61025,6 +61324,7 @@ type UsersV2ListNotificationRulesResponse struct {
 	JSON200      *UsersListNotificationRulesResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61060,6 +61360,7 @@ type UsersV2ShowPagingProviderResponse struct {
 	JSON200      *UsersShowPagingProviderResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61094,6 +61395,7 @@ type UsersV2UpdatePagingProviderResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61129,6 +61431,7 @@ type WorkflowRunsV2ListResponse struct {
 	JSON200      *WorkflowRunsListResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61164,6 +61467,7 @@ type WorkflowRunsV2ShowResponse struct {
 	JSON200      *WorkflowRunsShowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61199,6 +61503,7 @@ type WorkflowsV2ListWorkflowsResponse struct {
 	JSON200      *WorkflowsListWorkflowsResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61234,6 +61539,7 @@ type WorkflowsV2CreateWorkflowResponse struct {
 	JSON201      *WorkflowsCreateWorkflowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61268,6 +61574,7 @@ type WorkflowsV2DestroyWorkflowResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61303,6 +61610,7 @@ type WorkflowsV2ShowWorkflowResponse struct {
 	JSON200      *WorkflowsShowWorkflowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61338,6 +61646,7 @@ type WorkflowsV2UpdateWorkflowResponse struct {
 	JSON200      *WorkflowsUpdateWorkflowResultV2
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61373,6 +61682,7 @@ type ActionsV3ListResponse struct {
 	JSON200      *ActionsListResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61408,6 +61718,7 @@ type ActionsV3CreateResponse struct {
 	JSON201      *ActionsCreateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61442,6 +61753,7 @@ type ActionsV3DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61477,6 +61789,7 @@ type ActionsV3ShowResponse struct {
 	JSON200      *ActionsShowResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61512,6 +61825,7 @@ type ActionsV3UpdateResponse struct {
 	JSON200      *ActionsUpdateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61547,6 +61861,7 @@ type AlertGroupingPreferencesV3ListResponse struct {
 	JSON200      *AlertGroupingPreferencesListResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61582,6 +61897,7 @@ type AlertGroupingPreferencesV3CreateResponse struct {
 	JSON201      *AlertGroupingPreferencesCreateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61616,6 +61932,7 @@ type AlertGroupingPreferencesV3DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61651,6 +61968,7 @@ type AlertGroupingPreferencesV3ShowResponse struct {
 	JSON200      *AlertGroupingPreferencesShowResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61686,6 +62004,7 @@ type AlertGroupingPreferencesV3UpdateResponse struct {
 	JSON200      *AlertGroupingPreferencesUpdateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61721,6 +62040,7 @@ type AlertRoutesV3ListResponse struct {
 	JSON200      *AlertRoutesListResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61756,6 +62076,7 @@ type AlertRoutesV3CreateResponse struct {
 	JSON201      *AlertRoutesCreateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61790,6 +62111,7 @@ type AlertRoutesV3DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61825,6 +62147,7 @@ type AlertRoutesV3ShowResponse struct {
 	JSON200      *AlertRoutesShowResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61860,6 +62183,7 @@ type AlertRoutesV3UpdateResponse struct {
 	JSON200      *AlertRoutesUpdateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61895,6 +62219,7 @@ type AlertRulesV3ListResponse struct {
 	JSON200      *AlertRulesListResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61930,6 +62255,7 @@ type AlertRulesV3CreateResponse struct {
 	JSON201      *AlertRulesCreateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61964,6 +62290,7 @@ type AlertRulesV3DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -61999,6 +62326,7 @@ type AlertRulesV3ShowResponse struct {
 	JSON200      *AlertRulesShowResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62034,6 +62362,7 @@ type AlertRulesV3UpdateResponse struct {
 	JSON200      *AlertRulesUpdateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62069,6 +62398,7 @@ type CatalogV3ListEntriesResponse struct {
 	JSON200      *CatalogListEntriesResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62104,6 +62434,7 @@ type CatalogV3CreateEntryResponse struct {
 	JSON201      *CatalogCreateEntryResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62138,6 +62469,7 @@ type CatalogV3BulkArchiveEntriesResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62172,6 +62504,7 @@ type CatalogV3BulkUpdateEntriesResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62206,6 +62539,7 @@ type CatalogV3DestroyEntryResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62241,6 +62575,7 @@ type CatalogV3ShowEntryResponse struct {
 	JSON200      *CatalogShowEntryResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62276,6 +62611,7 @@ type CatalogV3UpdateEntryResponse struct {
 	JSON200      *CatalogUpdateEntryResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62311,6 +62647,7 @@ type CatalogV3ListResourcesResponse struct {
 	JSON200      *CatalogListResourcesResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62346,6 +62683,7 @@ type CatalogV3ListTypesResponse struct {
 	JSON200      *CatalogListTypesResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62381,6 +62719,7 @@ type CatalogV3CreateTypeResponse struct {
 	JSON201      *CatalogCreateTypeResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62415,6 +62754,7 @@ type CatalogV3DestroyTypeResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62450,6 +62790,7 @@ type CatalogV3ShowTypeResponse struct {
 	JSON200      *CatalogShowTypeResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62485,6 +62826,7 @@ type CatalogV3UpdateTypeResponse struct {
 	JSON200      *CatalogUpdateTypeResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62520,6 +62862,7 @@ type CatalogV3UpdateTypeSchemaResponse struct {
 	JSON200      *CatalogUpdateTypeSchemaResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62555,6 +62898,7 @@ type FollowUpsV3ListResponse struct {
 	JSON200      *FollowUpsListResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62590,6 +62934,7 @@ type FollowUpsV3CreateResponse struct {
 	JSON201      *FollowUpsCreateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62625,6 +62970,7 @@ type FollowUpsV3CreateFromLinkResponse struct {
 	JSON201      *FollowUpsCreateFromLinkResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62659,6 +63005,7 @@ type FollowUpsV3DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62694,6 +63041,7 @@ type FollowUpsV3ShowResponse struct {
 	JSON200      *FollowUpsShowResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62729,6 +63077,7 @@ type FollowUpsV3UpdateResponse struct {
 	JSON200      *FollowUpsUpdateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62764,6 +63113,7 @@ type FollowUpsV3ConnectExternalIssueResponse struct {
 	JSON200      *FollowUpsConnectExternalIssueResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62799,6 +63149,7 @@ type IncidentFormsV3ListResponse struct {
 	JSON200      *IncidentFormsListResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62834,6 +63185,7 @@ type IncidentFormsV3CreateResponse struct {
 	JSON201      *IncidentFormsCreateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62868,6 +63220,7 @@ type IncidentFormsV3DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62903,6 +63256,7 @@ type IncidentFormsV3ShowResponse struct {
 	JSON200      *IncidentFormsShowResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62938,6 +63292,7 @@ type IncidentFormsV3UpdateResponse struct {
 	JSON200      *IncidentFormsUpdateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -62973,6 +63328,7 @@ type TeamGroupingPreferencesV3ListResponse struct {
 	JSON200      *TeamGroupingPreferencesListResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -63008,6 +63364,7 @@ type TeamGroupingPreferencesV3CreateResponse struct {
 	JSON201      *TeamGroupingPreferencesCreateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -63042,6 +63399,7 @@ type TeamGroupingPreferencesV3DeleteResponse struct {
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -63077,6 +63435,7 @@ type TeamGroupingPreferencesV3ShowResponse struct {
 	JSON200      *TeamGroupingPreferencesShowResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -63112,6 +63471,7 @@ type TeamGroupingPreferencesV3UpdateResponse struct {
 	JSON200      *TeamGroupingPreferencesUpdateResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -63147,6 +63507,7 @@ type TeamsV3ListResponse struct {
 	JSON200      *TeamsListResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -63182,6 +63543,7 @@ type TeamsV3ShowResponse struct {
 	JSON200      *TeamsShowResultV3
 	JSON400      *ErrorResponse
 	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
 	JSON403      *ErrorResponse
 	JSON404      *ErrorResponse
 	JSON405      *ErrorResponse
@@ -67789,6 +68151,13 @@ func parseActionsV1ListResponse(rsp *http.Response) (*ActionsV1ListResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -67905,6 +68274,13 @@ func parseActionsV1ShowResponse(rsp *http.Response) (*ActionsV1ShowResponse, err
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -68023,6 +68399,13 @@ func parseAlertNotesV1ListResponse(rsp *http.Response) (*AlertNotesV1ListRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -68140,6 +68523,13 @@ func parseAlertNotesV1CreateResponse(rsp *http.Response) (*AlertNotesV1CreateRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -68249,6 +68639,13 @@ func parseAlertNotesV1DeleteResponse(rsp *http.Response) (*AlertNotesV1DeleteRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -68367,6 +68764,13 @@ func parseAlertNotesV1ShowResponse(rsp *http.Response) (*AlertNotesV1ShowRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -68483,6 +68887,13 @@ func parseAlertNotesV1UpdateResponse(rsp *http.Response) (*AlertNotesV1UpdateRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -68601,6 +69012,13 @@ func parseAPIKeysV1ListResponse(rsp *http.Response) (*APIKeysV1ListResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -68718,6 +69136,13 @@ func parseAPIKeysV1CreateResponse(rsp *http.Response) (*APIKeysV1CreateResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -68827,6 +69252,13 @@ func parseAPIKeysV1DeleteResponse(rsp *http.Response) (*APIKeysV1DeleteResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -68945,6 +69377,13 @@ func parseAPIKeysV1ShowResponse(rsp *http.Response) (*APIKeysV1ShowResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -69061,6 +69500,13 @@ func parseAPIKeysV1UpdateResponse(rsp *http.Response) (*APIKeysV1UpdateResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -69179,6 +69625,13 @@ func parseAPIKeysV1RotateResponse(rsp *http.Response) (*APIKeysV1RotateResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -69295,6 +69748,13 @@ func parseCustomFieldOptionsV1ListResponse(rsp *http.Response) (*CustomFieldOpti
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -69413,6 +69873,13 @@ func parseCustomFieldOptionsV1CreateResponse(rsp *http.Response) (*CustomFieldOp
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -69522,6 +69989,13 @@ func parseCustomFieldOptionsV1DeleteResponse(rsp *http.Response) (*CustomFieldOp
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -69640,6 +70114,13 @@ func parseCustomFieldOptionsV1ShowResponse(rsp *http.Response) (*CustomFieldOpti
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -69756,6 +70237,13 @@ func parseCustomFieldOptionsV1UpdateResponse(rsp *http.Response) (*CustomFieldOp
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -69874,6 +70362,13 @@ func parseCustomFieldsV1ListResponse(rsp *http.Response) (*CustomFieldsV1ListRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -69991,6 +70486,13 @@ func parseCustomFieldsV1CreateResponse(rsp *http.Response) (*CustomFieldsV1Creat
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -70100,6 +70602,13 @@ func parseCustomFieldsV1DeleteResponse(rsp *http.Response) (*CustomFieldsV1Delet
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -70218,6 +70727,13 @@ func parseCustomFieldsV1ShowResponse(rsp *http.Response) (*CustomFieldsV1ShowRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -70334,6 +70850,13 @@ func parseCustomFieldsV1UpdateResponse(rsp *http.Response) (*CustomFieldsV1Updat
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -70452,6 +70975,13 @@ func parseUtilitiesV1IdentityResponse(rsp *http.Response) (*UtilitiesV1IdentityR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -70568,6 +71098,13 @@ func parseIncidentAttachmentsV1ListResponse(rsp *http.Response) (*IncidentAttach
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -70686,6 +71223,13 @@ func parseIncidentAttachmentsV1CreateResponse(rsp *http.Response) (*IncidentAtta
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -70795,6 +71339,13 @@ func parseIncidentAttachmentsV1DeleteResponse(rsp *http.Response) (*IncidentAtta
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -70913,6 +71464,13 @@ func parseIncidentMembershipsV1CreateResponse(rsp *http.Response) (*IncidentMemb
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -71022,6 +71580,13 @@ func parseIncidentMembershipsV1RevokeResponse(rsp *http.Response) (*IncidentMemb
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -71140,6 +71705,13 @@ func parseIncidentRelationshipsV1ListResponse(rsp *http.Response) (*IncidentRela
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -71256,6 +71828,13 @@ func parseIncidentRolesV1ListResponse(rsp *http.Response) (*IncidentRolesV1ListR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -71374,6 +71953,13 @@ func parseIncidentRolesV1CreateResponse(rsp *http.Response) (*IncidentRolesV1Cre
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -71483,6 +72069,13 @@ func parseIncidentRolesV1DeleteResponse(rsp *http.Response) (*IncidentRolesV1Del
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -71601,6 +72194,13 @@ func parseIncidentRolesV1ShowResponse(rsp *http.Response) (*IncidentRolesV1ShowR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -71717,6 +72317,13 @@ func parseIncidentRolesV1UpdateResponse(rsp *http.Response) (*IncidentRolesV1Upd
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -71835,6 +72442,13 @@ func parseIncidentStatusesV1ListResponse(rsp *http.Response) (*IncidentStatusesV
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -71952,6 +72566,13 @@ func parseIncidentStatusesV1CreateResponse(rsp *http.Response) (*IncidentStatuse
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -72061,6 +72682,13 @@ func parseIncidentStatusesV1DeleteResponse(rsp *http.Response) (*IncidentStatuse
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -72179,6 +72807,13 @@ func parseIncidentStatusesV1ShowResponse(rsp *http.Response) (*IncidentStatusesV
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -72295,6 +72930,13 @@ func parseIncidentStatusesV1UpdateResponse(rsp *http.Response) (*IncidentStatuse
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -72413,6 +73055,13 @@ func parseIncidentTeamMembershipsV1CreateResponse(rsp *http.Response) (*Incident
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -72522,6 +73171,13 @@ func parseIncidentTeamMembershipsV1RevokeResponse(rsp *http.Response) (*Incident
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -72640,6 +73296,13 @@ func parseIncidentTemplatesV1ListResponse(rsp *http.Response) (*IncidentTemplate
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -72756,6 +73419,13 @@ func parseIncidentTemplatesV1CreateResponse(rsp *http.Response) (*IncidentTempla
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -72874,6 +73544,13 @@ func parseIncidentTemplatesV1ValidateResponse(rsp *http.Response) (*IncidentTemp
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -72983,6 +73660,13 @@ func parseIncidentTemplatesV1DestroyResponse(rsp *http.Response) (*IncidentTempl
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -73101,6 +73785,13 @@ func parseIncidentTemplatesV1ShowResponse(rsp *http.Response) (*IncidentTemplate
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -73217,6 +73908,13 @@ func parseIncidentTemplatesV1UpdateResponse(rsp *http.Response) (*IncidentTempla
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -73335,6 +74033,13 @@ func parseIncidentTypesV1ListResponse(rsp *http.Response) (*IncidentTypesV1ListR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -73451,6 +74156,13 @@ func parseIncidentTypesV1ShowResponse(rsp *http.Response) (*IncidentTypesV1ShowR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -73569,6 +74281,13 @@ func parseIncidentsV1ListResponse(rsp *http.Response) (*IncidentsV1ListResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -73685,6 +74404,13 @@ func parseIncidentsV1CreateResponse(rsp *http.Response) (*IncidentsV1CreateRespo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -73803,6 +74529,13 @@ func parseIncidentsV1ShowResponse(rsp *http.Response) (*IncidentsV1ShowResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -73919,6 +74652,13 @@ func parseIPAllowlistsV1ShowIPAllowlistResponse(rsp *http.Response) (*IPAllowlis
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -74037,6 +74777,13 @@ func parseIPAllowlistsV1UpdateIPAllowlistResponse(rsp *http.Response) (*IPAllowl
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -74153,6 +74900,13 @@ func parseUtilitiesV1IPRangesResponse(rsp *http.Response) (*UtilitiesV1IPRangesR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -74271,6 +75025,13 @@ func parseMaintenanceWindowsV1ListResponse(rsp *http.Response) (*MaintenanceWind
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -74388,6 +75149,13 @@ func parseMaintenanceWindowsV1CreateResponse(rsp *http.Response) (*MaintenanceWi
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -74497,6 +75265,13 @@ func parseMaintenanceWindowsV1DeleteResponse(rsp *http.Response) (*MaintenanceWi
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -74615,6 +75390,13 @@ func parseMaintenanceWindowsV1ShowResponse(rsp *http.Response) (*MaintenanceWind
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -74731,6 +75513,13 @@ func parseMaintenanceWindowsV1UpdateResponse(rsp *http.Response) (*MaintenanceWi
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -74849,6 +75638,13 @@ func parseUtilitiesV1OpenAPIV3Response(rsp *http.Response) (*UtilitiesV1OpenAPIV
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -74965,6 +75761,13 @@ func parsePostmortemDocumentsV1ListResponse(rsp *http.Response) (*PostmortemDocu
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -75083,6 +75886,13 @@ func parsePostmortemDocumentsV1AttachResponse(rsp *http.Response) (*PostmortemDo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -75199,6 +76009,13 @@ func parsePostmortemDocumentsV1ShowResponse(rsp *http.Response) (*PostmortemDocu
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -75317,6 +76134,13 @@ func parsePostmortemDocumentsV1UpdateStatusResponse(rsp *http.Response) (*Postmo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -75433,6 +76257,13 @@ func parsePostmortemDocumentsV1ShowContentResponse(rsp *http.Response) (*Postmor
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -75551,6 +76382,13 @@ func parseSeveritiesV1ListResponse(rsp *http.Response) (*SeveritiesV1ListRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -75668,6 +76506,13 @@ func parseSeveritiesV1CreateResponse(rsp *http.Response) (*SeveritiesV1CreateRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -75777,6 +76622,13 @@ func parseSeveritiesV1DeleteResponse(rsp *http.Response) (*SeveritiesV1DeleteRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -75895,6 +76747,13 @@ func parseSeveritiesV1ShowResponse(rsp *http.Response) (*SeveritiesV1ShowRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -76011,6 +76870,13 @@ func parseSeveritiesV1UpdateResponse(rsp *http.Response) (*SeveritiesV1UpdateRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -76129,6 +76995,13 @@ func parseStatusPagesV1ListResponseIncidentsResponse(rsp *http.Response) (*Statu
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -76245,6 +77118,13 @@ func parseActionsV2ListResponse(rsp *http.Response) (*ActionsV2ListResponse, err
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -76363,6 +77243,13 @@ func parseActionsV2CreateResponse(rsp *http.Response) (*ActionsV2CreateResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -76472,6 +77359,13 @@ func parseActionsV2DeleteResponse(rsp *http.Response) (*ActionsV2DeleteResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -76590,6 +77484,13 @@ func parseActionsV2ShowResponse(rsp *http.Response) (*ActionsV2ShowResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -76706,6 +77607,13 @@ func parseActionsV2UpdateResponse(rsp *http.Response) (*ActionsV2UpdateResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -76824,6 +77732,13 @@ func parseAlertAttachmentsV2ListResponse(rsp *http.Response) (*AlertAttachmentsV
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -76941,6 +77856,13 @@ func parseAlertAttachmentsV2CreateResponse(rsp *http.Response) (*AlertAttachment
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -77050,6 +77972,13 @@ func parseAlertAttachmentsV2DeleteResponse(rsp *http.Response) (*AlertAttachment
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -77168,6 +78097,13 @@ func parseAlertAttributesV2ListResponse(rsp *http.Response) (*AlertAttributesV2L
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -77285,6 +78221,13 @@ func parseAlertAttributesV2CreateResponse(rsp *http.Response) (*AlertAttributesV
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -77394,6 +78337,13 @@ func parseAlertAttributesV2DestroyResponse(rsp *http.Response) (*AlertAttributes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -77512,6 +78462,13 @@ func parseAlertAttributesV2ShowResponse(rsp *http.Response) (*AlertAttributesV2S
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -77628,6 +78585,13 @@ func parseAlertAttributesV2UpdateResponse(rsp *http.Response) (*AlertAttributesV
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -77746,6 +78710,13 @@ func parseAlertEventsV2CreateHTTPResponse(rsp *http.Response) (*AlertEventsV2Cre
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -77862,6 +78833,13 @@ func parseAlertRoutesV2ListResponse(rsp *http.Response) (*AlertRoutesV2ListRespo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -77980,6 +78958,13 @@ func parseAlertRoutesV2CreateResponse(rsp *http.Response) (*AlertRoutesV2CreateR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -78089,6 +79074,13 @@ func parseAlertRoutesV2DeleteResponse(rsp *http.Response) (*AlertRoutesV2DeleteR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -78207,6 +79199,13 @@ func parseAlertRoutesV2ShowResponse(rsp *http.Response) (*AlertRoutesV2ShowRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -78323,6 +79322,13 @@ func parseAlertRoutesV2UpdateResponse(rsp *http.Response) (*AlertRoutesV2UpdateR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -78441,6 +79447,13 @@ func parseAlertSourcesV2ListResponse(rsp *http.Response) (*AlertSourcesV2ListRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -78558,6 +79571,13 @@ func parseAlertSourcesV2CreateResponse(rsp *http.Response) (*AlertSourcesV2Creat
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -78668,6 +79688,13 @@ func parseAlertSourcesV2ValidateResponse(rsp *http.Response) (*AlertSourcesV2Val
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -78777,6 +79804,13 @@ func parseAlertSourcesV2DeleteResponse(rsp *http.Response) (*AlertSourcesV2Delet
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -78895,6 +79929,13 @@ func parseAlertSourcesV2ShowResponse(rsp *http.Response) (*AlertSourcesV2ShowRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -79011,6 +80052,13 @@ func parseAlertSourcesV2UpdateResponse(rsp *http.Response) (*AlertSourcesV2Updat
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -79129,6 +80177,13 @@ func parseAlertsV2ListAlertTagsResponse(rsp *http.Response) (*AlertsV2ListAlertT
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -79245,6 +80300,13 @@ func parseAlertsV2ListResponse(rsp *http.Response) (*AlertsV2ListResponse, error
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -79363,6 +80425,13 @@ func parseAlertsV2ShowResponse(rsp *http.Response) (*AlertsV2ShowResponse, error
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -79479,6 +80548,13 @@ func parseAlertsV2AddTagsResponse(rsp *http.Response) (*AlertsV2AddTagsResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -79597,6 +80673,13 @@ func parseAlertsV2RemoveTagsResponse(rsp *http.Response) (*AlertsV2RemoveTagsRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -79713,6 +80796,13 @@ func parseAlertsV2ResolveResponse(rsp *http.Response) (*AlertsV2ResolveResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -79831,6 +80921,13 @@ func parseAlertsV2SetTagsResponse(rsp *http.Response) (*AlertsV2SetTagsResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -79947,6 +81044,13 @@ func parseAnnouncementRulesV2ListResponse(rsp *http.Response) (*AnnouncementRule
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -80065,6 +81169,13 @@ func parseAnnouncementRulesV2CreateResponse(rsp *http.Response) (*AnnouncementRu
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -80174,6 +81285,13 @@ func parseAnnouncementRulesV2DestroyResponse(rsp *http.Response) (*AnnouncementR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -80292,6 +81410,13 @@ func parseAnnouncementRulesV2ShowResponse(rsp *http.Response) (*AnnouncementRule
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -80408,6 +81533,13 @@ func parseAnnouncementRulesV2UpdateResponse(rsp *http.Response) (*AnnouncementRu
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -80526,6 +81658,13 @@ func parseAnnouncementTemplatesV2ListResponse(rsp *http.Response) (*Announcement
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -80643,6 +81782,13 @@ func parseAnnouncementTemplatesV2CreateResponse(rsp *http.Response) (*Announceme
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -80752,6 +81898,13 @@ func parseAnnouncementTemplatesV2DestroyResponse(rsp *http.Response) (*Announcem
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -80870,6 +82023,13 @@ func parseAnnouncementTemplatesV2ShowResponse(rsp *http.Response) (*Announcement
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -80986,6 +82146,13 @@ func parseAnnouncementTemplatesV2UpdateResponse(rsp *http.Response) (*Announceme
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -81104,6 +82271,13 @@ func parseCallRoutesV2ListResponse(rsp *http.Response) (*CallRoutesV2ListRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -81220,6 +82394,13 @@ func parseCallRoutesV2ListAllowedCallersResponse(rsp *http.Response) (*CallRoute
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -81338,6 +82519,13 @@ func parseCallRoutesV2CreateAllowedCallerResponse(rsp *http.Response) (*CallRout
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -81447,6 +82635,13 @@ func parseCallRoutesV2DestroyAllowedCallerResponse(rsp *http.Response) (*CallRou
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -81565,6 +82760,13 @@ func parseCallRoutesV2ShowAllowedCallerResponse(rsp *http.Response) (*CallRoutes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -81681,6 +82883,13 @@ func parseCallRoutesV2UpdateAllowedCallerResponse(rsp *http.Response) (*CallRout
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -81799,6 +83008,13 @@ func parseCallRoutesV2ListOptionsResponse(rsp *http.Response) (*CallRoutesV2List
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -81916,6 +83132,13 @@ func parseCallRoutesV2CreateOptionResponse(rsp *http.Response) (*CallRoutesV2Cre
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -82025,6 +83248,13 @@ func parseCallRoutesV2DestroyOptionResponse(rsp *http.Response) (*CallRoutesV2De
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -82143,6 +83373,13 @@ func parseCallRoutesV2ShowOptionResponse(rsp *http.Response) (*CallRoutesV2ShowO
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -82259,6 +83496,13 @@ func parseCallRoutesV2UpdateOptionResponse(rsp *http.Response) (*CallRoutesV2Upd
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -82377,6 +83621,13 @@ func parseCallRoutesV2ShowResponse(rsp *http.Response) (*CallRoutesV2ShowRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -82493,6 +83744,13 @@ func parseCallRoutesV2UpdateResponse(rsp *http.Response) (*CallRoutesV2UpdateRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -82611,6 +83869,13 @@ func parseCallSessionsV2ListResponse(rsp *http.Response) (*CallSessionsV2ListRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -82727,6 +83992,13 @@ func parseCallTranscriptEntriesV2ListResponse(rsp *http.Response) (*CallTranscri
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -82845,6 +84117,13 @@ func parseCatalogV2ListEntriesResponse(rsp *http.Response) (*CatalogV2ListEntrie
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -82962,6 +84241,13 @@ func parseCatalogV2CreateEntryResponse(rsp *http.Response) (*CatalogV2CreateEntr
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -83071,6 +84357,13 @@ func parseCatalogV2DestroyEntryResponse(rsp *http.Response) (*CatalogV2DestroyEn
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -83189,6 +84482,13 @@ func parseCatalogV2ShowEntryResponse(rsp *http.Response) (*CatalogV2ShowEntryRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -83305,6 +84605,13 @@ func parseCatalogV2UpdateEntryResponse(rsp *http.Response) (*CatalogV2UpdateEntr
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -83423,6 +84730,13 @@ func parseCatalogV2ListResourcesResponse(rsp *http.Response) (*CatalogV2ListReso
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -83539,6 +84853,13 @@ func parseCatalogV2ListTypesResponse(rsp *http.Response) (*CatalogV2ListTypesRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -83657,6 +84978,13 @@ func parseCatalogV2CreateTypeResponse(rsp *http.Response) (*CatalogV2CreateTypeR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -83766,6 +85094,13 @@ func parseCatalogV2DestroyTypeResponse(rsp *http.Response) (*CatalogV2DestroyTyp
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -83884,6 +85219,13 @@ func parseCatalogV2ShowTypeResponse(rsp *http.Response) (*CatalogV2ShowTypeRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -84000,6 +85342,13 @@ func parseCatalogV2UpdateTypeResponse(rsp *http.Response) (*CatalogV2UpdateTypeR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -84118,6 +85467,13 @@ func parseCatalogV2UpdateTypeSchemaResponse(rsp *http.Response) (*CatalogV2Updat
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -84234,6 +85590,13 @@ func parseCustomFieldsV2ListResponse(rsp *http.Response) (*CustomFieldsV2ListRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -84352,6 +85715,13 @@ func parseCustomFieldsV2CreateResponse(rsp *http.Response) (*CustomFieldsV2Creat
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -84461,6 +85831,13 @@ func parseCustomFieldsV2DeleteResponse(rsp *http.Response) (*CustomFieldsV2Delet
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -84579,6 +85956,13 @@ func parseCustomFieldsV2ShowResponse(rsp *http.Response) (*CustomFieldsV2ShowRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -84695,6 +86079,13 @@ func parseCustomFieldsV2UpdateResponse(rsp *http.Response) (*CustomFieldsV2Updat
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -84813,6 +86204,13 @@ func parseEscalationPathTemplatesV2ListResponse(rsp *http.Response) (*Escalation
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -84930,6 +86328,13 @@ func parseEscalationPathTemplatesV2CreateResponse(rsp *http.Response) (*Escalati
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -85039,6 +86444,13 @@ func parseEscalationPathTemplatesV2DestroyResponse(rsp *http.Response) (*Escalat
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -85157,6 +86569,13 @@ func parseEscalationPathTemplatesV2ShowResponse(rsp *http.Response) (*Escalation
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -85273,6 +86692,13 @@ func parseEscalationPathTemplatesV2UpdateResponse(rsp *http.Response) (*Escalati
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -85391,6 +86817,13 @@ func parseEscalationPathsV2ListResponse(rsp *http.Response) (*EscalationPathsV2L
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -85508,6 +86941,13 @@ func parseEscalationPathsV2CreateResponse(rsp *http.Response) (*EscalationPathsV
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -85617,6 +87057,13 @@ func parseEscalationPathsV2DestroyResponse(rsp *http.Response) (*EscalationPaths
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -85735,6 +87182,13 @@ func parseEscalationPathsV2ShowResponse(rsp *http.Response) (*EscalationPathsV2S
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -85851,6 +87305,13 @@ func parseEscalationPathsV2UpdateResponse(rsp *http.Response) (*EscalationPathsV
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -85969,6 +87430,13 @@ func parseEscalationsV2ListResponse(rsp *http.Response) (*EscalationsV2ListRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -86085,6 +87553,13 @@ func parseEscalationsV2CreateResponse(rsp *http.Response) (*EscalationsV2CreateR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -86203,6 +87678,13 @@ func parseEscalationsV2CheckEscalationPermissionsResponse(rsp *http.Response) (*
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -86320,6 +87802,13 @@ func parseEscalationsV2ReassignEscalationResponse(rsp *http.Response) (*Escalati
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -86429,6 +87918,13 @@ func parseEscalationsV2RespondEscalationResponse(rsp *http.Response) (*Escalatio
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -86547,6 +88043,13 @@ func parseEscalationsV2ShowResponse(rsp *http.Response) (*EscalationsV2ShowRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -86656,6 +88159,13 @@ func parseEscalationsV2CancelEscalationResponse(rsp *http.Response) (*Escalation
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -86774,6 +88284,13 @@ func parseFollowUpsV2ListResponse(rsp *http.Response) (*FollowUpsV2ListResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -86891,6 +88408,13 @@ func parseFollowUpsV2CreateResponse(rsp *http.Response) (*FollowUpsV2CreateRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -87000,6 +88524,13 @@ func parseFollowUpsV2DeleteResponse(rsp *http.Response) (*FollowUpsV2DeleteRespo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -87118,6 +88649,13 @@ func parseFollowUpsV2ShowResponse(rsp *http.Response) (*FollowUpsV2ShowResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -87234,6 +88772,13 @@ func parseFollowUpsV2UpdateResponse(rsp *http.Response) (*FollowUpsV2UpdateRespo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -87352,6 +88897,13 @@ func parseFollowUpsV2ConnectExternalIssueResponse(rsp *http.Response) (*FollowUp
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -87468,6 +89020,13 @@ func parseGlossaryEntriesV2ListResponse(rsp *http.Response) (*GlossaryEntriesV2L
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -87586,6 +89145,13 @@ func parseGlossaryEntriesV2CreateResponse(rsp *http.Response) (*GlossaryEntriesV
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -87703,6 +89269,13 @@ func parseGlossaryEntriesV2UpdateRanksResponse(rsp *http.Response) (*GlossaryEnt
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -87812,6 +89385,13 @@ func parseGlossaryEntriesV2DestroyResponse(rsp *http.Response) (*GlossaryEntries
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -87930,6 +89510,13 @@ func parseGlossaryEntriesV2ShowResponse(rsp *http.Response) (*GlossaryEntriesV2S
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -88047,6 +89634,13 @@ func parseGlossaryEntriesV2UpdateResponse(rsp *http.Response) (*GlossaryEntriesV
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -88157,6 +89751,13 @@ func parseHeartbeatV2Ping1Response(rsp *http.Response) (*HeartbeatV2Ping1Respons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -88266,6 +89867,13 @@ func parseHeartbeatV2PingResponse(rsp *http.Response) (*HeartbeatV2PingResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -88384,6 +89992,13 @@ func parseIncidentActivityLogEntriesV2ListResponse(rsp *http.Response) (*Inciden
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -88500,6 +90115,13 @@ func parseAlertsV2ListIncidentAlertsResponse(rsp *http.Response) (*AlertsV2ListI
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -88618,6 +90240,13 @@ func parseAlertsV2CreateIncidentAlertResponse(rsp *http.Response) (*AlertsV2Crea
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -88734,6 +90363,13 @@ func parseAlertsV2TransitionIncidentAlertResponse(rsp *http.Response) (*AlertsV2
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -88852,6 +90488,13 @@ func parseIncidentParticipantWorkloadsV2ListHoursResponse(rsp *http.Response) (*
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -88968,6 +90611,13 @@ func parseIncidentParticipantWorkloadsV2ListResponse(rsp *http.Response) (*Incid
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -89086,6 +90736,13 @@ func parseIncidentParticipantsV2ListResponse(rsp *http.Response) (*IncidentParti
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -89202,6 +90859,13 @@ func parseIncidentRolesV2ListResponse(rsp *http.Response) (*IncidentRolesV2ListR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -89320,6 +90984,13 @@ func parseIncidentRolesV2CreateResponse(rsp *http.Response) (*IncidentRolesV2Cre
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -89429,6 +91100,13 @@ func parseIncidentRolesV2DeleteResponse(rsp *http.Response) (*IncidentRolesV2Del
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -89547,6 +91225,13 @@ func parseIncidentRolesV2ShowResponse(rsp *http.Response) (*IncidentRolesV2ShowR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -89663,6 +91348,13 @@ func parseIncidentRolesV2UpdateResponse(rsp *http.Response) (*IncidentRolesV2Upd
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -89781,6 +91473,13 @@ func parseIncidentTimelineItemsV2ListResponse(rsp *http.Response) (*IncidentTime
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -89897,6 +91596,13 @@ func parseIncidentTimelineItemsV2CreateResponse(rsp *http.Response) (*IncidentTi
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -90015,6 +91721,13 @@ func parseIncidentTimelineItemsV2UpdateResponse(rsp *http.Response) (*IncidentTi
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -90131,6 +91844,13 @@ func parseIncidentTimestampsV2ListResponse(rsp *http.Response) (*IncidentTimesta
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -90249,6 +91969,13 @@ func parseIncidentTimestampsV2ShowResponse(rsp *http.Response) (*IncidentTimesta
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -90365,6 +92092,13 @@ func parseIncidentUpdatesV2ListResponse(rsp *http.Response) (*IncidentUpdatesV2L
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -90483,6 +92217,13 @@ func parseIncidentUpdatesV2CreateResponse(rsp *http.Response) (*IncidentUpdatesV
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -90599,6 +92340,13 @@ func parseIncidentsV2ListResponse(rsp *http.Response) (*IncidentsV2ListResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -90717,6 +92465,13 @@ func parseIncidentsV2CreateResponse(rsp *http.Response) (*IncidentsV2CreateRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -90834,6 +92589,13 @@ func parseIncidentsV2ShowResponse(rsp *http.Response) (*IncidentsV2ShowResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -90943,6 +92705,13 @@ func parseIncidentsV2ConnectExternalIssueResponse(rsp *http.Response) (*Incident
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -91061,6 +92830,13 @@ func parseIncidentsV2EditResponse(rsp *http.Response) (*IncidentsV2EditResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -91177,6 +92953,13 @@ func parseIncidentsV2ImportPostmortemDocumentResponse(rsp *http.Response) (*Inci
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -91295,6 +93078,13 @@ func parseManagedResourcesV2CreateManagedResourceResponse(rsp *http.Response) (*
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -91411,6 +93201,13 @@ func parseOnCallNotificationPausesV2ListResponse(rsp *http.Response) (*OnCallNot
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -91529,6 +93326,13 @@ func parseOnCallNotificationPausesV2ShowResponse(rsp *http.Response) (*OnCallNot
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -91645,6 +93449,13 @@ func parsePayConfigsV2ListResponse(rsp *http.Response) (*PayConfigsV2ListRespons
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -91763,6 +93574,13 @@ func parsePayConfigsV2CreateResponse(rsp *http.Response) (*PayConfigsV2CreateRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -91872,6 +93690,13 @@ func parsePayConfigsV2DestroyResponse(rsp *http.Response) (*PayConfigsV2DestroyR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -91990,6 +93815,13 @@ func parsePayConfigsV2ShowResponse(rsp *http.Response) (*PayConfigsV2ShowRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -92106,6 +93938,13 @@ func parsePayConfigsV2UpdateResponse(rsp *http.Response) (*PayConfigsV2UpdateRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -92224,6 +94063,13 @@ func parsePayConfigsV2ListOneOffRulesResponse(rsp *http.Response) (*PayConfigsV2
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -92341,6 +94187,13 @@ func parsePayConfigsV2CreateOneOffRuleResponse(rsp *http.Response) (*PayConfigsV
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -92450,6 +94303,13 @@ func parsePayConfigsV2DestroyOneOffRuleResponse(rsp *http.Response) (*PayConfigs
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -92568,6 +94428,13 @@ func parsePayConfigsV2ShowOneOffRuleResponse(rsp *http.Response) (*PayConfigsV2S
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -92684,6 +94551,13 @@ func parsePayConfigsV2UpdateOneOffRuleResponse(rsp *http.Response) (*PayConfigsV
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -92802,6 +94676,13 @@ func parsePayConfigsV2ListWeeklyRulesResponse(rsp *http.Response) (*PayConfigsV2
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -92919,6 +94800,13 @@ func parsePayConfigsV2CreateWeeklyRuleResponse(rsp *http.Response) (*PayConfigsV
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -93028,6 +94916,13 @@ func parsePayConfigsV2DestroyWeeklyRuleResponse(rsp *http.Response) (*PayConfigs
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -93146,6 +95041,13 @@ func parsePayConfigsV2ShowWeeklyRuleResponse(rsp *http.Response) (*PayConfigsV2S
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -93262,6 +95164,13 @@ func parsePayConfigsV2UpdateWeeklyRuleResponse(rsp *http.Response) (*PayConfigsV
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -93380,6 +95289,13 @@ func parsePayReportsV2ListResponse(rsp *http.Response) (*PayReportsV2ListRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -93497,6 +95413,13 @@ func parsePayReportsV2CreateResponse(rsp *http.Response) (*PayReportsV2CreateRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -93606,6 +95529,13 @@ func parsePayReportsV2DestroyResponse(rsp *http.Response) (*PayReportsV2DestroyR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -93724,6 +95654,13 @@ func parsePayReportsV2ShowResponse(rsp *http.Response) (*PayReportsV2ShowRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -93840,6 +95777,13 @@ func parsePayReportsV2PublishResponse(rsp *http.Response) (*PayReportsV2PublishR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -93958,6 +95902,13 @@ func parsePayReportsV2UnpublishResponse(rsp *http.Response) (*PayReportsV2Unpubl
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -94067,6 +96018,13 @@ func parsePayReportsV2DownloadResponse(rsp *http.Response) (*PayReportsV2Downloa
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -94185,6 +96143,13 @@ func parsePoliciesV2ListResponse(rsp *http.Response) (*PoliciesV2ListResponse, e
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -94302,6 +96267,13 @@ func parsePoliciesV2CreateResponse(rsp *http.Response) (*PoliciesV2CreateRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -94411,6 +96383,13 @@ func parsePoliciesV2DeleteResponse(rsp *http.Response) (*PoliciesV2DeleteRespons
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -94529,6 +96508,13 @@ func parsePoliciesV2ShowResponse(rsp *http.Response) (*PoliciesV2ShowResponse, e
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -94645,6 +96631,13 @@ func parsePoliciesV2UpdateResponse(rsp *http.Response) (*PoliciesV2UpdateRespons
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -94763,6 +96756,13 @@ func parsePolicyFindingsV2ListResponse(rsp *http.Response) (*PolicyFindingsV2Lis
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -94879,6 +96879,13 @@ func parsePolicyFindingsV2ShowResponse(rsp *http.Response) (*PolicyFindingsV2Sho
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -94997,6 +97004,13 @@ func parsePolicyFindingsV2DismissResponse(rsp *http.Response) (*PolicyFindingsV2
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -95113,6 +97127,13 @@ func parsePolicyFindingsV2RestoreResponse(rsp *http.Response) (*PolicyFindingsV2
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -95231,6 +97252,13 @@ func parseSchedulesV2ListScheduleEntriesResponse(rsp *http.Response) (*Schedules
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -95347,6 +97375,13 @@ func parseSchedulesV2ListOverridesResponse(rsp *http.Response) (*SchedulesV2List
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -95465,6 +97500,13 @@ func parseSchedulesV2CreateOverrideResponse(rsp *http.Response) (*SchedulesV2Cre
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -95574,6 +97616,13 @@ func parseSchedulesV2DestroyOverrideResponse(rsp *http.Response) (*SchedulesV2De
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -95692,6 +97741,13 @@ func parseSchedulesV2ShowOverrideResponse(rsp *http.Response) (*SchedulesV2ShowO
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -95808,6 +97864,13 @@ func parseSchedulesV2UpdateOverrideResponse(rsp *http.Response) (*SchedulesV2Upd
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -95926,6 +97989,13 @@ func parseScheduleSyncTargetsV2ListResponse(rsp *http.Response) (*ScheduleSyncTa
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -96043,6 +98113,13 @@ func parseScheduleSyncTargetsV2CreateResponse(rsp *http.Response) (*ScheduleSync
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -96152,6 +98229,13 @@ func parseScheduleSyncTargetsV2DestroyResponse(rsp *http.Response) (*ScheduleSyn
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -96270,6 +98354,13 @@ func parseScheduleSyncTargetsV2ShowResponse(rsp *http.Response) (*ScheduleSyncTa
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -96386,6 +98477,13 @@ func parseScheduleSyncTargetsV2UpdateResponse(rsp *http.Response) (*ScheduleSync
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -96504,6 +98602,13 @@ func parseSchedulesV2ListResponse(rsp *http.Response) (*SchedulesV2ListResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -96621,6 +98726,13 @@ func parseSchedulesV2CreateResponse(rsp *http.Response) (*SchedulesV2CreateRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -96730,6 +98842,13 @@ func parseSchedulesV2DestroyResponse(rsp *http.Response) (*SchedulesV2DestroyRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -96848,6 +98967,13 @@ func parseSchedulesV2ShowResponse(rsp *http.Response) (*SchedulesV2ShowResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -96964,6 +99090,13 @@ func parseSchedulesV2UpdateResponse(rsp *http.Response) (*SchedulesV2UpdateRespo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -97082,6 +99215,13 @@ func parseSchedulesV2PreviewScheduleEntriesResponse(rsp *http.Response) (*Schedu
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -97198,6 +99338,13 @@ func parseSchedulesV2ListScheduleReplicasResponse(rsp *http.Response) (*Schedule
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -97316,6 +99463,13 @@ func parseSchedulesV2CreateScheduleReplicaResponse(rsp *http.Response) (*Schedul
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -97425,6 +99579,13 @@ func parseSchedulesV2DestroyScheduleReplicaResponse(rsp *http.Response) (*Schedu
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -97543,6 +99704,13 @@ func parseSchedulesV2ShowScheduleReplicaResponse(rsp *http.Response) (*Schedules
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -97659,6 +99827,13 @@ func parseSchedulesV2ListScheduleSyncRulesResponse(rsp *http.Response) (*Schedul
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -97777,6 +99952,13 @@ func parseSchedulesV2CreateScheduleSyncRuleResponse(rsp *http.Response) (*Schedu
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -97886,6 +100068,13 @@ func parseSchedulesV2DestroyScheduleSyncRuleResponse(rsp *http.Response) (*Sched
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -98004,6 +100193,13 @@ func parseSchedulesV2ShowScheduleSyncRuleResponse(rsp *http.Response) (*Schedule
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -98120,6 +100316,13 @@ func parseSchedulesV2UpdateScheduleSyncRuleResponse(rsp *http.Response) (*Schedu
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -98238,6 +100441,13 @@ func parseSecretsV2ListResponse(rsp *http.Response) (*SecretsV2ListResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -98355,6 +100565,13 @@ func parseSecretsV2CreateResponse(rsp *http.Response) (*SecretsV2CreateResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -98464,6 +100681,13 @@ func parseSecretsV2DestroyResponse(rsp *http.Response) (*SecretsV2DestroyRespons
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -98582,6 +100806,13 @@ func parseSecretsV2ShowResponse(rsp *http.Response) (*SecretsV2ShowResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -98698,6 +100929,13 @@ func parseSecretsV2UpdateResponse(rsp *http.Response) (*SecretsV2UpdateResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -98816,6 +101054,13 @@ func parseSecretsV2RotateResponse(rsp *http.Response) (*SecretsV2RotateResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -98932,6 +101177,13 @@ func parseStatusPageComponentsV2ListResponse(rsp *http.Response) (*StatusPageCom
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -99050,6 +101302,13 @@ func parseStatusPageComponentsV2CreateResponse(rsp *http.Response) (*StatusPageC
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -99159,6 +101418,13 @@ func parseStatusPageComponentsV2DestroyResponse(rsp *http.Response) (*StatusPage
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -99277,6 +101543,13 @@ func parseStatusPageComponentsV2ShowResponse(rsp *http.Response) (*StatusPageCom
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -99393,6 +101666,13 @@ func parseStatusPageComponentsV2UpdateResponse(rsp *http.Response) (*StatusPageC
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -99511,6 +101791,13 @@ func parseStatusPagesV2CreateStatusPageIncidentUpdateResponse(rsp *http.Response
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -99627,6 +101914,13 @@ func parseStatusPagesV2ListStatusPageIncidentsResponse(rsp *http.Response) (*Sta
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -99745,6 +102039,13 @@ func parseStatusPagesV2CreateStatusPageIncidentResponse(rsp *http.Response) (*St
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -99861,6 +102162,13 @@ func parseStatusPagesV2ShowStatusPageIncidentResponse(rsp *http.Response) (*Stat
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -99979,6 +102287,13 @@ func parseStatusPagesV2UpdateStatusPageIncidentResponse(rsp *http.Response) (*St
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -100095,6 +102410,13 @@ func parseStatusPagesV2CreateStatusPageMaintenanceUpdateResponse(rsp *http.Respo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -100213,6 +102535,13 @@ func parseStatusPagesV2ListStatusPageMaintenancesResponse(rsp *http.Response) (*
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -100330,6 +102659,13 @@ func parseStatusPagesV2CreateStatusPageMaintenanceResponse(rsp *http.Response) (
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -100439,6 +102775,13 @@ func parseStatusPagesV2DeleteStatusPageMaintenanceResponse(rsp *http.Response) (
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -100557,6 +102900,13 @@ func parseStatusPagesV2ShowStatusPageMaintenanceResponse(rsp *http.Response) (*S
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -100673,6 +103023,13 @@ func parseStatusPagesV2UpdateStatusPageMaintenanceResponse(rsp *http.Response) (
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -100791,6 +103148,13 @@ func parseStatusPagesV2CreateStatusPageRetrospectiveIncidentResponse(rsp *http.R
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -100907,6 +103271,13 @@ func parseStatusPagesV2ShowStatusPageStructureResponse(rsp *http.Response) (*Sta
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -101025,6 +103396,13 @@ func parseStatusPagesV2ListStatusPagesResponse(rsp *http.Response) (*StatusPages
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101141,6 +103519,13 @@ func parseStatusPagesV2ShowStatusPageResponse(rsp *http.Response) (*StatusPagesV
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -101259,6 +103644,13 @@ func parseStatusPagesV2ShowStatusPageComponentAvailabilityResponse(rsp *http.Res
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101375,6 +103767,13 @@ func parseStatusPagesV2ShowStatusPageCustomerPageResponse(rsp *http.Response) (*
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -101493,6 +103892,13 @@ func parseTelemetryV2UpdateDataSourceResponse(rsp *http.Response) (*TelemetryV2U
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101609,6 +104015,13 @@ func parseUsersV2ListResponse(rsp *http.Response) (*UsersV2ListResponse, error) 
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -101727,6 +104140,13 @@ func parseUsersV2ShowResponse(rsp *http.Response) (*UsersV2ShowResponse, error) 
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101836,6 +104256,13 @@ func parseUsersV2RevokeSessionsResponse(rsp *http.Response) (*UsersV2RevokeSessi
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -101954,6 +104381,13 @@ func parseUsersV2ListNotificationMethodsResponse(rsp *http.Response) (*UsersV2Li
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102070,6 +104504,13 @@ func parseUsersV2ListNotificationRulesResponse(rsp *http.Response) (*UsersV2List
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -102188,6 +104629,13 @@ func parseUsersV2ShowPagingProviderResponse(rsp *http.Response) (*UsersV2ShowPag
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102297,6 +104745,13 @@ func parseUsersV2UpdatePagingProviderResponse(rsp *http.Response) (*UsersV2Updat
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -102415,6 +104870,13 @@ func parseWorkflowRunsV2ListResponse(rsp *http.Response) (*WorkflowRunsV2ListRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102531,6 +104993,13 @@ func parseWorkflowRunsV2ShowResponse(rsp *http.Response) (*WorkflowRunsV2ShowRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -102649,6 +105118,13 @@ func parseWorkflowsV2ListWorkflowsResponse(rsp *http.Response) (*WorkflowsV2List
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102766,6 +105242,13 @@ func parseWorkflowsV2CreateWorkflowResponse(rsp *http.Response) (*WorkflowsV2Cre
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102875,6 +105358,13 @@ func parseWorkflowsV2DestroyWorkflowResponse(rsp *http.Response) (*WorkflowsV2De
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -102993,6 +105483,13 @@ func parseWorkflowsV2ShowWorkflowResponse(rsp *http.Response) (*WorkflowsV2ShowW
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -103109,6 +105606,13 @@ func parseWorkflowsV2UpdateWorkflowResponse(rsp *http.Response) (*WorkflowsV2Upd
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -103227,6 +105731,13 @@ func parseActionsV3ListResponse(rsp *http.Response) (*ActionsV3ListResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -103344,6 +105855,13 @@ func parseActionsV3CreateResponse(rsp *http.Response) (*ActionsV3CreateResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -103453,6 +105971,13 @@ func parseActionsV3DeleteResponse(rsp *http.Response) (*ActionsV3DeleteResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -103571,6 +106096,13 @@ func parseActionsV3ShowResponse(rsp *http.Response) (*ActionsV3ShowResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -103687,6 +106219,13 @@ func parseActionsV3UpdateResponse(rsp *http.Response) (*ActionsV3UpdateResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -103805,6 +106344,13 @@ func parseAlertGroupingPreferencesV3ListResponse(rsp *http.Response) (*AlertGrou
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -103922,6 +106468,13 @@ func parseAlertGroupingPreferencesV3CreateResponse(rsp *http.Response) (*AlertGr
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -104031,6 +106584,13 @@ func parseAlertGroupingPreferencesV3DeleteResponse(rsp *http.Response) (*AlertGr
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -104149,6 +106709,13 @@ func parseAlertGroupingPreferencesV3ShowResponse(rsp *http.Response) (*AlertGrou
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -104265,6 +106832,13 @@ func parseAlertGroupingPreferencesV3UpdateResponse(rsp *http.Response) (*AlertGr
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -104383,6 +106957,13 @@ func parseAlertRoutesV3ListResponse(rsp *http.Response) (*AlertRoutesV3ListRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -104500,6 +107081,13 @@ func parseAlertRoutesV3CreateResponse(rsp *http.Response) (*AlertRoutesV3CreateR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -104609,6 +107197,13 @@ func parseAlertRoutesV3DeleteResponse(rsp *http.Response) (*AlertRoutesV3DeleteR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -104727,6 +107322,13 @@ func parseAlertRoutesV3ShowResponse(rsp *http.Response) (*AlertRoutesV3ShowRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -104843,6 +107445,13 @@ func parseAlertRoutesV3UpdateResponse(rsp *http.Response) (*AlertRoutesV3UpdateR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -104961,6 +107570,13 @@ func parseAlertRulesV3ListResponse(rsp *http.Response) (*AlertRulesV3ListRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -105078,6 +107694,13 @@ func parseAlertRulesV3CreateResponse(rsp *http.Response) (*AlertRulesV3CreateRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -105187,6 +107810,13 @@ func parseAlertRulesV3DeleteResponse(rsp *http.Response) (*AlertRulesV3DeleteRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -105305,6 +107935,13 @@ func parseAlertRulesV3ShowResponse(rsp *http.Response) (*AlertRulesV3ShowRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -105421,6 +108058,13 @@ func parseAlertRulesV3UpdateResponse(rsp *http.Response) (*AlertRulesV3UpdateRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -105539,6 +108183,13 @@ func parseCatalogV3ListEntriesResponse(rsp *http.Response) (*CatalogV3ListEntrie
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -105656,6 +108307,13 @@ func parseCatalogV3CreateEntryResponse(rsp *http.Response) (*CatalogV3CreateEntr
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -105765,6 +108423,13 @@ func parseCatalogV3BulkArchiveEntriesResponse(rsp *http.Response) (*CatalogV3Bul
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -105876,6 +108541,13 @@ func parseCatalogV3BulkUpdateEntriesResponse(rsp *http.Response) (*CatalogV3Bulk
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -105985,6 +108657,13 @@ func parseCatalogV3DestroyEntryResponse(rsp *http.Response) (*CatalogV3DestroyEn
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -106103,6 +108782,13 @@ func parseCatalogV3ShowEntryResponse(rsp *http.Response) (*CatalogV3ShowEntryRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -106219,6 +108905,13 @@ func parseCatalogV3UpdateEntryResponse(rsp *http.Response) (*CatalogV3UpdateEntr
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -106337,6 +109030,13 @@ func parseCatalogV3ListResourcesResponse(rsp *http.Response) (*CatalogV3ListReso
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -106453,6 +109153,13 @@ func parseCatalogV3ListTypesResponse(rsp *http.Response) (*CatalogV3ListTypesRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -106571,6 +109278,13 @@ func parseCatalogV3CreateTypeResponse(rsp *http.Response) (*CatalogV3CreateTypeR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -106680,6 +109394,13 @@ func parseCatalogV3DestroyTypeResponse(rsp *http.Response) (*CatalogV3DestroyTyp
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -106798,6 +109519,13 @@ func parseCatalogV3ShowTypeResponse(rsp *http.Response) (*CatalogV3ShowTypeRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -106914,6 +109642,13 @@ func parseCatalogV3UpdateTypeResponse(rsp *http.Response) (*CatalogV3UpdateTypeR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -107032,6 +109767,13 @@ func parseCatalogV3UpdateTypeSchemaResponse(rsp *http.Response) (*CatalogV3Updat
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -107148,6 +109890,13 @@ func parseFollowUpsV3ListResponse(rsp *http.Response) (*FollowUpsV3ListResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -107266,6 +110015,13 @@ func parseFollowUpsV3CreateResponse(rsp *http.Response) (*FollowUpsV3CreateRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -107383,6 +110139,13 @@ func parseFollowUpsV3CreateFromLinkResponse(rsp *http.Response) (*FollowUpsV3Cre
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -107492,6 +110255,13 @@ func parseFollowUpsV3DeleteResponse(rsp *http.Response) (*FollowUpsV3DeleteRespo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -107610,6 +110380,13 @@ func parseFollowUpsV3ShowResponse(rsp *http.Response) (*FollowUpsV3ShowResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -107726,6 +110503,13 @@ func parseFollowUpsV3UpdateResponse(rsp *http.Response) (*FollowUpsV3UpdateRespo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -107844,6 +110628,13 @@ func parseFollowUpsV3ConnectExternalIssueResponse(rsp *http.Response) (*FollowUp
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -107960,6 +110751,13 @@ func parseIncidentFormsV3ListResponse(rsp *http.Response) (*IncidentFormsV3ListR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -108078,6 +110876,13 @@ func parseIncidentFormsV3CreateResponse(rsp *http.Response) (*IncidentFormsV3Cre
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -108187,6 +110992,13 @@ func parseIncidentFormsV3DeleteResponse(rsp *http.Response) (*IncidentFormsV3Del
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -108305,6 +111117,13 @@ func parseIncidentFormsV3ShowResponse(rsp *http.Response) (*IncidentFormsV3ShowR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -108421,6 +111240,13 @@ func parseIncidentFormsV3UpdateResponse(rsp *http.Response) (*IncidentFormsV3Upd
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -108539,6 +111365,13 @@ func parseTeamGroupingPreferencesV3ListResponse(rsp *http.Response) (*TeamGroupi
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -108656,6 +111489,13 @@ func parseTeamGroupingPreferencesV3CreateResponse(rsp *http.Response) (*TeamGrou
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -108765,6 +111605,13 @@ func parseTeamGroupingPreferencesV3DeleteResponse(rsp *http.Response) (*TeamGrou
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -108883,6 +111730,13 @@ func parseTeamGroupingPreferencesV3ShowResponse(rsp *http.Response) (*TeamGroupi
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -108999,6 +111853,13 @@ func parseTeamGroupingPreferencesV3UpdateResponse(rsp *http.Response) (*TeamGrou
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
@@ -109117,6 +111978,13 @@ func parseTeamsV3ListResponse(rsp *http.Response) (*TeamsV3ListResponse, error) 
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -109233,6 +112101,13 @@ func parseTeamsV3ShowResponse(rsp *http.Response) (*TeamsV3ShowResponse, error) 
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
