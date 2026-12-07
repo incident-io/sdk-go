@@ -2575,6 +2575,45 @@ func (e CallRouteOptionV2Digit) Valid() bool {
 	}
 }
 
+// Defines values for CallRouteOptionV3Digit.
+const (
+	CallRouteOptionV3DigitN1 CallRouteOptionV3Digit = "1"
+	CallRouteOptionV3DigitN2 CallRouteOptionV3Digit = "2"
+	CallRouteOptionV3DigitN3 CallRouteOptionV3Digit = "3"
+	CallRouteOptionV3DigitN4 CallRouteOptionV3Digit = "4"
+	CallRouteOptionV3DigitN5 CallRouteOptionV3Digit = "5"
+	CallRouteOptionV3DigitN6 CallRouteOptionV3Digit = "6"
+	CallRouteOptionV3DigitN7 CallRouteOptionV3Digit = "7"
+	CallRouteOptionV3DigitN8 CallRouteOptionV3Digit = "8"
+	CallRouteOptionV3DigitN9 CallRouteOptionV3Digit = "9"
+)
+
+// Valid indicates whether the value is a known member of the CallRouteOptionV3Digit enum.
+func (e CallRouteOptionV3Digit) Valid() bool {
+	switch e {
+	case CallRouteOptionV3DigitN1:
+		return true
+	case CallRouteOptionV3DigitN2:
+		return true
+	case CallRouteOptionV3DigitN3:
+		return true
+	case CallRouteOptionV3DigitN4:
+		return true
+	case CallRouteOptionV3DigitN5:
+		return true
+	case CallRouteOptionV3DigitN6:
+		return true
+	case CallRouteOptionV3DigitN7:
+		return true
+	case CallRouteOptionV3DigitN8:
+		return true
+	case CallRouteOptionV3DigitN9:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CallRoutePathNodePayloadV2Type.
 const (
 	CallRoutePathNodePayloadV2TypeLevel     CallRoutePathNodePayloadV2Type = "level"
@@ -2593,6 +2632,24 @@ func (e CallRoutePathNodePayloadV2Type) Valid() bool {
 	}
 }
 
+// Defines values for CallRoutePathNodePayloadV3Type.
+const (
+	CallRoutePathNodePayloadV3TypeLevel     CallRoutePathNodePayloadV3Type = "level"
+	CallRoutePathNodePayloadV3TypeVoicemail CallRoutePathNodePayloadV3Type = "voicemail"
+)
+
+// Valid indicates whether the value is a known member of the CallRoutePathNodePayloadV3Type enum.
+func (e CallRoutePathNodePayloadV3Type) Valid() bool {
+	switch e {
+	case CallRoutePathNodePayloadV3TypeLevel:
+		return true
+	case CallRoutePathNodePayloadV3TypeVoicemail:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CallRoutePathNodeV2Type.
 const (
 	CallRoutePathNodeV2TypeLevel     CallRoutePathNodeV2Type = "level"
@@ -2605,6 +2662,24 @@ func (e CallRoutePathNodeV2Type) Valid() bool {
 	case CallRoutePathNodeV2TypeLevel:
 		return true
 	case CallRoutePathNodeV2TypeVoicemail:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallRoutePathNodeV3Type.
+const (
+	CallRoutePathNodeV3TypeLevel     CallRoutePathNodeV3Type = "level"
+	CallRoutePathNodeV3TypeVoicemail CallRoutePathNodeV3Type = "voicemail"
+)
+
+// Valid indicates whether the value is a known member of the CallRoutePathNodeV3Type enum.
+func (e CallRoutePathNodeV3Type) Valid() bool {
+	switch e {
+	case CallRoutePathNodeV3TypeLevel:
+		return true
+	case CallRoutePathNodeV3TypeVoicemail:
 		return true
 	default:
 		return false
@@ -2680,6 +2755,75 @@ func (e CallRouteTargetV2Urgency) Valid() bool {
 	}
 }
 
+// Defines values for CallRouteTargetV3InterruptionLevel.
+const (
+	CallRouteTargetV3InterruptionLevelHigh CallRouteTargetV3InterruptionLevel = "high"
+	CallRouteTargetV3InterruptionLevelLow  CallRouteTargetV3InterruptionLevel = "low"
+)
+
+// Valid indicates whether the value is a known member of the CallRouteTargetV3InterruptionLevel enum.
+func (e CallRouteTargetV3InterruptionLevel) Valid() bool {
+	switch e {
+	case CallRouteTargetV3InterruptionLevelHigh:
+		return true
+	case CallRouteTargetV3InterruptionLevelLow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallRouteTargetV3ScheduleMode.
+const (
+	CallRouteTargetV3ScheduleModeAllUsers               CallRouteTargetV3ScheduleMode = "all_users"
+	CallRouteTargetV3ScheduleModeAllUsersForRota        CallRouteTargetV3ScheduleMode = "all_users_for_rota"
+	CallRouteTargetV3ScheduleModeCurrentlyOnCall        CallRouteTargetV3ScheduleMode = "currently_on_call"
+	CallRouteTargetV3ScheduleModeCurrentlyOnCallForRota CallRouteTargetV3ScheduleMode = "currently_on_call_for_rota"
+	CallRouteTargetV3ScheduleModeEmpty                  CallRouteTargetV3ScheduleMode = ""
+	CallRouteTargetV3ScheduleModeNextOnCall             CallRouteTargetV3ScheduleMode = "next_on_call"
+	CallRouteTargetV3ScheduleModeNextOnCallForRota      CallRouteTargetV3ScheduleMode = "next_on_call_for_rota"
+)
+
+// Valid indicates whether the value is a known member of the CallRouteTargetV3ScheduleMode enum.
+func (e CallRouteTargetV3ScheduleMode) Valid() bool {
+	switch e {
+	case CallRouteTargetV3ScheduleModeAllUsers:
+		return true
+	case CallRouteTargetV3ScheduleModeAllUsersForRota:
+		return true
+	case CallRouteTargetV3ScheduleModeCurrentlyOnCall:
+		return true
+	case CallRouteTargetV3ScheduleModeCurrentlyOnCallForRota:
+		return true
+	case CallRouteTargetV3ScheduleModeEmpty:
+		return true
+	case CallRouteTargetV3ScheduleModeNextOnCall:
+		return true
+	case CallRouteTargetV3ScheduleModeNextOnCallForRota:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallRouteTargetV3Type.
+const (
+	CallRouteTargetV3TypeSchedule CallRouteTargetV3Type = "schedule"
+	CallRouteTargetV3TypeUser     CallRouteTargetV3Type = "user"
+)
+
+// Valid indicates whether the value is a known member of the CallRouteTargetV3Type enum.
+func (e CallRouteTargetV3Type) Valid() bool {
+	switch e {
+	case CallRouteTargetV3TypeSchedule:
+		return true
+	case CallRouteTargetV3TypeUser:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CallRouteV2CurrentState.
 const (
 	CallRouteV2CurrentStateActive                       CallRouteV2CurrentState = "active"
@@ -2742,22 +2886,22 @@ func (e CallRouteV2CustomLanguage) Valid() bool {
 
 // Defines values for CallRouteV2PhoneNumberType.
 const (
-	Local    CallRouteV2PhoneNumberType = "local"
-	Mobile   CallRouteV2PhoneNumberType = "mobile"
-	National CallRouteV2PhoneNumberType = "national"
-	TollFree CallRouteV2PhoneNumberType = "toll_free"
+	CallRouteV2PhoneNumberTypeLocal    CallRouteV2PhoneNumberType = "local"
+	CallRouteV2PhoneNumberTypeMobile   CallRouteV2PhoneNumberType = "mobile"
+	CallRouteV2PhoneNumberTypeNational CallRouteV2PhoneNumberType = "national"
+	CallRouteV2PhoneNumberTypeTollFree CallRouteV2PhoneNumberType = "toll_free"
 )
 
 // Valid indicates whether the value is a known member of the CallRouteV2PhoneNumberType enum.
 func (e CallRouteV2PhoneNumberType) Valid() bool {
 	switch e {
-	case Local:
+	case CallRouteV2PhoneNumberTypeLocal:
 		return true
-	case Mobile:
+	case CallRouteV2PhoneNumberTypeMobile:
 		return true
-	case National:
+	case CallRouteV2PhoneNumberTypeNational:
 		return true
-	case TollFree:
+	case CallRouteV2PhoneNumberTypeTollFree:
 		return true
 	default:
 		return false
@@ -2776,6 +2920,108 @@ func (e CallRouteV2ResponderCallerId) Valid() bool {
 	case CallRouteV2ResponderCallerIdOncallNumber:
 		return true
 	case CallRouteV2ResponderCallerIdRouteNumber:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallRouteV3CurrentState.
+const (
+	CallRouteV3CurrentStateActive                       CallRouteV3CurrentState = "active"
+	CallRouteV3CurrentStatePending                      CallRouteV3CurrentState = "pending"
+	CallRouteV3CurrentStatePendingNumber                CallRouteV3CurrentState = "pending_number"
+	CallRouteV3CurrentStatePendingRegulatoryInformation CallRouteV3CurrentState = "pending_regulatory_information"
+)
+
+// Valid indicates whether the value is a known member of the CallRouteV3CurrentState enum.
+func (e CallRouteV3CurrentState) Valid() bool {
+	switch e {
+	case CallRouteV3CurrentStateActive:
+		return true
+	case CallRouteV3CurrentStatePending:
+		return true
+	case CallRouteV3CurrentStatePendingNumber:
+		return true
+	case CallRouteV3CurrentStatePendingRegulatoryInformation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallRouteV3CustomLanguage.
+const (
+	CallRouteV3CustomLanguageDeDE CallRouteV3CustomLanguage = "de-DE"
+	CallRouteV3CustomLanguageEnGB CallRouteV3CustomLanguage = "en-GB"
+	CallRouteV3CustomLanguageEnUS CallRouteV3CustomLanguage = "en-US"
+	CallRouteV3CustomLanguageEsES CallRouteV3CustomLanguage = "es-ES"
+	CallRouteV3CustomLanguageFrFR CallRouteV3CustomLanguage = "fr-FR"
+	CallRouteV3CustomLanguageNlNL CallRouteV3CustomLanguage = "nl-NL"
+	CallRouteV3CustomLanguagePtBR CallRouteV3CustomLanguage = "pt-BR"
+	CallRouteV3CustomLanguagePtPT CallRouteV3CustomLanguage = "pt-PT"
+)
+
+// Valid indicates whether the value is a known member of the CallRouteV3CustomLanguage enum.
+func (e CallRouteV3CustomLanguage) Valid() bool {
+	switch e {
+	case CallRouteV3CustomLanguageDeDE:
+		return true
+	case CallRouteV3CustomLanguageEnGB:
+		return true
+	case CallRouteV3CustomLanguageEnUS:
+		return true
+	case CallRouteV3CustomLanguageEsES:
+		return true
+	case CallRouteV3CustomLanguageFrFR:
+		return true
+	case CallRouteV3CustomLanguageNlNL:
+		return true
+	case CallRouteV3CustomLanguagePtBR:
+		return true
+	case CallRouteV3CustomLanguagePtPT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallRouteV3PhoneNumberType.
+const (
+	CallRouteV3PhoneNumberTypeLocal    CallRouteV3PhoneNumberType = "local"
+	CallRouteV3PhoneNumberTypeMobile   CallRouteV3PhoneNumberType = "mobile"
+	CallRouteV3PhoneNumberTypeNational CallRouteV3PhoneNumberType = "national"
+	CallRouteV3PhoneNumberTypeTollFree CallRouteV3PhoneNumberType = "toll_free"
+)
+
+// Valid indicates whether the value is a known member of the CallRouteV3PhoneNumberType enum.
+func (e CallRouteV3PhoneNumberType) Valid() bool {
+	switch e {
+	case CallRouteV3PhoneNumberTypeLocal:
+		return true
+	case CallRouteV3PhoneNumberTypeMobile:
+		return true
+	case CallRouteV3PhoneNumberTypeNational:
+		return true
+	case CallRouteV3PhoneNumberTypeTollFree:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallRouteV3ResponderCallerId.
+const (
+	CallRouteV3ResponderCallerIdOncallNumber CallRouteV3ResponderCallerId = "oncall_number"
+	CallRouteV3ResponderCallerIdRouteNumber  CallRouteV3ResponderCallerId = "route_number"
+)
+
+// Valid indicates whether the value is a known member of the CallRouteV3ResponderCallerId enum.
+func (e CallRouteV3ResponderCallerId) Valid() bool {
+	switch e {
+	case CallRouteV3ResponderCallerIdOncallNumber:
+		return true
+	case CallRouteV3ResponderCallerIdRouteNumber:
 		return true
 	default:
 		return false
@@ -2821,39 +3067,117 @@ func (e CallRoutesCreateOptionPayloadV2Digit) Valid() bool {
 	}
 }
 
+// Defines values for CallRoutesCreateOptionPayloadV3Digit.
+const (
+	CallRoutesCreateOptionPayloadV3DigitN1 CallRoutesCreateOptionPayloadV3Digit = "1"
+	CallRoutesCreateOptionPayloadV3DigitN2 CallRoutesCreateOptionPayloadV3Digit = "2"
+	CallRoutesCreateOptionPayloadV3DigitN3 CallRoutesCreateOptionPayloadV3Digit = "3"
+	CallRoutesCreateOptionPayloadV3DigitN4 CallRoutesCreateOptionPayloadV3Digit = "4"
+	CallRoutesCreateOptionPayloadV3DigitN5 CallRoutesCreateOptionPayloadV3Digit = "5"
+	CallRoutesCreateOptionPayloadV3DigitN6 CallRoutesCreateOptionPayloadV3Digit = "6"
+	CallRoutesCreateOptionPayloadV3DigitN7 CallRoutesCreateOptionPayloadV3Digit = "7"
+	CallRoutesCreateOptionPayloadV3DigitN8 CallRoutesCreateOptionPayloadV3Digit = "8"
+	CallRoutesCreateOptionPayloadV3DigitN9 CallRoutesCreateOptionPayloadV3Digit = "9"
+)
+
+// Valid indicates whether the value is a known member of the CallRoutesCreateOptionPayloadV3Digit enum.
+func (e CallRoutesCreateOptionPayloadV3Digit) Valid() bool {
+	switch e {
+	case CallRoutesCreateOptionPayloadV3DigitN1:
+		return true
+	case CallRoutesCreateOptionPayloadV3DigitN2:
+		return true
+	case CallRoutesCreateOptionPayloadV3DigitN3:
+		return true
+	case CallRoutesCreateOptionPayloadV3DigitN4:
+		return true
+	case CallRoutesCreateOptionPayloadV3DigitN5:
+		return true
+	case CallRoutesCreateOptionPayloadV3DigitN6:
+		return true
+	case CallRoutesCreateOptionPayloadV3DigitN7:
+		return true
+	case CallRoutesCreateOptionPayloadV3DigitN8:
+		return true
+	case CallRoutesCreateOptionPayloadV3DigitN9:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CallRoutesUpdateOptionPayloadV2Digit.
 const (
-	N1 CallRoutesUpdateOptionPayloadV2Digit = "1"
-	N2 CallRoutesUpdateOptionPayloadV2Digit = "2"
-	N3 CallRoutesUpdateOptionPayloadV2Digit = "3"
-	N4 CallRoutesUpdateOptionPayloadV2Digit = "4"
-	N5 CallRoutesUpdateOptionPayloadV2Digit = "5"
-	N6 CallRoutesUpdateOptionPayloadV2Digit = "6"
-	N7 CallRoutesUpdateOptionPayloadV2Digit = "7"
-	N8 CallRoutesUpdateOptionPayloadV2Digit = "8"
-	N9 CallRoutesUpdateOptionPayloadV2Digit = "9"
+	CallRoutesUpdateOptionPayloadV2DigitN1 CallRoutesUpdateOptionPayloadV2Digit = "1"
+	CallRoutesUpdateOptionPayloadV2DigitN2 CallRoutesUpdateOptionPayloadV2Digit = "2"
+	CallRoutesUpdateOptionPayloadV2DigitN3 CallRoutesUpdateOptionPayloadV2Digit = "3"
+	CallRoutesUpdateOptionPayloadV2DigitN4 CallRoutesUpdateOptionPayloadV2Digit = "4"
+	CallRoutesUpdateOptionPayloadV2DigitN5 CallRoutesUpdateOptionPayloadV2Digit = "5"
+	CallRoutesUpdateOptionPayloadV2DigitN6 CallRoutesUpdateOptionPayloadV2Digit = "6"
+	CallRoutesUpdateOptionPayloadV2DigitN7 CallRoutesUpdateOptionPayloadV2Digit = "7"
+	CallRoutesUpdateOptionPayloadV2DigitN8 CallRoutesUpdateOptionPayloadV2Digit = "8"
+	CallRoutesUpdateOptionPayloadV2DigitN9 CallRoutesUpdateOptionPayloadV2Digit = "9"
 )
 
 // Valid indicates whether the value is a known member of the CallRoutesUpdateOptionPayloadV2Digit enum.
 func (e CallRoutesUpdateOptionPayloadV2Digit) Valid() bool {
 	switch e {
-	case N1:
+	case CallRoutesUpdateOptionPayloadV2DigitN1:
 		return true
-	case N2:
+	case CallRoutesUpdateOptionPayloadV2DigitN2:
 		return true
-	case N3:
+	case CallRoutesUpdateOptionPayloadV2DigitN3:
 		return true
-	case N4:
+	case CallRoutesUpdateOptionPayloadV2DigitN4:
 		return true
-	case N5:
+	case CallRoutesUpdateOptionPayloadV2DigitN5:
 		return true
-	case N6:
+	case CallRoutesUpdateOptionPayloadV2DigitN6:
 		return true
-	case N7:
+	case CallRoutesUpdateOptionPayloadV2DigitN7:
 		return true
-	case N8:
+	case CallRoutesUpdateOptionPayloadV2DigitN8:
 		return true
-	case N9:
+	case CallRoutesUpdateOptionPayloadV2DigitN9:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallRoutesUpdateOptionPayloadV3Digit.
+const (
+	CallRoutesUpdateOptionPayloadV3DigitN1 CallRoutesUpdateOptionPayloadV3Digit = "1"
+	CallRoutesUpdateOptionPayloadV3DigitN2 CallRoutesUpdateOptionPayloadV3Digit = "2"
+	CallRoutesUpdateOptionPayloadV3DigitN3 CallRoutesUpdateOptionPayloadV3Digit = "3"
+	CallRoutesUpdateOptionPayloadV3DigitN4 CallRoutesUpdateOptionPayloadV3Digit = "4"
+	CallRoutesUpdateOptionPayloadV3DigitN5 CallRoutesUpdateOptionPayloadV3Digit = "5"
+	CallRoutesUpdateOptionPayloadV3DigitN6 CallRoutesUpdateOptionPayloadV3Digit = "6"
+	CallRoutesUpdateOptionPayloadV3DigitN7 CallRoutesUpdateOptionPayloadV3Digit = "7"
+	CallRoutesUpdateOptionPayloadV3DigitN8 CallRoutesUpdateOptionPayloadV3Digit = "8"
+	CallRoutesUpdateOptionPayloadV3DigitN9 CallRoutesUpdateOptionPayloadV3Digit = "9"
+)
+
+// Valid indicates whether the value is a known member of the CallRoutesUpdateOptionPayloadV3Digit enum.
+func (e CallRoutesUpdateOptionPayloadV3Digit) Valid() bool {
+	switch e {
+	case CallRoutesUpdateOptionPayloadV3DigitN1:
+		return true
+	case CallRoutesUpdateOptionPayloadV3DigitN2:
+		return true
+	case CallRoutesUpdateOptionPayloadV3DigitN3:
+		return true
+	case CallRoutesUpdateOptionPayloadV3DigitN4:
+		return true
+	case CallRoutesUpdateOptionPayloadV3DigitN5:
+		return true
+	case CallRoutesUpdateOptionPayloadV3DigitN6:
+		return true
+	case CallRoutesUpdateOptionPayloadV3DigitN7:
+		return true
+	case CallRoutesUpdateOptionPayloadV3DigitN8:
+		return true
+	case CallRoutesUpdateOptionPayloadV3DigitN9:
 		return true
 	default:
 		return false
@@ -2908,6 +3232,60 @@ func (e CallRoutesUpdatePayloadV2ResponderCallerId) Valid() bool {
 	case CallRoutesUpdatePayloadV2ResponderCallerIdOncallNumber:
 		return true
 	case CallRoutesUpdatePayloadV2ResponderCallerIdRouteNumber:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallRoutesUpdatePayloadV3CustomLanguage.
+const (
+	CallRoutesUpdatePayloadV3CustomLanguageDeDE CallRoutesUpdatePayloadV3CustomLanguage = "de-DE"
+	CallRoutesUpdatePayloadV3CustomLanguageEnGB CallRoutesUpdatePayloadV3CustomLanguage = "en-GB"
+	CallRoutesUpdatePayloadV3CustomLanguageEnUS CallRoutesUpdatePayloadV3CustomLanguage = "en-US"
+	CallRoutesUpdatePayloadV3CustomLanguageEsES CallRoutesUpdatePayloadV3CustomLanguage = "es-ES"
+	CallRoutesUpdatePayloadV3CustomLanguageFrFR CallRoutesUpdatePayloadV3CustomLanguage = "fr-FR"
+	CallRoutesUpdatePayloadV3CustomLanguageNlNL CallRoutesUpdatePayloadV3CustomLanguage = "nl-NL"
+	CallRoutesUpdatePayloadV3CustomLanguagePtBR CallRoutesUpdatePayloadV3CustomLanguage = "pt-BR"
+	CallRoutesUpdatePayloadV3CustomLanguagePtPT CallRoutesUpdatePayloadV3CustomLanguage = "pt-PT"
+)
+
+// Valid indicates whether the value is a known member of the CallRoutesUpdatePayloadV3CustomLanguage enum.
+func (e CallRoutesUpdatePayloadV3CustomLanguage) Valid() bool {
+	switch e {
+	case CallRoutesUpdatePayloadV3CustomLanguageDeDE:
+		return true
+	case CallRoutesUpdatePayloadV3CustomLanguageEnGB:
+		return true
+	case CallRoutesUpdatePayloadV3CustomLanguageEnUS:
+		return true
+	case CallRoutesUpdatePayloadV3CustomLanguageEsES:
+		return true
+	case CallRoutesUpdatePayloadV3CustomLanguageFrFR:
+		return true
+	case CallRoutesUpdatePayloadV3CustomLanguageNlNL:
+		return true
+	case CallRoutesUpdatePayloadV3CustomLanguagePtBR:
+		return true
+	case CallRoutesUpdatePayloadV3CustomLanguagePtPT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallRoutesUpdatePayloadV3ResponderCallerId.
+const (
+	CallRoutesUpdatePayloadV3ResponderCallerIdOncallNumber CallRoutesUpdatePayloadV3ResponderCallerId = "oncall_number"
+	CallRoutesUpdatePayloadV3ResponderCallerIdRouteNumber  CallRoutesUpdatePayloadV3ResponderCallerId = "route_number"
+)
+
+// Valid indicates whether the value is a known member of the CallRoutesUpdatePayloadV3ResponderCallerId enum.
+func (e CallRoutesUpdatePayloadV3ResponderCallerId) Valid() bool {
+	switch e {
+	case CallRoutesUpdatePayloadV3ResponderCallerIdOncallNumber:
+		return true
+	case CallRoutesUpdatePayloadV3ResponderCallerIdRouteNumber:
 		return true
 	default:
 		return false
@@ -4395,19 +4773,40 @@ func (e EmbeddedIncidentRoleV2RoleType) Valid() bool {
 
 // Defines values for EngineParamV2AllowedValueTypes.
 const (
-	Expression EngineParamV2AllowedValueTypes = "expression"
-	Literal    EngineParamV2AllowedValueTypes = "literal"
-	Reference  EngineParamV2AllowedValueTypes = "reference"
+	EngineParamV2AllowedValueTypesExpression EngineParamV2AllowedValueTypes = "expression"
+	EngineParamV2AllowedValueTypesLiteral    EngineParamV2AllowedValueTypes = "literal"
+	EngineParamV2AllowedValueTypesReference  EngineParamV2AllowedValueTypes = "reference"
 )
 
 // Valid indicates whether the value is a known member of the EngineParamV2AllowedValueTypes enum.
 func (e EngineParamV2AllowedValueTypes) Valid() bool {
 	switch e {
-	case Expression:
+	case EngineParamV2AllowedValueTypesExpression:
 		return true
-	case Literal:
+	case EngineParamV2AllowedValueTypesLiteral:
 		return true
-	case Reference:
+	case EngineParamV2AllowedValueTypesReference:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EngineParamV3AllowedValueTypes.
+const (
+	EngineParamV3AllowedValueTypesExpression EngineParamV3AllowedValueTypes = "expression"
+	EngineParamV3AllowedValueTypesLiteral    EngineParamV3AllowedValueTypes = "literal"
+	EngineParamV3AllowedValueTypesReference  EngineParamV3AllowedValueTypes = "reference"
+)
+
+// Valid indicates whether the value is a known member of the EngineParamV3AllowedValueTypes enum.
+func (e EngineParamV3AllowedValueTypes) Valid() bool {
+	switch e {
+	case EngineParamV3AllowedValueTypesExpression:
+		return true
+	case EngineParamV3AllowedValueTypesLiteral:
+		return true
+	case EngineParamV3AllowedValueTypesReference:
 		return true
 	default:
 		return false
@@ -4528,6 +4927,60 @@ func (e EscalationEventV2Urgency) Valid() bool {
 	}
 }
 
+// Defines values for EscalationEventV3Event.
+const (
+	EscalationEventV3EventAcked              EscalationEventV3Event = "acked"
+	EscalationEventV3EventCancelled          EscalationEventV3Event = "cancelled"
+	EscalationEventV3EventEnteredGracePeriod EscalationEventV3Event = "entered_grace_period"
+	EscalationEventV3EventExpired            EscalationEventV3Event = "expired"
+	EscalationEventV3EventNotifiedChannels   EscalationEventV3Event = "notified_channels"
+	EscalationEventV3EventNotifiedUsers      EscalationEventV3Event = "notified_users"
+	EscalationEventV3EventResolved           EscalationEventV3Event = "resolved"
+	EscalationEventV3EventTriggered          EscalationEventV3Event = "triggered"
+)
+
+// Valid indicates whether the value is a known member of the EscalationEventV3Event enum.
+func (e EscalationEventV3Event) Valid() bool {
+	switch e {
+	case EscalationEventV3EventAcked:
+		return true
+	case EscalationEventV3EventCancelled:
+		return true
+	case EscalationEventV3EventEnteredGracePeriod:
+		return true
+	case EscalationEventV3EventExpired:
+		return true
+	case EscalationEventV3EventNotifiedChannels:
+		return true
+	case EscalationEventV3EventNotifiedUsers:
+		return true
+	case EscalationEventV3EventResolved:
+		return true
+	case EscalationEventV3EventTriggered:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationEventV3InterruptionLevel.
+const (
+	EscalationEventV3InterruptionLevelHigh EscalationEventV3InterruptionLevel = "high"
+	EscalationEventV3InterruptionLevelLow  EscalationEventV3InterruptionLevel = "low"
+)
+
+// Valid indicates whether the value is a known member of the EscalationEventV3InterruptionLevel enum.
+func (e EscalationEventV3InterruptionLevel) Valid() bool {
+	switch e {
+	case EscalationEventV3InterruptionLevelHigh:
+		return true
+	case EscalationEventV3InterruptionLevelLow:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathNodeDelayV2DelayIntervalCondition.
 const (
 	EscalationPathNodeDelayV2DelayIntervalConditionActive   EscalationPathNodeDelayV2DelayIntervalCondition = "active"
@@ -4540,6 +4993,24 @@ func (e EscalationPathNodeDelayV2DelayIntervalCondition) Valid() bool {
 	case EscalationPathNodeDelayV2DelayIntervalConditionActive:
 		return true
 	case EscalationPathNodeDelayV2DelayIntervalConditionInactive:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathNodeDelayV3DelayIntervalCondition.
+const (
+	EscalationPathNodeDelayV3DelayIntervalConditionActive   EscalationPathNodeDelayV3DelayIntervalCondition = "active"
+	EscalationPathNodeDelayV3DelayIntervalConditionInactive EscalationPathNodeDelayV3DelayIntervalCondition = "inactive"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeDelayV3DelayIntervalCondition enum.
+func (e EscalationPathNodeDelayV3DelayIntervalCondition) Valid() bool {
+	switch e {
+	case EscalationPathNodeDelayV3DelayIntervalConditionActive:
+		return true
+	case EscalationPathNodeDelayV3DelayIntervalConditionInactive:
 		return true
 	default:
 		return false
@@ -4582,6 +5053,42 @@ func (e EscalationPathNodeLevelV2TimeToAckIntervalCondition) Valid() bool {
 	}
 }
 
+// Defines values for EscalationPathNodeLevelV3AckMode.
+const (
+	EscalationPathNodeLevelV3AckModeAll   EscalationPathNodeLevelV3AckMode = "all"
+	EscalationPathNodeLevelV3AckModeFirst EscalationPathNodeLevelV3AckMode = "first"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeLevelV3AckMode enum.
+func (e EscalationPathNodeLevelV3AckMode) Valid() bool {
+	switch e {
+	case EscalationPathNodeLevelV3AckModeAll:
+		return true
+	case EscalationPathNodeLevelV3AckModeFirst:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathNodeLevelV3TimeToAckIntervalCondition.
+const (
+	EscalationPathNodeLevelV3TimeToAckIntervalConditionActive   EscalationPathNodeLevelV3TimeToAckIntervalCondition = "active"
+	EscalationPathNodeLevelV3TimeToAckIntervalConditionInactive EscalationPathNodeLevelV3TimeToAckIntervalCondition = "inactive"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeLevelV3TimeToAckIntervalCondition enum.
+func (e EscalationPathNodeLevelV3TimeToAckIntervalCondition) Valid() bool {
+	switch e {
+	case EscalationPathNodeLevelV3TimeToAckIntervalConditionActive:
+		return true
+	case EscalationPathNodeLevelV3TimeToAckIntervalConditionInactive:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathNodeLevelWithBindingPayloadV2AckMode.
 const (
 	EscalationPathNodeLevelWithBindingPayloadV2AckModeAll   EscalationPathNodeLevelWithBindingPayloadV2AckMode = "all"
@@ -4612,6 +5119,42 @@ func (e EscalationPathNodeLevelWithBindingPayloadV2TimeToAckIntervalCondition) V
 	case EscalationPathNodeLevelWithBindingPayloadV2TimeToAckIntervalConditionActive:
 		return true
 	case EscalationPathNodeLevelWithBindingPayloadV2TimeToAckIntervalConditionInactive:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathNodeLevelWithBindingPayloadV3AckMode.
+const (
+	EscalationPathNodeLevelWithBindingPayloadV3AckModeAll   EscalationPathNodeLevelWithBindingPayloadV3AckMode = "all"
+	EscalationPathNodeLevelWithBindingPayloadV3AckModeFirst EscalationPathNodeLevelWithBindingPayloadV3AckMode = "first"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeLevelWithBindingPayloadV3AckMode enum.
+func (e EscalationPathNodeLevelWithBindingPayloadV3AckMode) Valid() bool {
+	switch e {
+	case EscalationPathNodeLevelWithBindingPayloadV3AckModeAll:
+		return true
+	case EscalationPathNodeLevelWithBindingPayloadV3AckModeFirst:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition.
+const (
+	EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalConditionActive   EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition = "active"
+	EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalConditionInactive EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition = "inactive"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition enum.
+func (e EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition) Valid() bool {
+	switch e {
+	case EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalConditionActive:
+		return true
+	case EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalConditionInactive:
 		return true
 	default:
 		return false
@@ -4654,6 +5197,42 @@ func (e EscalationPathNodeLevelWithBindingV2TimeToAckIntervalCondition) Valid() 
 	}
 }
 
+// Defines values for EscalationPathNodeLevelWithBindingV3AckMode.
+const (
+	EscalationPathNodeLevelWithBindingV3AckModeAll   EscalationPathNodeLevelWithBindingV3AckMode = "all"
+	EscalationPathNodeLevelWithBindingV3AckModeFirst EscalationPathNodeLevelWithBindingV3AckMode = "first"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeLevelWithBindingV3AckMode enum.
+func (e EscalationPathNodeLevelWithBindingV3AckMode) Valid() bool {
+	switch e {
+	case EscalationPathNodeLevelWithBindingV3AckModeAll:
+		return true
+	case EscalationPathNodeLevelWithBindingV3AckModeFirst:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition.
+const (
+	EscalationPathNodeLevelWithBindingV3TimeToAckIntervalConditionActive   EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition = "active"
+	EscalationPathNodeLevelWithBindingV3TimeToAckIntervalConditionInactive EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition = "inactive"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition enum.
+func (e EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition) Valid() bool {
+	switch e {
+	case EscalationPathNodeLevelWithBindingV3TimeToAckIntervalConditionActive:
+		return true
+	case EscalationPathNodeLevelWithBindingV3TimeToAckIntervalConditionInactive:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathNodeNotifyChannelV2TimeToAckIntervalCondition.
 const (
 	EscalationPathNodeNotifyChannelV2TimeToAckIntervalConditionActive   EscalationPathNodeNotifyChannelV2TimeToAckIntervalCondition = "active"
@@ -4666,6 +5245,24 @@ func (e EscalationPathNodeNotifyChannelV2TimeToAckIntervalCondition) Valid() boo
 	case EscalationPathNodeNotifyChannelV2TimeToAckIntervalConditionActive:
 		return true
 	case EscalationPathNodeNotifyChannelV2TimeToAckIntervalConditionInactive:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathNodeNotifyChannelV3TimeToAckIntervalCondition.
+const (
+	EscalationPathNodeNotifyChannelV3TimeToAckIntervalConditionActive   EscalationPathNodeNotifyChannelV3TimeToAckIntervalCondition = "active"
+	EscalationPathNodeNotifyChannelV3TimeToAckIntervalConditionInactive EscalationPathNodeNotifyChannelV3TimeToAckIntervalCondition = "inactive"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeNotifyChannelV3TimeToAckIntervalCondition enum.
+func (e EscalationPathNodeNotifyChannelV3TimeToAckIntervalCondition) Valid() bool {
+	switch e {
+	case EscalationPathNodeNotifyChannelV3TimeToAckIntervalConditionActive:
+		return true
+	case EscalationPathNodeNotifyChannelV3TimeToAckIntervalConditionInactive:
 		return true
 	default:
 		return false
@@ -4690,6 +5287,24 @@ func (e EscalationPathNodeNotifyChannelWithBindingPayloadV2TimeToAckIntervalCond
 	}
 }
 
+// Defines values for EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition.
+const (
+	EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalConditionActive   EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition = "active"
+	EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalConditionInactive EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition = "inactive"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition enum.
+func (e EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition) Valid() bool {
+	switch e {
+	case EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalConditionActive:
+		return true
+	case EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalConditionInactive:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalCondition.
 const (
 	EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalConditionActive   EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalCondition = "active"
@@ -4702,6 +5317,24 @@ func (e EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalCondition) 
 	case EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalConditionActive:
 		return true
 	case EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalConditionInactive:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition.
+const (
+	EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalConditionActive   EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition = "active"
+	EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalConditionInactive EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition = "inactive"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition enum.
+func (e EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition) Valid() bool {
+	switch e {
+	case EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalConditionActive:
+		return true
+	case EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalConditionInactive:
 		return true
 	default:
 		return false
@@ -4741,6 +5374,39 @@ func (e EscalationPathNodePayloadV2Type) Valid() bool {
 	}
 }
 
+// Defines values for EscalationPathNodePayloadV3Type.
+const (
+	EscalationPathNodePayloadV3TypeDelay          EscalationPathNodePayloadV3Type = "delay"
+	EscalationPathNodePayloadV3TypeEscalationPath EscalationPathNodePayloadV3Type = "escalation_path"
+	EscalationPathNodePayloadV3TypeIfElse         EscalationPathNodePayloadV3Type = "if_else"
+	EscalationPathNodePayloadV3TypeLevel          EscalationPathNodePayloadV3Type = "level"
+	EscalationPathNodePayloadV3TypeNotifyChannel  EscalationPathNodePayloadV3Type = "notify_channel"
+	EscalationPathNodePayloadV3TypeRepeat         EscalationPathNodePayloadV3Type = "repeat"
+	EscalationPathNodePayloadV3TypeVoicemail      EscalationPathNodePayloadV3Type = "voicemail"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodePayloadV3Type enum.
+func (e EscalationPathNodePayloadV3Type) Valid() bool {
+	switch e {
+	case EscalationPathNodePayloadV3TypeDelay:
+		return true
+	case EscalationPathNodePayloadV3TypeEscalationPath:
+		return true
+	case EscalationPathNodePayloadV3TypeIfElse:
+		return true
+	case EscalationPathNodePayloadV3TypeLevel:
+		return true
+	case EscalationPathNodePayloadV3TypeNotifyChannel:
+		return true
+	case EscalationPathNodePayloadV3TypeRepeat:
+		return true
+	case EscalationPathNodePayloadV3TypeVoicemail:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathNodeV2Type.
 const (
 	EscalationPathNodeV2TypeDelay          EscalationPathNodeV2Type = "delay"
@@ -4768,6 +5434,39 @@ func (e EscalationPathNodeV2Type) Valid() bool {
 	case EscalationPathNodeV2TypeRepeat:
 		return true
 	case EscalationPathNodeV2TypeVoicemail:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathNodeV3Type.
+const (
+	EscalationPathNodeV3TypeDelay          EscalationPathNodeV3Type = "delay"
+	EscalationPathNodeV3TypeEscalationPath EscalationPathNodeV3Type = "escalation_path"
+	EscalationPathNodeV3TypeIfElse         EscalationPathNodeV3Type = "if_else"
+	EscalationPathNodeV3TypeLevel          EscalationPathNodeV3Type = "level"
+	EscalationPathNodeV3TypeNotifyChannel  EscalationPathNodeV3Type = "notify_channel"
+	EscalationPathNodeV3TypeRepeat         EscalationPathNodeV3Type = "repeat"
+	EscalationPathNodeV3TypeVoicemail      EscalationPathNodeV3Type = "voicemail"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeV3Type enum.
+func (e EscalationPathNodeV3Type) Valid() bool {
+	switch e {
+	case EscalationPathNodeV3TypeDelay:
+		return true
+	case EscalationPathNodeV3TypeEscalationPath:
+		return true
+	case EscalationPathNodeV3TypeIfElse:
+		return true
+	case EscalationPathNodeV3TypeLevel:
+		return true
+	case EscalationPathNodeV3TypeNotifyChannel:
+		return true
+	case EscalationPathNodeV3TypeRepeat:
+		return true
+	case EscalationPathNodeV3TypeVoicemail:
 		return true
 	default:
 		return false
@@ -4849,6 +5548,81 @@ func (e EscalationPathTargetV2Urgency) Valid() bool {
 	}
 }
 
+// Defines values for EscalationPathTargetV3InterruptionLevel.
+const (
+	EscalationPathTargetV3InterruptionLevelHigh EscalationPathTargetV3InterruptionLevel = "high"
+	EscalationPathTargetV3InterruptionLevelLow  EscalationPathTargetV3InterruptionLevel = "low"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetV3InterruptionLevel enum.
+func (e EscalationPathTargetV3InterruptionLevel) Valid() bool {
+	switch e {
+	case EscalationPathTargetV3InterruptionLevelHigh:
+		return true
+	case EscalationPathTargetV3InterruptionLevelLow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTargetV3ScheduleMode.
+const (
+	EscalationPathTargetV3ScheduleModeAllUsers               EscalationPathTargetV3ScheduleMode = "all_users"
+	EscalationPathTargetV3ScheduleModeAllUsersForRota        EscalationPathTargetV3ScheduleMode = "all_users_for_rota"
+	EscalationPathTargetV3ScheduleModeCurrentlyOnCall        EscalationPathTargetV3ScheduleMode = "currently_on_call"
+	EscalationPathTargetV3ScheduleModeCurrentlyOnCallForRota EscalationPathTargetV3ScheduleMode = "currently_on_call_for_rota"
+	EscalationPathTargetV3ScheduleModeEmpty                  EscalationPathTargetV3ScheduleMode = ""
+	EscalationPathTargetV3ScheduleModeNextOnCall             EscalationPathTargetV3ScheduleMode = "next_on_call"
+	EscalationPathTargetV3ScheduleModeNextOnCallForRota      EscalationPathTargetV3ScheduleMode = "next_on_call_for_rota"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetV3ScheduleMode enum.
+func (e EscalationPathTargetV3ScheduleMode) Valid() bool {
+	switch e {
+	case EscalationPathTargetV3ScheduleModeAllUsers:
+		return true
+	case EscalationPathTargetV3ScheduleModeAllUsersForRota:
+		return true
+	case EscalationPathTargetV3ScheduleModeCurrentlyOnCall:
+		return true
+	case EscalationPathTargetV3ScheduleModeCurrentlyOnCallForRota:
+		return true
+	case EscalationPathTargetV3ScheduleModeEmpty:
+		return true
+	case EscalationPathTargetV3ScheduleModeNextOnCall:
+		return true
+	case EscalationPathTargetV3ScheduleModeNextOnCallForRota:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTargetV3Type.
+const (
+	EscalationPathTargetV3TypeMsteamsChannel EscalationPathTargetV3Type = "msteams_channel"
+	EscalationPathTargetV3TypeSchedule       EscalationPathTargetV3Type = "schedule"
+	EscalationPathTargetV3TypeSlackChannel   EscalationPathTargetV3Type = "slack_channel"
+	EscalationPathTargetV3TypeUser           EscalationPathTargetV3Type = "user"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetV3Type enum.
+func (e EscalationPathTargetV3Type) Valid() bool {
+	switch e {
+	case EscalationPathTargetV3TypeMsteamsChannel:
+		return true
+	case EscalationPathTargetV3TypeSchedule:
+		return true
+	case EscalationPathTargetV3TypeSlackChannel:
+		return true
+	case EscalationPathTargetV3TypeUser:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathTargetWithBindingPayloadV2ScheduleMode.
 const (
 	EscalationPathTargetWithBindingPayloadV2ScheduleModeAllUsers               EscalationPathTargetWithBindingPayloadV2ScheduleMode = "all_users"
@@ -4918,6 +5692,81 @@ func (e EscalationPathTargetWithBindingPayloadV2Urgency) Valid() bool {
 	case EscalationPathTargetWithBindingPayloadV2UrgencyHigh:
 		return true
 	case EscalationPathTargetWithBindingPayloadV2UrgencyLow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTargetWithBindingPayloadV3InterruptionLevel.
+const (
+	EscalationPathTargetWithBindingPayloadV3InterruptionLevelHigh EscalationPathTargetWithBindingPayloadV3InterruptionLevel = "high"
+	EscalationPathTargetWithBindingPayloadV3InterruptionLevelLow  EscalationPathTargetWithBindingPayloadV3InterruptionLevel = "low"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingPayloadV3InterruptionLevel enum.
+func (e EscalationPathTargetWithBindingPayloadV3InterruptionLevel) Valid() bool {
+	switch e {
+	case EscalationPathTargetWithBindingPayloadV3InterruptionLevelHigh:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3InterruptionLevelLow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTargetWithBindingPayloadV3ScheduleMode.
+const (
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeAllUsers               EscalationPathTargetWithBindingPayloadV3ScheduleMode = "all_users"
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeAllUsersForRota        EscalationPathTargetWithBindingPayloadV3ScheduleMode = "all_users_for_rota"
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeCurrentlyOnCall        EscalationPathTargetWithBindingPayloadV3ScheduleMode = "currently_on_call"
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeCurrentlyOnCallForRota EscalationPathTargetWithBindingPayloadV3ScheduleMode = "currently_on_call_for_rota"
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeEmpty                  EscalationPathTargetWithBindingPayloadV3ScheduleMode = ""
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeNextOnCall             EscalationPathTargetWithBindingPayloadV3ScheduleMode = "next_on_call"
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeNextOnCallForRota      EscalationPathTargetWithBindingPayloadV3ScheduleMode = "next_on_call_for_rota"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingPayloadV3ScheduleMode enum.
+func (e EscalationPathTargetWithBindingPayloadV3ScheduleMode) Valid() bool {
+	switch e {
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeAllUsers:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeAllUsersForRota:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeCurrentlyOnCall:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeCurrentlyOnCallForRota:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeEmpty:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeNextOnCall:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeNextOnCallForRota:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTargetWithBindingPayloadV3Type.
+const (
+	EscalationPathTargetWithBindingPayloadV3TypeMsteamsChannel EscalationPathTargetWithBindingPayloadV3Type = "msteams_channel"
+	EscalationPathTargetWithBindingPayloadV3TypeSchedule       EscalationPathTargetWithBindingPayloadV3Type = "schedule"
+	EscalationPathTargetWithBindingPayloadV3TypeSlackChannel   EscalationPathTargetWithBindingPayloadV3Type = "slack_channel"
+	EscalationPathTargetWithBindingPayloadV3TypeUser           EscalationPathTargetWithBindingPayloadV3Type = "user"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingPayloadV3Type enum.
+func (e EscalationPathTargetWithBindingPayloadV3Type) Valid() bool {
+	switch e {
+	case EscalationPathTargetWithBindingPayloadV3TypeMsteamsChannel:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3TypeSchedule:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3TypeSlackChannel:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3TypeUser:
 		return true
 	default:
 		return false
@@ -4999,6 +5848,81 @@ func (e EscalationPathTargetWithBindingV2Urgency) Valid() bool {
 	}
 }
 
+// Defines values for EscalationPathTargetWithBindingV3InterruptionLevel.
+const (
+	EscalationPathTargetWithBindingV3InterruptionLevelHigh EscalationPathTargetWithBindingV3InterruptionLevel = "high"
+	EscalationPathTargetWithBindingV3InterruptionLevelLow  EscalationPathTargetWithBindingV3InterruptionLevel = "low"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingV3InterruptionLevel enum.
+func (e EscalationPathTargetWithBindingV3InterruptionLevel) Valid() bool {
+	switch e {
+	case EscalationPathTargetWithBindingV3InterruptionLevelHigh:
+		return true
+	case EscalationPathTargetWithBindingV3InterruptionLevelLow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTargetWithBindingV3ScheduleMode.
+const (
+	EscalationPathTargetWithBindingV3ScheduleModeAllUsers               EscalationPathTargetWithBindingV3ScheduleMode = "all_users"
+	EscalationPathTargetWithBindingV3ScheduleModeAllUsersForRota        EscalationPathTargetWithBindingV3ScheduleMode = "all_users_for_rota"
+	EscalationPathTargetWithBindingV3ScheduleModeCurrentlyOnCall        EscalationPathTargetWithBindingV3ScheduleMode = "currently_on_call"
+	EscalationPathTargetWithBindingV3ScheduleModeCurrentlyOnCallForRota EscalationPathTargetWithBindingV3ScheduleMode = "currently_on_call_for_rota"
+	EscalationPathTargetWithBindingV3ScheduleModeEmpty                  EscalationPathTargetWithBindingV3ScheduleMode = ""
+	EscalationPathTargetWithBindingV3ScheduleModeNextOnCall             EscalationPathTargetWithBindingV3ScheduleMode = "next_on_call"
+	EscalationPathTargetWithBindingV3ScheduleModeNextOnCallForRota      EscalationPathTargetWithBindingV3ScheduleMode = "next_on_call_for_rota"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingV3ScheduleMode enum.
+func (e EscalationPathTargetWithBindingV3ScheduleMode) Valid() bool {
+	switch e {
+	case EscalationPathTargetWithBindingV3ScheduleModeAllUsers:
+		return true
+	case EscalationPathTargetWithBindingV3ScheduleModeAllUsersForRota:
+		return true
+	case EscalationPathTargetWithBindingV3ScheduleModeCurrentlyOnCall:
+		return true
+	case EscalationPathTargetWithBindingV3ScheduleModeCurrentlyOnCallForRota:
+		return true
+	case EscalationPathTargetWithBindingV3ScheduleModeEmpty:
+		return true
+	case EscalationPathTargetWithBindingV3ScheduleModeNextOnCall:
+		return true
+	case EscalationPathTargetWithBindingV3ScheduleModeNextOnCallForRota:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTargetWithBindingV3Type.
+const (
+	EscalationPathTargetWithBindingV3TypeMsteamsChannel EscalationPathTargetWithBindingV3Type = "msteams_channel"
+	EscalationPathTargetWithBindingV3TypeSchedule       EscalationPathTargetWithBindingV3Type = "schedule"
+	EscalationPathTargetWithBindingV3TypeSlackChannel   EscalationPathTargetWithBindingV3Type = "slack_channel"
+	EscalationPathTargetWithBindingV3TypeUser           EscalationPathTargetWithBindingV3Type = "user"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingV3Type enum.
+func (e EscalationPathTargetWithBindingV3Type) Valid() bool {
+	switch e {
+	case EscalationPathTargetWithBindingV3TypeMsteamsChannel:
+		return true
+	case EscalationPathTargetWithBindingV3TypeSchedule:
+		return true
+	case EscalationPathTargetWithBindingV3TypeSlackChannel:
+		return true
+	case EscalationPathTargetWithBindingV3TypeUser:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathTemplateNodePayloadV2Type.
 const (
 	EscalationPathTemplateNodePayloadV2TypeDelay          EscalationPathTemplateNodePayloadV2Type = "delay"
@@ -5026,6 +5950,39 @@ func (e EscalationPathTemplateNodePayloadV2Type) Valid() bool {
 	case EscalationPathTemplateNodePayloadV2TypeRepeat:
 		return true
 	case EscalationPathTemplateNodePayloadV2TypeVoicemail:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTemplateNodePayloadV3Type.
+const (
+	EscalationPathTemplateNodePayloadV3TypeDelay          EscalationPathTemplateNodePayloadV3Type = "delay"
+	EscalationPathTemplateNodePayloadV3TypeEscalationPath EscalationPathTemplateNodePayloadV3Type = "escalation_path"
+	EscalationPathTemplateNodePayloadV3TypeIfElse         EscalationPathTemplateNodePayloadV3Type = "if_else"
+	EscalationPathTemplateNodePayloadV3TypeLevel          EscalationPathTemplateNodePayloadV3Type = "level"
+	EscalationPathTemplateNodePayloadV3TypeNotifyChannel  EscalationPathTemplateNodePayloadV3Type = "notify_channel"
+	EscalationPathTemplateNodePayloadV3TypeRepeat         EscalationPathTemplateNodePayloadV3Type = "repeat"
+	EscalationPathTemplateNodePayloadV3TypeVoicemail      EscalationPathTemplateNodePayloadV3Type = "voicemail"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTemplateNodePayloadV3Type enum.
+func (e EscalationPathTemplateNodePayloadV3Type) Valid() bool {
+	switch e {
+	case EscalationPathTemplateNodePayloadV3TypeDelay:
+		return true
+	case EscalationPathTemplateNodePayloadV3TypeEscalationPath:
+		return true
+	case EscalationPathTemplateNodePayloadV3TypeIfElse:
+		return true
+	case EscalationPathTemplateNodePayloadV3TypeLevel:
+		return true
+	case EscalationPathTemplateNodePayloadV3TypeNotifyChannel:
+		return true
+	case EscalationPathTemplateNodePayloadV3TypeRepeat:
+		return true
+	case EscalationPathTemplateNodePayloadV3TypeVoicemail:
 		return true
 	default:
 		return false
@@ -5065,6 +6022,39 @@ func (e EscalationPathTemplateNodeV2Type) Valid() bool {
 	}
 }
 
+// Defines values for EscalationPathTemplateNodeV3Type.
+const (
+	EscalationPathTemplateNodeV3TypeDelay          EscalationPathTemplateNodeV3Type = "delay"
+	EscalationPathTemplateNodeV3TypeEscalationPath EscalationPathTemplateNodeV3Type = "escalation_path"
+	EscalationPathTemplateNodeV3TypeIfElse         EscalationPathTemplateNodeV3Type = "if_else"
+	EscalationPathTemplateNodeV3TypeLevel          EscalationPathTemplateNodeV3Type = "level"
+	EscalationPathTemplateNodeV3TypeNotifyChannel  EscalationPathTemplateNodeV3Type = "notify_channel"
+	EscalationPathTemplateNodeV3TypeRepeat         EscalationPathTemplateNodeV3Type = "repeat"
+	EscalationPathTemplateNodeV3TypeVoicemail      EscalationPathTemplateNodeV3Type = "voicemail"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTemplateNodeV3Type enum.
+func (e EscalationPathTemplateNodeV3Type) Valid() bool {
+	switch e {
+	case EscalationPathTemplateNodeV3TypeDelay:
+		return true
+	case EscalationPathTemplateNodeV3TypeEscalationPath:
+		return true
+	case EscalationPathTemplateNodeV3TypeIfElse:
+		return true
+	case EscalationPathTemplateNodeV3TypeLevel:
+		return true
+	case EscalationPathTemplateNodeV3TypeNotifyChannel:
+		return true
+	case EscalationPathTemplateNodeV3TypeRepeat:
+		return true
+	case EscalationPathTemplateNodeV3TypeVoicemail:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathV2Kind.
 const (
 	EscalationPathV2KindStandalone EscalationPathV2Kind = "standalone"
@@ -5077,6 +6067,24 @@ func (e EscalationPathV2Kind) Valid() bool {
 	case EscalationPathV2KindStandalone:
 		return true
 	case EscalationPathV2KindTemplated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathV3Kind.
+const (
+	EscalationPathV3KindStandalone EscalationPathV3Kind = "standalone"
+	EscalationPathV3KindTemplated  EscalationPathV3Kind = "templated"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathV3Kind enum.
+func (e EscalationPathV3Kind) Valid() bool {
+	switch e {
+	case EscalationPathV3KindStandalone:
+		return true
+	case EscalationPathV3KindTemplated:
 		return true
 	default:
 		return false
@@ -5101,18 +6109,54 @@ func (e EscalationPathsCreatePayloadV2Kind) Valid() bool {
 	}
 }
 
+// Defines values for EscalationPathsCreatePayloadV3Kind.
+const (
+	EscalationPathsCreatePayloadV3KindStandalone EscalationPathsCreatePayloadV3Kind = "standalone"
+	EscalationPathsCreatePayloadV3KindTemplated  EscalationPathsCreatePayloadV3Kind = "templated"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathsCreatePayloadV3Kind enum.
+func (e EscalationPathsCreatePayloadV3Kind) Valid() bool {
+	switch e {
+	case EscalationPathsCreatePayloadV3KindStandalone:
+		return true
+	case EscalationPathsCreatePayloadV3KindTemplated:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathsUpdatePayloadV2Kind.
 const (
-	Standalone EscalationPathsUpdatePayloadV2Kind = "standalone"
-	Templated  EscalationPathsUpdatePayloadV2Kind = "templated"
+	EscalationPathsUpdatePayloadV2KindStandalone EscalationPathsUpdatePayloadV2Kind = "standalone"
+	EscalationPathsUpdatePayloadV2KindTemplated  EscalationPathsUpdatePayloadV2Kind = "templated"
 )
 
 // Valid indicates whether the value is a known member of the EscalationPathsUpdatePayloadV2Kind enum.
 func (e EscalationPathsUpdatePayloadV2Kind) Valid() bool {
 	switch e {
-	case Standalone:
+	case EscalationPathsUpdatePayloadV2KindStandalone:
 		return true
-	case Templated:
+	case EscalationPathsUpdatePayloadV2KindTemplated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathsUpdatePayloadV3Kind.
+const (
+	EscalationPathsUpdatePayloadV3KindStandalone EscalationPathsUpdatePayloadV3Kind = "standalone"
+	EscalationPathsUpdatePayloadV3KindTemplated  EscalationPathsUpdatePayloadV3Kind = "templated"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathsUpdatePayloadV3Kind enum.
+func (e EscalationPathsUpdatePayloadV3Kind) Valid() bool {
+	switch e {
+	case EscalationPathsUpdatePayloadV3KindStandalone:
+		return true
+	case EscalationPathsUpdatePayloadV3KindTemplated:
 		return true
 	default:
 		return false
@@ -5179,6 +6223,45 @@ func (e EscalationV2Status) Valid() bool {
 	}
 }
 
+// Defines values for EscalationV3Status.
+const (
+	EscalationV3StatusAcked         EscalationV3Status = "acked"
+	EscalationV3StatusCancelled     EscalationV3Status = "cancelled"
+	EscalationV3StatusDelayed       EscalationV3Status = "delayed"
+	EscalationV3StatusExpired       EscalationV3Status = "expired"
+	EscalationV3StatusPending       EscalationV3Status = "pending"
+	EscalationV3StatusPendingRepeat EscalationV3Status = "pending_repeat"
+	EscalationV3StatusResolved      EscalationV3Status = "resolved"
+	EscalationV3StatusSnoozed       EscalationV3Status = "snoozed"
+	EscalationV3StatusTriggered     EscalationV3Status = "triggered"
+)
+
+// Valid indicates whether the value is a known member of the EscalationV3Status enum.
+func (e EscalationV3Status) Valid() bool {
+	switch e {
+	case EscalationV3StatusAcked:
+		return true
+	case EscalationV3StatusCancelled:
+		return true
+	case EscalationV3StatusDelayed:
+		return true
+	case EscalationV3StatusExpired:
+		return true
+	case EscalationV3StatusPending:
+		return true
+	case EscalationV3StatusPendingRepeat:
+		return true
+	case EscalationV3StatusResolved:
+		return true
+	case EscalationV3StatusSnoozed:
+		return true
+	case EscalationV3StatusTriggered:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationsRespondEscalationPayloadV2Response.
 const (
 	EscalationsRespondEscalationPayloadV2ResponseAck    EscalationsRespondEscalationPayloadV2Response = "ack"
@@ -5194,6 +6277,27 @@ func (e EscalationsRespondEscalationPayloadV2Response) Valid() bool {
 	case EscalationsRespondEscalationPayloadV2ResponseNack:
 		return true
 	case EscalationsRespondEscalationPayloadV2ResponseSnooze:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationsRespondEscalationPayloadV3Response.
+const (
+	Ack    EscalationsRespondEscalationPayloadV3Response = "ack"
+	Nack   EscalationsRespondEscalationPayloadV3Response = "nack"
+	Snooze EscalationsRespondEscalationPayloadV3Response = "snooze"
+)
+
+// Valid indicates whether the value is a known member of the EscalationsRespondEscalationPayloadV3Response enum.
+func (e EscalationsRespondEscalationPayloadV3Response) Valid() bool {
+	switch e {
+	case Ack:
+		return true
+	case Nack:
+		return true
+	case Snooze:
 		return true
 	default:
 		return false
@@ -6855,16 +7959,16 @@ func (e IncidentTemplateSeverityBindingPayloadV1MergeStrategy) Valid() bool {
 
 // Defines values for IncidentTemplateSeverityBindingV1MergeStrategy.
 const (
-	FirstWins IncidentTemplateSeverityBindingV1MergeStrategy = "first-wins"
-	Max       IncidentTemplateSeverityBindingV1MergeStrategy = "max"
+	IncidentTemplateSeverityBindingV1MergeStrategyFirstWins IncidentTemplateSeverityBindingV1MergeStrategy = "first-wins"
+	IncidentTemplateSeverityBindingV1MergeStrategyMax       IncidentTemplateSeverityBindingV1MergeStrategy = "max"
 )
 
 // Valid indicates whether the value is a known member of the IncidentTemplateSeverityBindingV1MergeStrategy enum.
 func (e IncidentTemplateSeverityBindingV1MergeStrategy) Valid() bool {
 	switch e {
-	case FirstWins:
+	case IncidentTemplateSeverityBindingV1MergeStrategyFirstWins:
 		return true
-	case Max:
+	case IncidentTemplateSeverityBindingV1MergeStrategyMax:
 		return true
 	default:
 		return false
@@ -7461,16 +8565,16 @@ func (e OnCallNotificationRulePhoneDetailsPublicV2Channel) Valid() bool {
 
 // Defines values for OnCallNotificationRulePublicV2InterruptionLevel.
 const (
-	OnCallNotificationRulePublicV2InterruptionLevelHigh OnCallNotificationRulePublicV2InterruptionLevel = "high"
-	OnCallNotificationRulePublicV2InterruptionLevelLow  OnCallNotificationRulePublicV2InterruptionLevel = "low"
+	High OnCallNotificationRulePublicV2InterruptionLevel = "high"
+	Low  OnCallNotificationRulePublicV2InterruptionLevel = "low"
 )
 
 // Valid indicates whether the value is a known member of the OnCallNotificationRulePublicV2InterruptionLevel enum.
 func (e OnCallNotificationRulePublicV2InterruptionLevel) Valid() bool {
 	switch e {
-	case OnCallNotificationRulePublicV2InterruptionLevelHigh:
+	case High:
 		return true
-	case OnCallNotificationRulePublicV2InterruptionLevelLow:
+	case Low:
 		return true
 	default:
 		return false
@@ -8934,22 +10038,22 @@ func (e StatusPagesCreateStatusPageIncidentPayloadV2IncidentStatus) Valid() bool
 
 // Defines values for StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatus.
 const (
-	StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatusIdentified    StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatus = "identified"
-	StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatusInvestigating StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatus = "investigating"
-	StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatusMonitoring    StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatus = "monitoring"
-	StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatusResolved      StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatus = "resolved"
+	Identified    StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatus = "identified"
+	Investigating StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatus = "investigating"
+	Monitoring    StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatus = "monitoring"
+	Resolved      StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatus = "resolved"
 )
 
 // Valid indicates whether the value is a known member of the StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatus enum.
 func (e StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatus) Valid() bool {
 	switch e {
-	case StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatusIdentified:
+	case Identified:
 		return true
-	case StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatusInvestigating:
+	case Investigating:
 		return true
-	case StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatusMonitoring:
+	case Monitoring:
 		return true
-	case StatusPagesCreateStatusPageIncidentUpdatePayloadV2IncidentStatusResolved:
+	case Resolved:
 		return true
 	default:
 		return false
@@ -9348,31 +10452,64 @@ func (e WebhookDeliveryV2Outcome) Valid() bool {
 
 // Defines values for WeekdayIntervalV2Weekday.
 const (
-	Friday    WeekdayIntervalV2Weekday = "friday"
-	Monday    WeekdayIntervalV2Weekday = "monday"
-	Saturday  WeekdayIntervalV2Weekday = "saturday"
-	Sunday    WeekdayIntervalV2Weekday = "sunday"
-	Thursday  WeekdayIntervalV2Weekday = "thursday"
-	Tuesday   WeekdayIntervalV2Weekday = "tuesday"
-	Wednesday WeekdayIntervalV2Weekday = "wednesday"
+	WeekdayIntervalV2WeekdayFriday    WeekdayIntervalV2Weekday = "friday"
+	WeekdayIntervalV2WeekdayMonday    WeekdayIntervalV2Weekday = "monday"
+	WeekdayIntervalV2WeekdaySaturday  WeekdayIntervalV2Weekday = "saturday"
+	WeekdayIntervalV2WeekdaySunday    WeekdayIntervalV2Weekday = "sunday"
+	WeekdayIntervalV2WeekdayThursday  WeekdayIntervalV2Weekday = "thursday"
+	WeekdayIntervalV2WeekdayTuesday   WeekdayIntervalV2Weekday = "tuesday"
+	WeekdayIntervalV2WeekdayWednesday WeekdayIntervalV2Weekday = "wednesday"
 )
 
 // Valid indicates whether the value is a known member of the WeekdayIntervalV2Weekday enum.
 func (e WeekdayIntervalV2Weekday) Valid() bool {
 	switch e {
-	case Friday:
+	case WeekdayIntervalV2WeekdayFriday:
 		return true
-	case Monday:
+	case WeekdayIntervalV2WeekdayMonday:
 		return true
-	case Saturday:
+	case WeekdayIntervalV2WeekdaySaturday:
 		return true
-	case Sunday:
+	case WeekdayIntervalV2WeekdaySunday:
 		return true
-	case Thursday:
+	case WeekdayIntervalV2WeekdayThursday:
 		return true
-	case Tuesday:
+	case WeekdayIntervalV2WeekdayTuesday:
 		return true
-	case Wednesday:
+	case WeekdayIntervalV2WeekdayWednesday:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WeekdayIntervalV3Weekday.
+const (
+	WeekdayIntervalV3WeekdayFriday    WeekdayIntervalV3Weekday = "friday"
+	WeekdayIntervalV3WeekdayMonday    WeekdayIntervalV3Weekday = "monday"
+	WeekdayIntervalV3WeekdaySaturday  WeekdayIntervalV3Weekday = "saturday"
+	WeekdayIntervalV3WeekdaySunday    WeekdayIntervalV3Weekday = "sunday"
+	WeekdayIntervalV3WeekdayThursday  WeekdayIntervalV3Weekday = "thursday"
+	WeekdayIntervalV3WeekdayTuesday   WeekdayIntervalV3Weekday = "tuesday"
+	WeekdayIntervalV3WeekdayWednesday WeekdayIntervalV3Weekday = "wednesday"
+)
+
+// Valid indicates whether the value is a known member of the WeekdayIntervalV3Weekday enum.
+func (e WeekdayIntervalV3Weekday) Valid() bool {
+	switch e {
+	case WeekdayIntervalV3WeekdayFriday:
+		return true
+	case WeekdayIntervalV3WeekdayMonday:
+		return true
+	case WeekdayIntervalV3WeekdaySaturday:
+		return true
+	case WeekdayIntervalV3WeekdaySunday:
+		return true
+	case WeekdayIntervalV3WeekdayThursday:
+		return true
+	case WeekdayIntervalV3WeekdayTuesday:
+		return true
+	case WeekdayIntervalV3WeekdayWednesday:
 		return true
 	default:
 		return false
@@ -10005,31 +11142,31 @@ func (e IncidentsV2ListParamsFilterMode) Valid() bool {
 
 // Defines values for PoliciesV2ListParamsPolicyType.
 const (
-	PoliciesV2ListParamsPolicyTypeDebrief          PoliciesV2ListParamsPolicyType = "debrief"
-	PoliciesV2ListParamsPolicyTypeFollowUp         PoliciesV2ListParamsPolicyType = "follow_up"
-	PoliciesV2ListParamsPolicyTypeOnCallReadiness  PoliciesV2ListParamsPolicyType = "on_call_readiness"
-	PoliciesV2ListParamsPolicyTypePostMortem       PoliciesV2ListParamsPolicyType = "post_mortem"
-	PoliciesV2ListParamsPolicyTypeSchedule         PoliciesV2ListParamsPolicyType = "schedule"
-	PoliciesV2ListParamsPolicyTypeShiftConflict    PoliciesV2ListParamsPolicyType = "shift_conflict"
-	PoliciesV2ListParamsPolicyTypeVacationConflict PoliciesV2ListParamsPolicyType = "vacation_conflict"
+	Debrief          PoliciesV2ListParamsPolicyType = "debrief"
+	FollowUp         PoliciesV2ListParamsPolicyType = "follow_up"
+	OnCallReadiness  PoliciesV2ListParamsPolicyType = "on_call_readiness"
+	PostMortem       PoliciesV2ListParamsPolicyType = "post_mortem"
+	Schedule         PoliciesV2ListParamsPolicyType = "schedule"
+	ShiftConflict    PoliciesV2ListParamsPolicyType = "shift_conflict"
+	VacationConflict PoliciesV2ListParamsPolicyType = "vacation_conflict"
 )
 
 // Valid indicates whether the value is a known member of the PoliciesV2ListParamsPolicyType enum.
 func (e PoliciesV2ListParamsPolicyType) Valid() bool {
 	switch e {
-	case PoliciesV2ListParamsPolicyTypeDebrief:
+	case Debrief:
 		return true
-	case PoliciesV2ListParamsPolicyTypeFollowUp:
+	case FollowUp:
 		return true
-	case PoliciesV2ListParamsPolicyTypeOnCallReadiness:
+	case OnCallReadiness:
 		return true
-	case PoliciesV2ListParamsPolicyTypePostMortem:
+	case PostMortem:
 		return true
-	case PoliciesV2ListParamsPolicyTypeSchedule:
+	case Schedule:
 		return true
-	case PoliciesV2ListParamsPolicyTypeShiftConflict:
+	case ShiftConflict:
 		return true
-	case PoliciesV2ListParamsPolicyTypeVacationConflict:
+	case VacationConflict:
 		return true
 	default:
 		return false
@@ -13019,6 +14156,25 @@ type CallRouteOptionV2 struct {
 // CallRouteOptionV2Digit The keypad digit a caller presses to choose this option
 type CallRouteOptionV2Digit string
 
+// CallRouteOptionV3 One entry in a call route's phone-tree menu: the digit a caller presses, the
+// prompt we read out to offer it, and who we page when they choose it.
+type CallRouteOptionV3 struct {
+	// Digit The keypad digit a caller presses to choose this option
+	Digit CallRouteOptionV3Digit `json:"digit"`
+
+	// Id Unique identifier for this option
+	Id string `json:"id"`
+
+	// Path Who we page when a caller chooses this option
+	Path []CallRoutePathNodeV3 `json:"path"`
+
+	// Prompt What we read out to offer this option, via text-to-speech in the route's language, exactly as written
+	Prompt string `json:"prompt"`
+}
+
+// CallRouteOptionV3Digit The keypad digit a caller presses to choose this option
+type CallRouteOptionV3Digit string
+
 // CallRoutePathNodeLevelV2 The targets a level pages.
 //
 // We call each target for 30 seconds, rotating to the next after 60 seconds, and
@@ -13027,6 +14183,16 @@ type CallRouteOptionV2Digit string
 type CallRoutePathNodeLevelV2 struct {
 	// Targets The users and schedules to page
 	Targets []CallRouteTargetV2 `json:"targets"`
+}
+
+// CallRoutePathNodeLevelV3 The targets a level pages.
+//
+// We call each target for 30 seconds, rotating to the next after 60 seconds, and
+// move to the next node if nobody acknowledges within 5 minutes. Those timings are
+// fixed for call routes.
+type CallRoutePathNodeLevelV3 struct {
+	// Targets The users and schedules to page
+	Targets []CallRouteTargetV3 `json:"targets"`
 }
 
 // CallRoutePathNodePayloadV2 defines model for CallRoutePathNodePayloadV2.
@@ -13054,6 +14220,32 @@ type CallRoutePathNodePayloadV2 struct {
 // * level: page a set of targets, rotating between them
 // * voicemail: record a message from the caller
 type CallRoutePathNodePayloadV2Type string
+
+// CallRoutePathNodePayloadV3 defines model for CallRoutePathNodePayloadV3.
+type CallRoutePathNodePayloadV3 struct {
+	// Id Unique identifier for this node. Omit it and we'll generate one.
+	Id *string `json:"id,omitempty"`
+
+	// Level The targets a level pages.
+	//
+	// We call each target for 30 seconds, rotating to the next after 60 seconds, and
+	// move to the next node if nobody acknowledges within 5 minutes. Those timings are
+	// fixed for call routes.
+	Level *CallRoutePathNodeLevelV3 `json:"level,omitempty"`
+
+	// Type The type of this node. Available types are:
+	// * level: page a set of targets, rotating between them
+	// * voicemail: record a message from the caller
+	Type CallRoutePathNodePayloadV3Type `json:"type"`
+
+	// Voicemail Records a message from the caller, and enriches the resulting alert with the transcript.
+	Voicemail *CallRoutePathNodeVoicemailV2 `json:"voicemail,omitempty"`
+}
+
+// CallRoutePathNodePayloadV3Type The type of this node. Available types are:
+// * level: page a set of targets, rotating between them
+// * voicemail: record a message from the caller
+type CallRoutePathNodePayloadV3Type string
 
 // CallRoutePathNodeV2 A single step in a call route's path.
 //
@@ -13084,6 +14276,36 @@ type CallRoutePathNodeV2 struct {
 // * level: page a set of targets, rotating between them
 // * voicemail: record a message from the caller
 type CallRoutePathNodeV2Type string
+
+// CallRoutePathNodeV3 A single step in a call route's path.
+//
+// Levels page a set of targets, and a trailing voicemail node records a message
+// from the caller. A path made up of only a voicemail node sends callers straight
+// to voicemail without paging anyone.
+type CallRoutePathNodeV3 struct {
+	// Id Unique identifier for this node
+	Id string `json:"id"`
+
+	// Level The targets a level pages.
+	//
+	// We call each target for 30 seconds, rotating to the next after 60 seconds, and
+	// move to the next node if nobody acknowledges within 5 minutes. Those timings are
+	// fixed for call routes.
+	Level *CallRoutePathNodeLevelV3 `json:"level,omitempty"`
+
+	// Type The type of this node. Available types are:
+	// * level: page a set of targets, rotating between them
+	// * voicemail: record a message from the caller
+	Type CallRoutePathNodeV3Type `json:"type"`
+
+	// Voicemail Records a message from the caller, and enriches the resulting alert with the transcript.
+	Voicemail *CallRoutePathNodeVoicemailV2 `json:"voicemail,omitempty"`
+}
+
+// CallRoutePathNodeV3Type The type of this node. Available types are:
+// * level: page a set of targets, rotating between them
+// * voicemail: record a message from the caller
+type CallRoutePathNodeV3Type string
 
 // CallRoutePathNodeVoicemailV2 Records a message from the caller, and enriches the resulting alert with the transcript.
 type CallRoutePathNodeVoicemailV2 struct {
@@ -13117,6 +14339,33 @@ type CallRouteTargetV2Type string
 
 // CallRouteTargetV2Urgency The interruption level we notify this target at: high or low
 type CallRouteTargetV2Urgency string
+
+// CallRouteTargetV3 Someone a call route pages when a call comes in.
+type CallRouteTargetV3 struct {
+	// Id Uniquely identifies an entity of this type
+	Id string `json:"id"`
+
+	// InterruptionLevel How we interrupt this target when we notify them: high or low
+	InterruptionLevel CallRouteTargetV3InterruptionLevel `json:"interruption_level"`
+
+	// ScheduleMode Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently_on_call to notify whoever is on call right now across the schedule, all_users to notify every user attached to the schedule, or all_users_for_rota / currently_on_call_for_rota / next_on_call_for_rota to scope to a specific rota (in which case selected_rota_id is required). next_on_call notifies whoever is next on call across the schedule.
+	ScheduleMode *CallRouteTargetV3ScheduleMode `json:"schedule_mode,omitempty"`
+
+	// SelectedRotaId For schedule targets, identifies which rota on the schedule the schedule_mode applies to. Required when schedule_mode is all_users_for_rota, currently_on_call_for_rota, or next_on_call_for_rota; must be omitted for other schedule_mode values.
+	SelectedRotaId *string `json:"selected_rota_id,omitempty"`
+
+	// Type Whether a call route target is a user or a schedule
+	Type CallRouteTargetV3Type `json:"type"`
+}
+
+// CallRouteTargetV3InterruptionLevel How we interrupt this target when we notify them: high or low
+type CallRouteTargetV3InterruptionLevel string
+
+// CallRouteTargetV3ScheduleMode Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently_on_call to notify whoever is on call right now across the schedule, all_users to notify every user attached to the schedule, or all_users_for_rota / currently_on_call_for_rota / next_on_call_for_rota to scope to a specific rota (in which case selected_rota_id is required). next_on_call notifies whoever is next on call across the schedule.
+type CallRouteTargetV3ScheduleMode string
+
+// CallRouteTargetV3Type Whether a call route target is a user or a schedule
+type CallRouteTargetV3Type string
 
 // CallRouteV2 A call route is a phone number your customers can call to reach whoever is
 // on call, for an urgent support line or a regulator hotline.
@@ -13191,6 +14440,79 @@ type CallRouteV2PhoneNumberType string
 // * oncall_number: an incident.io on-call number
 type CallRouteV2ResponderCallerId string
 
+// CallRouteV3 A call route is a phone number your customers can call to reach whoever is
+// on call, for an urgent support line or a regulator hotline.
+//
+// When a call comes in we work down the route's path, ringing each level's targets
+// in turn until someone answers, then connect them to the caller. A trailing
+// voicemail node records a message instead. Every call raises an alert, so calls
+// can open incidents through an alert route.
+//
+// List and edit call routes here. Create and delete them in the dashboard.
+type CallRouteV3 struct {
+	// AllowedCallers The numbers allowed to call this route. Only enforced when use_caller_allowlist is true.
+	AllowedCallers []CallRouteAllowedCallerV2 `json:"allowed_callers"`
+
+	// CountryCode The country this route's number belongs to
+	CountryCode *string   `json:"country_code,omitempty"`
+	CreatedAt   time.Time `json:"created_at"`
+
+	// CurrentState Where this route is in provisioning. Only an active route answers calls:
+	// * pending: created, and awaiting manual work from us
+	// * pending_regulatory_information: awaiting regulatory compliance information, collected in the dashboard
+	// * pending_number: compliance is settled, and we're provisioning a number
+	// * active: fully provisioned, and answering calls
+	CurrentState CallRouteV3CurrentState `json:"current_state"`
+
+	// CustomLanguage The language we speak voice prompts in, via text-to-speech
+	CustomLanguage CallRouteV3CustomLanguage `json:"custom_language"`
+
+	// Id Unique identifier for this call route
+	Id string `json:"id"`
+
+	// Name Name for this call route
+	Name string `json:"name"`
+
+	// Options The phone-tree menu this route presents. Empty when callers are routed down the route's path.
+	Options []CallRouteOptionV3 `json:"options"`
+
+	// Path Who we page when a call comes in. Empty when this route presents a phone-tree menu, in which case each menu option carries its own path.
+	Path []CallRoutePathNodeV3 `json:"path"`
+
+	// PhoneNumber The number your customers call to reach this route, once one has been provisioned
+	PhoneNumber *string `json:"phone_number,omitempty"`
+
+	// PhoneNumberType The type of phone number, which determines the regulatory requirements for provisioning it
+	PhoneNumberType *CallRouteV3PhoneNumberType `json:"phone_number_type,omitempty"`
+
+	// ResponderCallerId Which number responders see when we call them:
+	// * route_number: this route's own number
+	// * oncall_number: an incident.io on-call number
+	ResponderCallerId CallRouteV3ResponderCallerId `json:"responder_caller_id"`
+	UpdatedAt         time.Time                    `json:"updated_at"`
+
+	// UseCallerAllowlist Whether this route only answers calls from its allowed callers
+	UseCallerAllowlist bool `json:"use_caller_allowlist"`
+}
+
+// CallRouteV3CurrentState Where this route is in provisioning. Only an active route answers calls:
+// * pending: created, and awaiting manual work from us
+// * pending_regulatory_information: awaiting regulatory compliance information, collected in the dashboard
+// * pending_number: compliance is settled, and we're provisioning a number
+// * active: fully provisioned, and answering calls
+type CallRouteV3CurrentState string
+
+// CallRouteV3CustomLanguage The language we speak voice prompts in, via text-to-speech
+type CallRouteV3CustomLanguage string
+
+// CallRouteV3PhoneNumberType The type of phone number, which determines the regulatory requirements for provisioning it
+type CallRouteV3PhoneNumberType string
+
+// CallRouteV3ResponderCallerId Which number responders see when we call them:
+// * route_number: this route's own number
+// * oncall_number: an incident.io on-call number
+type CallRouteV3ResponderCallerId string
+
 // CallRoutesCreateAllowedCallerPayloadV2 defines model for CallRoutesCreateAllowedCallerPayloadV2.
 type CallRoutesCreateAllowedCallerPayloadV2 struct {
 	// Name Label for whose number this is
@@ -13200,8 +14522,23 @@ type CallRoutesCreateAllowedCallerPayloadV2 struct {
 	PhoneNumber string `json:"phone_number"`
 }
 
+// CallRoutesCreateAllowedCallerPayloadV3 defines model for CallRoutesCreateAllowedCallerPayloadV3.
+type CallRoutesCreateAllowedCallerPayloadV3 struct {
+	// Name Label for whose number this is
+	Name *string `json:"name,omitempty"`
+
+	// PhoneNumber The number to allow, in international format
+	PhoneNumber string `json:"phone_number"`
+}
+
 // CallRoutesCreateAllowedCallerResultV2 defines model for CallRoutesCreateAllowedCallerResultV2.
 type CallRoutesCreateAllowedCallerResultV2 struct {
+	// AllowedCaller A phone number allowed to reach a call route.
+	AllowedCaller CallRouteAllowedCallerV2 `json:"allowed_caller"`
+}
+
+// CallRoutesCreateAllowedCallerResultV3 defines model for CallRoutesCreateAllowedCallerResultV3.
+type CallRoutesCreateAllowedCallerResultV3 struct {
 	// AllowedCaller A phone number allowed to reach a call route.
 	AllowedCaller CallRouteAllowedCallerV2 `json:"allowed_caller"`
 }
@@ -13221,6 +14558,21 @@ type CallRoutesCreateOptionPayloadV2 struct {
 // CallRoutesCreateOptionPayloadV2Digit The keypad digit a caller presses to choose this option
 type CallRoutesCreateOptionPayloadV2Digit string
 
+// CallRoutesCreateOptionPayloadV3 defines model for CallRoutesCreateOptionPayloadV3.
+type CallRoutesCreateOptionPayloadV3 struct {
+	// Digit The keypad digit a caller presses to choose this option
+	Digit CallRoutesCreateOptionPayloadV3Digit `json:"digit"`
+
+	// Path Who to page when a caller chooses this option
+	Path []CallRoutePathNodePayloadV3 `json:"path"`
+
+	// Prompt What we read out to offer this option, via text-to-speech in the route's language, exactly as written
+	Prompt string `json:"prompt"`
+}
+
+// CallRoutesCreateOptionPayloadV3Digit The keypad digit a caller presses to choose this option
+type CallRoutesCreateOptionPayloadV3Digit string
+
 // CallRoutesCreateOptionResultV2 defines model for CallRoutesCreateOptionResultV2.
 type CallRoutesCreateOptionResultV2 struct {
 	// Option One entry in a call route's phone-tree menu: the digit a caller presses, the
@@ -13228,8 +14580,20 @@ type CallRoutesCreateOptionResultV2 struct {
 	Option CallRouteOptionV2 `json:"option"`
 }
 
+// CallRoutesCreateOptionResultV3 defines model for CallRoutesCreateOptionResultV3.
+type CallRoutesCreateOptionResultV3 struct {
+	// Option One entry in a call route's phone-tree menu: the digit a caller presses, the
+	// prompt we read out to offer it, and who we page when they choose it.
+	Option CallRouteOptionV3 `json:"option"`
+}
+
 // CallRoutesListAllowedCallersResultV2 defines model for CallRoutesListAllowedCallersResultV2.
 type CallRoutesListAllowedCallersResultV2 struct {
+	AllowedCallers []CallRouteAllowedCallerV2 `json:"allowed_callers"`
+}
+
+// CallRoutesListAllowedCallersResultV3 defines model for CallRoutesListAllowedCallersResultV3.
+type CallRoutesListAllowedCallersResultV3 struct {
 	AllowedCallers []CallRouteAllowedCallerV2 `json:"allowed_callers"`
 }
 
@@ -13238,14 +14602,31 @@ type CallRoutesListOptionsResultV2 struct {
 	Options []CallRouteOptionV2 `json:"options"`
 }
 
+// CallRoutesListOptionsResultV3 defines model for CallRoutesListOptionsResultV3.
+type CallRoutesListOptionsResultV3 struct {
+	Options []CallRouteOptionV3 `json:"options"`
+}
+
 // CallRoutesListResultV2 defines model for CallRoutesListResultV2.
 type CallRoutesListResultV2 struct {
 	CallRoutes     []CallRouteV2           `json:"call_routes"`
 	PaginationMeta *PaginationMetaResultV2 `json:"pagination_meta,omitempty"`
 }
 
+// CallRoutesListResultV3 defines model for CallRoutesListResultV3.
+type CallRoutesListResultV3 struct {
+	CallRoutes     []CallRouteV3           `json:"call_routes"`
+	PaginationMeta *PaginationMetaResultV3 `json:"pagination_meta,omitempty"`
+}
+
 // CallRoutesShowAllowedCallerResultV2 defines model for CallRoutesShowAllowedCallerResultV2.
 type CallRoutesShowAllowedCallerResultV2 struct {
+	// AllowedCaller A phone number allowed to reach a call route.
+	AllowedCaller CallRouteAllowedCallerV2 `json:"allowed_caller"`
+}
+
+// CallRoutesShowAllowedCallerResultV3 defines model for CallRoutesShowAllowedCallerResultV3.
+type CallRoutesShowAllowedCallerResultV3 struct {
 	// AllowedCaller A phone number allowed to reach a call route.
 	AllowedCaller CallRouteAllowedCallerV2 `json:"allowed_caller"`
 }
@@ -13255,6 +14636,13 @@ type CallRoutesShowOptionResultV2 struct {
 	// Option One entry in a call route's phone-tree menu: the digit a caller presses, the
 	// prompt we read out to offer it, and who we page when they choose it.
 	Option CallRouteOptionV2 `json:"option"`
+}
+
+// CallRoutesShowOptionResultV3 defines model for CallRoutesShowOptionResultV3.
+type CallRoutesShowOptionResultV3 struct {
+	// Option One entry in a call route's phone-tree menu: the digit a caller presses, the
+	// prompt we read out to offer it, and who we page when they choose it.
+	Option CallRouteOptionV3 `json:"option"`
 }
 
 // CallRoutesShowResultV2 defines model for CallRoutesShowResultV2.
@@ -13271,6 +14659,20 @@ type CallRoutesShowResultV2 struct {
 	CallRoute CallRouteV2 `json:"call_route"`
 }
 
+// CallRoutesShowResultV3 defines model for CallRoutesShowResultV3.
+type CallRoutesShowResultV3 struct {
+	// CallRoute A call route is a phone number your customers can call to reach whoever is
+	// on call, for an urgent support line or a regulator hotline.
+	//
+	// When a call comes in we work down the route's path, ringing each level's targets
+	// in turn until someone answers, then connect them to the caller. A trailing
+	// voicemail node records a message instead. Every call raises an alert, so calls
+	// can open incidents through an alert route.
+	//
+	// List and edit call routes here. Create and delete them in the dashboard.
+	CallRoute CallRouteV3 `json:"call_route"`
+}
+
 // CallRoutesUpdateAllowedCallerPayloadV2 defines model for CallRoutesUpdateAllowedCallerPayloadV2.
 type CallRoutesUpdateAllowedCallerPayloadV2 struct {
 	// Name Label for whose number this is
@@ -13280,8 +14682,23 @@ type CallRoutesUpdateAllowedCallerPayloadV2 struct {
 	PhoneNumber string `json:"phone_number"`
 }
 
+// CallRoutesUpdateAllowedCallerPayloadV3 defines model for CallRoutesUpdateAllowedCallerPayloadV3.
+type CallRoutesUpdateAllowedCallerPayloadV3 struct {
+	// Name Label for whose number this is
+	Name *string `json:"name,omitempty"`
+
+	// PhoneNumber The number to allow, in international format
+	PhoneNumber string `json:"phone_number"`
+}
+
 // CallRoutesUpdateAllowedCallerResultV2 defines model for CallRoutesUpdateAllowedCallerResultV2.
 type CallRoutesUpdateAllowedCallerResultV2 struct {
+	// AllowedCaller A phone number allowed to reach a call route.
+	AllowedCaller CallRouteAllowedCallerV2 `json:"allowed_caller"`
+}
+
+// CallRoutesUpdateAllowedCallerResultV3 defines model for CallRoutesUpdateAllowedCallerResultV3.
+type CallRoutesUpdateAllowedCallerResultV3 struct {
 	// AllowedCaller A phone number allowed to reach a call route.
 	AllowedCaller CallRouteAllowedCallerV2 `json:"allowed_caller"`
 }
@@ -13301,11 +14718,33 @@ type CallRoutesUpdateOptionPayloadV2 struct {
 // CallRoutesUpdateOptionPayloadV2Digit The keypad digit a caller presses to choose this option
 type CallRoutesUpdateOptionPayloadV2Digit string
 
+// CallRoutesUpdateOptionPayloadV3 defines model for CallRoutesUpdateOptionPayloadV3.
+type CallRoutesUpdateOptionPayloadV3 struct {
+	// Digit The keypad digit a caller presses to choose this option
+	Digit CallRoutesUpdateOptionPayloadV3Digit `json:"digit"`
+
+	// Path Who to page when a caller chooses this option
+	Path []CallRoutePathNodePayloadV3 `json:"path"`
+
+	// Prompt What we read out to offer this option, via text-to-speech in the route's language, exactly as written
+	Prompt string `json:"prompt"`
+}
+
+// CallRoutesUpdateOptionPayloadV3Digit The keypad digit a caller presses to choose this option
+type CallRoutesUpdateOptionPayloadV3Digit string
+
 // CallRoutesUpdateOptionResultV2 defines model for CallRoutesUpdateOptionResultV2.
 type CallRoutesUpdateOptionResultV2 struct {
 	// Option One entry in a call route's phone-tree menu: the digit a caller presses, the
 	// prompt we read out to offer it, and who we page when they choose it.
 	Option CallRouteOptionV2 `json:"option"`
+}
+
+// CallRoutesUpdateOptionResultV3 defines model for CallRoutesUpdateOptionResultV3.
+type CallRoutesUpdateOptionResultV3 struct {
+	// Option One entry in a call route's phone-tree menu: the digit a caller presses, the
+	// prompt we read out to offer it, and who we page when they choose it.
+	Option CallRouteOptionV3 `json:"option"`
 }
 
 // CallRoutesUpdatePayloadV2 defines model for CallRoutesUpdatePayloadV2.
@@ -13336,6 +14775,34 @@ type CallRoutesUpdatePayloadV2CustomLanguage string
 // * oncall_number: an incident.io on-call number
 type CallRoutesUpdatePayloadV2ResponderCallerId string
 
+// CallRoutesUpdatePayloadV3 defines model for CallRoutesUpdatePayloadV3.
+type CallRoutesUpdatePayloadV3 struct {
+	// CustomLanguage The language we speak voice prompts in, via text-to-speech
+	CustomLanguage CallRoutesUpdatePayloadV3CustomLanguage `json:"custom_language"`
+
+	// Name Name for this call route
+	Name string `json:"name"`
+
+	// Path Who to page when a call comes in. Retires any phone-tree menu on the route; send an empty list to keep the menu.
+	Path []CallRoutePathNodePayloadV3 `json:"path"`
+
+	// ResponderCallerId Which number responders see when we call them:
+	// * route_number: this route's own number
+	// * oncall_number: an incident.io on-call number
+	ResponderCallerId CallRoutesUpdatePayloadV3ResponderCallerId `json:"responder_caller_id"`
+
+	// UseCallerAllowlist Whether to only answer calls from this route's allowed callers. Needs at least one allowed caller.
+	UseCallerAllowlist bool `json:"use_caller_allowlist"`
+}
+
+// CallRoutesUpdatePayloadV3CustomLanguage The language we speak voice prompts in, via text-to-speech
+type CallRoutesUpdatePayloadV3CustomLanguage string
+
+// CallRoutesUpdatePayloadV3ResponderCallerId Which number responders see when we call them:
+// * route_number: this route's own number
+// * oncall_number: an incident.io on-call number
+type CallRoutesUpdatePayloadV3ResponderCallerId string
+
 // CallRoutesUpdateResultV2 defines model for CallRoutesUpdateResultV2.
 type CallRoutesUpdateResultV2 struct {
 	// CallRoute A call route is a phone number your customers can call to reach whoever is
@@ -13348,6 +14815,20 @@ type CallRoutesUpdateResultV2 struct {
 	//
 	// List and edit call routes here. Create and delete them in the dashboard.
 	CallRoute CallRouteV2 `json:"call_route"`
+}
+
+// CallRoutesUpdateResultV3 defines model for CallRoutesUpdateResultV3.
+type CallRoutesUpdateResultV3 struct {
+	// CallRoute A call route is a phone number your customers can call to reach whoever is
+	// on call, for an urgent support line or a regulator hotline.
+	//
+	// When a call comes in we work down the route's path, ringing each level's targets
+	// in turn until someone answers, then connect them to the caller. A trailing
+	// voicemail node records a message instead. Every call raises an alert, so calls
+	// can open incidents through an alert route.
+	//
+	// List and edit call routes here. Create and delete them in the dashboard.
+	CallRoute CallRouteV3 `json:"call_route"`
 }
 
 // CallSessionV2 A call session is a single occurrence of a call that Scribe attended,
@@ -15076,6 +16557,34 @@ type EngineParamV2 struct {
 // EngineParamV2AllowedValueTypes defines model for EngineParamV2.AllowedValueTypes.
 type EngineParamV2AllowedValueTypes string
 
+// EngineParamV3 defines model for EngineParamV3.
+type EngineParamV3 struct {
+	// AllowedValueTypes Which kinds of binding the dashboard should offer for this parameter. When empty, all types are allowed.
+	AllowedValueTypes *[]EngineParamV3AllowedValueTypes `json:"allowed_value_types,omitempty"`
+
+	// Array Whether this parameter is an array
+	Array        bool                  `json:"array"`
+	DefaultValue *EngineParamBindingV3 `json:"default_value,omitempty"`
+
+	// Description A string describing the param
+	Description string `json:"description"`
+
+	// Label Human readable label for this parameter
+	Label string `json:"label"`
+
+	// Name The unique identifier for the parameter
+	Name string `json:"name"`
+
+	// Optional Whether this parameter is optional
+	Optional bool `json:"optional"`
+
+	// Type The type of the parameter
+	Type string `json:"type"`
+}
+
+// EngineParamV3AllowedValueTypes defines model for EngineParamV3.AllowedValueTypes.
+type EngineParamV3AllowedValueTypes string
+
 // EngineReferenceV2 defines model for EngineReferenceV2.
 type EngineReferenceV2 struct {
 	// Array If true, the reference can refer to 0 to many items
@@ -15192,6 +16701,33 @@ type EscalationEventV2Event string
 // EscalationEventV2Urgency The urgency at which we tried to notify users. This field will be populated for notified_users events.
 type EscalationEventV2Urgency string
 
+// EscalationEventV3 defines model for EscalationEventV3.
+type EscalationEventV3 struct {
+	// Channels This field will be populated for notified_channels events.
+	Channels *[]ChatChannelSlimV2 `json:"channels,omitempty"`
+
+	// Event The type of event that occured.
+	Event EscalationEventV3Event `json:"event"`
+
+	// Id The unique ID for this escalation event
+	Id string `json:"id"`
+
+	// InterruptionLevel How intrusively we notified users: high or low. This isn't an escalation urgency. Set for notified_users events.
+	InterruptionLevel *EscalationEventV3InterruptionLevel `json:"interruption_level,omitempty"`
+
+	// OccurredAt The time when this escalation event was processed
+	OccurredAt time.Time `json:"occurred_at"`
+
+	// Users This field will be populated for notified_users and acked events.
+	Users *[]UserV2 `json:"users,omitempty"`
+}
+
+// EscalationEventV3Event The type of event that occured.
+type EscalationEventV3Event string
+
+// EscalationEventV3InterruptionLevel How intrusively we notified users: high or low. This isn't an escalation urgency. Set for notified_users events.
+type EscalationEventV3InterruptionLevel string
+
 // EscalationPathNodeDelayV2 defines model for EscalationPathNodeDelayV2.
 type EscalationPathNodeDelayV2 struct {
 	// DelayIntervalCondition If the delay is relative to a time window, this defines whether we advance when the window is active or inactive
@@ -15207,8 +16743,29 @@ type EscalationPathNodeDelayV2 struct {
 // EscalationPathNodeDelayV2DelayIntervalCondition If the delay is relative to a time window, this defines whether we advance when the window is active or inactive
 type EscalationPathNodeDelayV2DelayIntervalCondition string
 
+// EscalationPathNodeDelayV3 defines model for EscalationPathNodeDelayV3.
+type EscalationPathNodeDelayV3 struct {
+	// DelayIntervalCondition If the delay is relative to a time window, this defines whether we advance when the window is active or inactive
+	DelayIntervalCondition *EscalationPathNodeDelayV3DelayIntervalCondition `json:"delay_interval_condition,omitempty"`
+
+	// DelaySeconds How long to delay before advancing to the next node in the path, in seconds
+	DelaySeconds *int64 `json:"delay_seconds,omitempty"`
+
+	// DelayWeekdayIntervalConfigId If the delay is relative to a time window, this identifies which window it is relative to
+	DelayWeekdayIntervalConfigId *string `json:"delay_weekday_interval_config_id,omitempty"`
+}
+
+// EscalationPathNodeDelayV3DelayIntervalCondition If the delay is relative to a time window, this defines whether we advance when the window is active or inactive
+type EscalationPathNodeDelayV3DelayIntervalCondition string
+
 // EscalationPathNodeEscalationPathV2 defines model for EscalationPathNodeEscalationPathV2.
 type EscalationPathNodeEscalationPathV2 struct {
+	// EscalationPathId The ID of the escalation path to reassign to
+	EscalationPathId string `json:"escalation_path_id"`
+}
+
+// EscalationPathNodeEscalationPathV3 defines model for EscalationPathNodeEscalationPathV3.
+type EscalationPathNodeEscalationPathV3 struct {
 	// EscalationPathId The ID of the escalation path to reassign to
 	EscalationPathId string `json:"escalation_path_id"`
 }
@@ -15225,6 +16782,18 @@ type EscalationPathNodeIfElsePayloadV2 struct {
 	ThenPath []EscalationPathNodePayloadV2 `json:"then_path"`
 }
 
+// EscalationPathNodeIfElsePayloadV3 defines model for EscalationPathNodeIfElsePayloadV3.
+type EscalationPathNodeIfElsePayloadV3 struct {
+	// Conditions Conditions on escalation.urgency that decide which branch to take
+	Conditions *[]ConditionPayloadV3 `json:"conditions,omitempty"`
+
+	// ElsePath The nodes that form the levels if our condition is not met
+	ElsePath []EscalationPathNodePayloadV3 `json:"else_path"`
+
+	// ThenPath The nodes that form the levels if our condition is met
+	ThenPath []EscalationPathNodePayloadV3 `json:"then_path"`
+}
+
 // EscalationPathNodeIfElseV2 defines model for EscalationPathNodeIfElseV2.
 type EscalationPathNodeIfElseV2 struct {
 	// Conditions The condition that defines which branch to take
@@ -15235,6 +16804,18 @@ type EscalationPathNodeIfElseV2 struct {
 
 	// ThenPath The nodes that form the levels if our condition is met
 	ThenPath []EscalationPathNodeV2 `json:"then_path"`
+}
+
+// EscalationPathNodeIfElseV3 defines model for EscalationPathNodeIfElseV3.
+type EscalationPathNodeIfElseV3 struct {
+	// Conditions The conditions on the escalation's urgency that decide which branch to take
+	Conditions []ConditionV3 `json:"conditions"`
+
+	// ElsePath The nodes that form the levels if our condition is not met
+	ElsePath []EscalationPathNodeV3 `json:"else_path"`
+
+	// ThenPath The nodes that form the levels if our condition is met
+	ThenPath []EscalationPathNodeV3 `json:"then_path"`
 }
 
 // EscalationPathNodeLevelV2 defines model for EscalationPathNodeLevelV2.
@@ -15263,6 +16844,32 @@ type EscalationPathNodeLevelV2AckMode string
 // EscalationPathNodeLevelV2TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
 type EscalationPathNodeLevelV2TimeToAckIntervalCondition string
 
+// EscalationPathNodeLevelV3 defines model for EscalationPathNodeLevelV3.
+type EscalationPathNodeLevelV3 struct {
+	// AckMode Controls the behaviour of acknowledgements for this level, with 'first' cancelling all other escalations on the same level when someone acks
+	AckMode          *EscalationPathNodeLevelV3AckMode `json:"ack_mode,omitempty"`
+	RetryConfig      *EscalationPathRetryConfigV3      `json:"retry_config,omitempty"`
+	RoundRobinConfig *EscalationPathRoundRobinConfigV3 `json:"round_robin_config,omitempty"`
+
+	// Targets The targets (users or schedules) for this level
+	Targets []EscalationPathTargetV3 `json:"targets"`
+
+	// TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+	TimeToAckIntervalCondition *EscalationPathNodeLevelV3TimeToAckIntervalCondition `json:"time_to_ack_interval_condition,omitempty"`
+
+	// TimeToAckSeconds How long should we wait for this level to acknowledge before proceeding to the next node in the path?
+	TimeToAckSeconds *int64 `json:"time_to_ack_seconds,omitempty"`
+
+	// TimeToAckWeekdayIntervalConfigId If the time to ack is relative to a time window, this identifies which window it is relative to
+	TimeToAckWeekdayIntervalConfigId *string `json:"time_to_ack_weekday_interval_config_id,omitempty"`
+}
+
+// EscalationPathNodeLevelV3AckMode Controls the behaviour of acknowledgements for this level, with 'first' cancelling all other escalations on the same level when someone acks
+type EscalationPathNodeLevelV3AckMode string
+
+// EscalationPathNodeLevelV3TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+type EscalationPathNodeLevelV3TimeToAckIntervalCondition string
+
 // EscalationPathNodeLevelWithBindingPayloadV2 defines model for EscalationPathNodeLevelWithBindingPayloadV2.
 type EscalationPathNodeLevelWithBindingPayloadV2 struct {
 	// AckMode Controls the behaviour of acknowledgements for this level, with 'first' cancelling all other escalations on the same level when someone acks
@@ -15288,6 +16895,32 @@ type EscalationPathNodeLevelWithBindingPayloadV2AckMode string
 
 // EscalationPathNodeLevelWithBindingPayloadV2TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
 type EscalationPathNodeLevelWithBindingPayloadV2TimeToAckIntervalCondition string
+
+// EscalationPathNodeLevelWithBindingPayloadV3 defines model for EscalationPathNodeLevelWithBindingPayloadV3.
+type EscalationPathNodeLevelWithBindingPayloadV3 struct {
+	// AckMode Controls the behaviour of acknowledgements for this level, with 'first' cancelling all other escalations on the same level when someone acks
+	AckMode          *EscalationPathNodeLevelWithBindingPayloadV3AckMode `json:"ack_mode,omitempty"`
+	RetryConfig      *EscalationPathRetryConfigV3                        `json:"retry_config,omitempty"`
+	RoundRobinConfig *EscalationPathRoundRobinConfigV3                   `json:"round_robin_config,omitempty"`
+
+	// Targets The targets (users or schedules), each concrete or a parameter binding.
+	Targets []EscalationPathTargetWithBindingPayloadV3 `json:"targets"`
+
+	// TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+	TimeToAckIntervalCondition *EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition `json:"time_to_ack_interval_condition,omitempty"`
+
+	// TimeToAckSeconds How long should we wait for this level to acknowledge before proceeding to the next node in the path?
+	TimeToAckSeconds *int64 `json:"time_to_ack_seconds,omitempty"`
+
+	// TimeToAckWeekdayIntervalConfigId If the time to ack is relative to a time window, this identifies which window it is relative to
+	TimeToAckWeekdayIntervalConfigId *string `json:"time_to_ack_weekday_interval_config_id,omitempty"`
+}
+
+// EscalationPathNodeLevelWithBindingPayloadV3AckMode Controls the behaviour of acknowledgements for this level, with 'first' cancelling all other escalations on the same level when someone acks
+type EscalationPathNodeLevelWithBindingPayloadV3AckMode string
+
+// EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+type EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition string
 
 // EscalationPathNodeLevelWithBindingV2 defines model for EscalationPathNodeLevelWithBindingV2.
 type EscalationPathNodeLevelWithBindingV2 struct {
@@ -15315,6 +16948,32 @@ type EscalationPathNodeLevelWithBindingV2AckMode string
 // EscalationPathNodeLevelWithBindingV2TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
 type EscalationPathNodeLevelWithBindingV2TimeToAckIntervalCondition string
 
+// EscalationPathNodeLevelWithBindingV3 defines model for EscalationPathNodeLevelWithBindingV3.
+type EscalationPathNodeLevelWithBindingV3 struct {
+	// AckMode Controls the behaviour of acknowledgements for this level, with 'first' cancelling all other escalations on the same level when someone acks
+	AckMode          *EscalationPathNodeLevelWithBindingV3AckMode `json:"ack_mode,omitempty"`
+	RetryConfig      *EscalationPathRetryConfigV3                 `json:"retry_config,omitempty"`
+	RoundRobinConfig *EscalationPathRoundRobinConfigV3            `json:"round_robin_config,omitempty"`
+
+	// Targets The targets (users or schedules), each concrete or a parameter binding.
+	Targets []EscalationPathTargetWithBindingV3 `json:"targets"`
+
+	// TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+	TimeToAckIntervalCondition *EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition `json:"time_to_ack_interval_condition,omitempty"`
+
+	// TimeToAckSeconds How long should we wait for this level to acknowledge before proceeding to the next node in the path?
+	TimeToAckSeconds *int64 `json:"time_to_ack_seconds,omitempty"`
+
+	// TimeToAckWeekdayIntervalConfigId If the time to ack is relative to a time window, this identifies which window it is relative to
+	TimeToAckWeekdayIntervalConfigId *string `json:"time_to_ack_weekday_interval_config_id,omitempty"`
+}
+
+// EscalationPathNodeLevelWithBindingV3AckMode Controls the behaviour of acknowledgements for this level, with 'first' cancelling all other escalations on the same level when someone acks
+type EscalationPathNodeLevelWithBindingV3AckMode string
+
+// EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+type EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition string
+
 // EscalationPathNodeNotifyChannelV2 defines model for EscalationPathNodeNotifyChannelV2.
 type EscalationPathNodeNotifyChannelV2 struct {
 	// Targets The targets (Slack channels) for this level
@@ -15332,6 +16991,24 @@ type EscalationPathNodeNotifyChannelV2 struct {
 
 // EscalationPathNodeNotifyChannelV2TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
 type EscalationPathNodeNotifyChannelV2TimeToAckIntervalCondition string
+
+// EscalationPathNodeNotifyChannelV3 defines model for EscalationPathNodeNotifyChannelV3.
+type EscalationPathNodeNotifyChannelV3 struct {
+	// Targets The targets (Slack channels) for this level
+	Targets []EscalationPathTargetV3 `json:"targets"`
+
+	// TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+	TimeToAckIntervalCondition *EscalationPathNodeNotifyChannelV3TimeToAckIntervalCondition `json:"time_to_ack_interval_condition,omitempty"`
+
+	// TimeToAckSeconds How long should we wait for this level to acknowledge before moving on to the next node in the path?
+	TimeToAckSeconds *int64 `json:"time_to_ack_seconds,omitempty"`
+
+	// TimeToAckWeekdayIntervalConfigId If the time to ack is relative to a time window, this identifies which window it is relative to
+	TimeToAckWeekdayIntervalConfigId *string `json:"time_to_ack_weekday_interval_config_id,omitempty"`
+}
+
+// EscalationPathNodeNotifyChannelV3TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+type EscalationPathNodeNotifyChannelV3TimeToAckIntervalCondition string
 
 // EscalationPathNodeNotifyChannelWithBindingPayloadV2 defines model for EscalationPathNodeNotifyChannelWithBindingPayloadV2.
 type EscalationPathNodeNotifyChannelWithBindingPayloadV2 struct {
@@ -15351,6 +17028,24 @@ type EscalationPathNodeNotifyChannelWithBindingPayloadV2 struct {
 // EscalationPathNodeNotifyChannelWithBindingPayloadV2TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
 type EscalationPathNodeNotifyChannelWithBindingPayloadV2TimeToAckIntervalCondition string
 
+// EscalationPathNodeNotifyChannelWithBindingPayloadV3 defines model for EscalationPathNodeNotifyChannelWithBindingPayloadV3.
+type EscalationPathNodeNotifyChannelWithBindingPayloadV3 struct {
+	// Targets The channels to notify, each concrete or a parameter binding.
+	Targets []EscalationPathTargetWithBindingPayloadV3 `json:"targets"`
+
+	// TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+	TimeToAckIntervalCondition *EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition `json:"time_to_ack_interval_condition,omitempty"`
+
+	// TimeToAckSeconds How long should we wait for this level to acknowledge before moving on to the next node in the path?
+	TimeToAckSeconds *int64 `json:"time_to_ack_seconds,omitempty"`
+
+	// TimeToAckWeekdayIntervalConfigId If the time to ack is relative to a time window, this identifies which window it is relative to
+	TimeToAckWeekdayIntervalConfigId *string `json:"time_to_ack_weekday_interval_config_id,omitempty"`
+}
+
+// EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+type EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition string
+
 // EscalationPathNodeNotifyChannelWithBindingV2 defines model for EscalationPathNodeNotifyChannelWithBindingV2.
 type EscalationPathNodeNotifyChannelWithBindingV2 struct {
 	// Targets The channels to notify, each concrete or a parameter binding.
@@ -15368,6 +17063,24 @@ type EscalationPathNodeNotifyChannelWithBindingV2 struct {
 
 // EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
 type EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalCondition string
+
+// EscalationPathNodeNotifyChannelWithBindingV3 defines model for EscalationPathNodeNotifyChannelWithBindingV3.
+type EscalationPathNodeNotifyChannelWithBindingV3 struct {
+	// Targets The channels to notify, each concrete or a parameter binding.
+	Targets []EscalationPathTargetWithBindingV3 `json:"targets"`
+
+	// TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+	TimeToAckIntervalCondition *EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition `json:"time_to_ack_interval_condition,omitempty"`
+
+	// TimeToAckSeconds How long should we wait for this level to acknowledge before moving on to the next node in the path?
+	TimeToAckSeconds *int64 `json:"time_to_ack_seconds,omitempty"`
+
+	// TimeToAckWeekdayIntervalConfigId If the time to ack is relative to a time window, this identifies which window it is relative to
+	TimeToAckWeekdayIntervalConfigId *string `json:"time_to_ack_weekday_interval_config_id,omitempty"`
+}
+
+// EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+type EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition string
 
 // EscalationPathNodePayloadV2 defines model for EscalationPathNodePayloadV2.
 type EscalationPathNodePayloadV2 struct {
@@ -15404,8 +17117,52 @@ type EscalationPathNodePayloadV2 struct {
 // * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
 type EscalationPathNodePayloadV2Type string
 
+// EscalationPathNodePayloadV3 defines model for EscalationPathNodePayloadV3.
+type EscalationPathNodePayloadV3 struct {
+	Delay          *EscalationPathNodeDelayV3          `json:"delay,omitempty"`
+	EscalationPath *EscalationPathNodeEscalationPathV3 `json:"escalation_path,omitempty"`
+
+	// Id An ID for this node, unique within the escalation path.
+	//
+	// This allows you to reference the node in other nodes, such as when configuring a 'repeat' node.
+	Id            string                             `json:"id"`
+	IfElse        *EscalationPathNodeIfElsePayloadV3 `json:"if_else,omitempty"`
+	Level         *EscalationPathNodeLevelV3         `json:"level,omitempty"`
+	NotifyChannel *EscalationPathNodeNotifyChannelV3 `json:"notify_channel,omitempty"`
+	Repeat        *EscalationPathNodeRepeatV3        `json:"repeat,omitempty"`
+
+	// Type The type of this node. Available types are:
+	// * level: A set of targets (users or schedules) that should be paged, either all at once, or with a round-robin configuration.
+	// * notify_channel: Send the escalation to a Slack channel, where it can be acked by anyone in the channel.
+	// * if_else: Branch the escalation based on a set of conditions.
+	// * repeat: Go back to a previous node and repeat the logic from there.
+	// * delay: Pause the escalation for a configured duration before advancing to the next node.
+	// * escalation_path: Reassign the escalation to another escalation path, continuing from that path's first node.
+	// * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
+	Type EscalationPathNodePayloadV3Type `json:"type"`
+}
+
+// EscalationPathNodePayloadV3Type The type of this node. Available types are:
+// * level: A set of targets (users or schedules) that should be paged, either all at once, or with a round-robin configuration.
+// * notify_channel: Send the escalation to a Slack channel, where it can be acked by anyone in the channel.
+// * if_else: Branch the escalation based on a set of conditions.
+// * repeat: Go back to a previous node and repeat the logic from there.
+// * delay: Pause the escalation for a configured duration before advancing to the next node.
+// * escalation_path: Reassign the escalation to another escalation path, continuing from that path's first node.
+// * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
+type EscalationPathNodePayloadV3Type string
+
 // EscalationPathNodeRepeatV2 defines model for EscalationPathNodeRepeatV2.
 type EscalationPathNodeRepeatV2 struct {
+	// RepeatTimes How many times to repeat these nodes
+	RepeatTimes int64 `json:"repeat_times"`
+
+	// ToNode Which node ID we begin repeating from.
+	ToNode string `json:"to_node"`
+}
+
+// EscalationPathNodeRepeatV3 defines model for EscalationPathNodeRepeatV3.
+type EscalationPathNodeRepeatV3 struct {
 	// RepeatTimes How many times to repeat these nodes
 	RepeatTimes int64 `json:"repeat_times"`
 
@@ -15448,8 +17205,52 @@ type EscalationPathNodeV2 struct {
 // * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
 type EscalationPathNodeV2Type string
 
+// EscalationPathNodeV3 defines model for EscalationPathNodeV3.
+type EscalationPathNodeV3 struct {
+	Delay          *EscalationPathNodeDelayV3          `json:"delay,omitempty"`
+	EscalationPath *EscalationPathNodeEscalationPathV3 `json:"escalation_path,omitempty"`
+
+	// Id An ID for this node, unique within the escalation path.
+	//
+	// This allows you to reference the node in other nodes, such as when configuring a 'repeat' node.
+	Id            string                             `json:"id"`
+	IfElse        *EscalationPathNodeIfElseV3        `json:"if_else,omitempty"`
+	Level         *EscalationPathNodeLevelV3         `json:"level,omitempty"`
+	NotifyChannel *EscalationPathNodeNotifyChannelV3 `json:"notify_channel,omitempty"`
+	Repeat        *EscalationPathNodeRepeatV3        `json:"repeat,omitempty"`
+
+	// Type The type of this node. Available types are:
+	// * level: A set of targets (users or schedules) that should be paged, either all at once, or with a round-robin configuration.
+	// * notify_channel: Send the escalation to a Slack channel, where it can be acked by anyone in the channel.
+	// * if_else: Branch the escalation based on a set of conditions.
+	// * repeat: Go back to a previous node and repeat the logic from there.
+	// * delay: Pause the escalation for a configured duration before advancing to the next node.
+	// * escalation_path: Reassign the escalation to another escalation path, continuing from that path's first node.
+	// * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
+	Type EscalationPathNodeV3Type `json:"type"`
+}
+
+// EscalationPathNodeV3Type The type of this node. Available types are:
+// * level: A set of targets (users or schedules) that should be paged, either all at once, or with a round-robin configuration.
+// * notify_channel: Send the escalation to a Slack channel, where it can be acked by anyone in the channel.
+// * if_else: Branch the escalation based on a set of conditions.
+// * repeat: Go back to a previous node and repeat the logic from there.
+// * delay: Pause the escalation for a configured duration before advancing to the next node.
+// * escalation_path: Reassign the escalation to another escalation path, continuing from that path's first node.
+// * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
+type EscalationPathNodeV3Type string
+
 // EscalationPathRepeatConfigV2 defines model for EscalationPathRepeatConfigV2.
 type EscalationPathRepeatConfigV2 struct {
+	// DelayRepeatOnActivity When true, incident activity resets the repeat timer.
+	DelayRepeatOnActivity bool `json:"delay_repeat_on_activity"`
+
+	// RepeatAfterSeconds Number of seconds we'll wait before repeating an escalation.
+	RepeatAfterSeconds int32 `json:"repeat_after_seconds"`
+}
+
+// EscalationPathRepeatConfigV3 defines model for EscalationPathRepeatConfigV3.
+type EscalationPathRepeatConfigV3 struct {
 	// DelayRepeatOnActivity When true, incident activity resets the repeat timer.
 	DelayRepeatOnActivity bool `json:"delay_repeat_on_activity"`
 
@@ -15466,8 +17267,26 @@ type EscalationPathRetryConfigV2 struct {
 	IntervalSeconds int64 `json:"interval_seconds"`
 }
 
+// EscalationPathRetryConfigV3 defines model for EscalationPathRetryConfigV3.
+type EscalationPathRetryConfigV3 struct {
+	// Attempts The total number of times we page this level, counting the initial page. For example, 3 means three notifications in total. Must be between 2 and 10.
+	Attempts int64 `json:"attempts"`
+
+	// IntervalSeconds How long we wait between attempts at this level, in seconds. Must be a whole number of minutes (divisible by 60).
+	IntervalSeconds int64 `json:"interval_seconds"`
+}
+
 // EscalationPathRoundRobinConfigV2 defines model for EscalationPathRoundRobinConfigV2.
 type EscalationPathRoundRobinConfigV2 struct {
+	// Enabled Whether round robin is enabled for this level
+	Enabled bool `json:"enabled"`
+
+	// RotateAfterSeconds How long should we wait before rotating to the next target in a round robin, if not set will stick with a single target per level.
+	RotateAfterSeconds *int64 `json:"rotate_after_seconds,omitempty"`
+}
+
+// EscalationPathRoundRobinConfigV3 defines model for EscalationPathRoundRobinConfigV3.
+type EscalationPathRoundRobinConfigV3 struct {
 	// Enabled Whether round robin is enabled for this level
 	Enabled bool `json:"enabled"`
 
@@ -15502,6 +17321,33 @@ type EscalationPathTargetV2Type string
 // EscalationPathTargetV2Urgency The interruption level we notify this target at: high or low
 type EscalationPathTargetV2Urgency string
 
+// EscalationPathTargetV3 defines model for EscalationPathTargetV3.
+type EscalationPathTargetV3 struct {
+	// Id Uniquely identifies an entity of this type
+	Id string `json:"id"`
+
+	// InterruptionLevel How we interrupt this target when we notify them: high or low
+	InterruptionLevel EscalationPathTargetV3InterruptionLevel `json:"interruption_level"`
+
+	// ScheduleMode Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently_on_call to notify whoever is on call right now across the schedule, all_users to notify every user attached to the schedule, or all_users_for_rota / currently_on_call_for_rota / next_on_call_for_rota to scope to a specific rota (in which case selected_rota_id is required). next_on_call notifies whoever is next on call across the schedule.
+	ScheduleMode *EscalationPathTargetV3ScheduleMode `json:"schedule_mode,omitempty"`
+
+	// SelectedRotaId For schedule targets, identifies which rota on the schedule the schedule_mode applies to. Required when schedule_mode is all_users_for_rota, currently_on_call_for_rota, or next_on_call_for_rota; must be omitted for other schedule_mode values.
+	SelectedRotaId *string `json:"selected_rota_id,omitempty"`
+
+	// Type Controls what type of entity this target identifies, such as EscalationPolicy or User
+	Type EscalationPathTargetV3Type `json:"type"`
+}
+
+// EscalationPathTargetV3InterruptionLevel How we interrupt this target when we notify them: high or low
+type EscalationPathTargetV3InterruptionLevel string
+
+// EscalationPathTargetV3ScheduleMode Only set for schedule targets, this specifies which users to fetch from the schedule. Use currently_on_call to notify whoever is on call right now across the schedule, all_users to notify every user attached to the schedule, or all_users_for_rota / currently_on_call_for_rota / next_on_call_for_rota to scope to a specific rota (in which case selected_rota_id is required). next_on_call notifies whoever is next on call across the schedule.
+type EscalationPathTargetV3ScheduleMode string
+
+// EscalationPathTargetV3Type Controls what type of entity this target identifies, such as EscalationPolicy or User
+type EscalationPathTargetV3Type string
+
 // EscalationPathTargetWithBindingPayloadV2 defines model for EscalationPathTargetWithBindingPayloadV2.
 type EscalationPathTargetWithBindingPayloadV2 struct {
 	Binding *EngineParamBindingPayloadV2 `json:"binding,omitempty"`
@@ -15530,6 +17376,35 @@ type EscalationPathTargetWithBindingPayloadV2Type string
 
 // EscalationPathTargetWithBindingPayloadV2Urgency The interruption level we notify this target at: high or low
 type EscalationPathTargetWithBindingPayloadV2Urgency string
+
+// EscalationPathTargetWithBindingPayloadV3 defines model for EscalationPathTargetWithBindingPayloadV3.
+type EscalationPathTargetWithBindingPayloadV3 struct {
+	Binding *EngineParamBindingPayloadV3 `json:"binding,omitempty"`
+
+	// Id Uniquely identifies a concrete target. Omitted when binding is set.
+	Id *string `json:"id,omitempty"`
+
+	// InterruptionLevel How we interrupt this target when we notify them: high or low
+	InterruptionLevel EscalationPathTargetWithBindingPayloadV3InterruptionLevel `json:"interruption_level"`
+
+	// ScheduleMode Only set for schedule targets, this specifies which users to fetch from the schedule.
+	ScheduleMode *EscalationPathTargetWithBindingPayloadV3ScheduleMode `json:"schedule_mode,omitempty"`
+
+	// SelectedRotaId For schedule targets, identifies which rota on the schedule the schedule_mode applies to.
+	SelectedRotaId *string `json:"selected_rota_id,omitempty"`
+
+	// Type Controls what type of entity this target identifies, such as EscalationPolicy or User
+	Type EscalationPathTargetWithBindingPayloadV3Type `json:"type"`
+}
+
+// EscalationPathTargetWithBindingPayloadV3InterruptionLevel How we interrupt this target when we notify them: high or low
+type EscalationPathTargetWithBindingPayloadV3InterruptionLevel string
+
+// EscalationPathTargetWithBindingPayloadV3ScheduleMode Only set for schedule targets, this specifies which users to fetch from the schedule.
+type EscalationPathTargetWithBindingPayloadV3ScheduleMode string
+
+// EscalationPathTargetWithBindingPayloadV3Type Controls what type of entity this target identifies, such as EscalationPolicy or User
+type EscalationPathTargetWithBindingPayloadV3Type string
 
 // EscalationPathTargetWithBindingV2 defines model for EscalationPathTargetWithBindingV2.
 type EscalationPathTargetWithBindingV2 struct {
@@ -15560,6 +17435,35 @@ type EscalationPathTargetWithBindingV2Type string
 // EscalationPathTargetWithBindingV2Urgency The interruption level we notify this target at: high or low
 type EscalationPathTargetWithBindingV2Urgency string
 
+// EscalationPathTargetWithBindingV3 defines model for EscalationPathTargetWithBindingV3.
+type EscalationPathTargetWithBindingV3 struct {
+	Binding *EngineParamBindingV3 `json:"binding,omitempty"`
+
+	// Id Uniquely identifies a concrete target. Omitted when binding is set.
+	Id *string `json:"id,omitempty"`
+
+	// InterruptionLevel How we interrupt this target when we notify them: high or low
+	InterruptionLevel EscalationPathTargetWithBindingV3InterruptionLevel `json:"interruption_level"`
+
+	// ScheduleMode Only set for schedule targets, this specifies which users to fetch from the schedule.
+	ScheduleMode *EscalationPathTargetWithBindingV3ScheduleMode `json:"schedule_mode,omitempty"`
+
+	// SelectedRotaId For schedule targets, identifies which rota on the schedule the schedule_mode applies to.
+	SelectedRotaId *string `json:"selected_rota_id,omitempty"`
+
+	// Type Controls what type of entity this target identifies, such as EscalationPolicy or User
+	Type EscalationPathTargetWithBindingV3Type `json:"type"`
+}
+
+// EscalationPathTargetWithBindingV3InterruptionLevel How we interrupt this target when we notify them: high or low
+type EscalationPathTargetWithBindingV3InterruptionLevel string
+
+// EscalationPathTargetWithBindingV3ScheduleMode Only set for schedule targets, this specifies which users to fetch from the schedule.
+type EscalationPathTargetWithBindingV3ScheduleMode string
+
+// EscalationPathTargetWithBindingV3Type Controls what type of entity this target identifies, such as EscalationPolicy or User
+type EscalationPathTargetWithBindingV3Type string
+
 // EscalationPathTemplateNodeIfElsePayloadV2 defines model for EscalationPathTemplateNodeIfElsePayloadV2.
 type EscalationPathTemplateNodeIfElsePayloadV2 struct {
 	// Conditions The condition that defines which branch to take
@@ -15572,6 +17476,18 @@ type EscalationPathTemplateNodeIfElsePayloadV2 struct {
 	ThenPath []EscalationPathTemplateNodePayloadV2 `json:"then_path"`
 }
 
+// EscalationPathTemplateNodeIfElsePayloadV3 defines model for EscalationPathTemplateNodeIfElsePayloadV3.
+type EscalationPathTemplateNodeIfElsePayloadV3 struct {
+	// Conditions Conditions on escalation.urgency that decide which branch to take
+	Conditions *[]ConditionPayloadV3 `json:"conditions,omitempty"`
+
+	// ElsePath The nodes taken if the condition is not met
+	ElsePath []EscalationPathTemplateNodePayloadV3 `json:"else_path"`
+
+	// ThenPath The nodes taken if the condition is met
+	ThenPath []EscalationPathTemplateNodePayloadV3 `json:"then_path"`
+}
+
 // EscalationPathTemplateNodeIfElseV2 defines model for EscalationPathTemplateNodeIfElseV2.
 type EscalationPathTemplateNodeIfElseV2 struct {
 	// Conditions The condition that defines which branch to take
@@ -15582,6 +17498,18 @@ type EscalationPathTemplateNodeIfElseV2 struct {
 
 	// ThenPath The nodes taken if the condition is met
 	ThenPath []EscalationPathTemplateNodeV2 `json:"then_path"`
+}
+
+// EscalationPathTemplateNodeIfElseV3 defines model for EscalationPathTemplateNodeIfElseV3.
+type EscalationPathTemplateNodeIfElseV3 struct {
+	// Conditions The conditions on the escalation's urgency that decide which branch to take
+	Conditions []ConditionV3 `json:"conditions"`
+
+	// ElsePath The nodes taken if the condition is not met
+	ElsePath []EscalationPathTemplateNodeV3 `json:"else_path"`
+
+	// ThenPath The nodes taken if the condition is met
+	ThenPath []EscalationPathTemplateNodeV3 `json:"then_path"`
 }
 
 // EscalationPathTemplateNodePayloadV2 defines model for EscalationPathTemplateNodePayloadV2.
@@ -15619,6 +17547,41 @@ type EscalationPathTemplateNodePayloadV2 struct {
 // * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
 type EscalationPathTemplateNodePayloadV2Type string
 
+// EscalationPathTemplateNodePayloadV3 defines model for EscalationPathTemplateNodePayloadV3.
+type EscalationPathTemplateNodePayloadV3 struct {
+	Delay          *EscalationPathNodeDelayV3          `json:"delay,omitempty"`
+	EscalationPath *EscalationPathNodeEscalationPathV3 `json:"escalation_path,omitempty"`
+
+	// Id An ID for this node, unique within the escalation path.
+	//
+	// This allows you to reference the node in other nodes, such as when configuring a 'repeat' node.
+	Id            string                                               `json:"id"`
+	IfElse        *EscalationPathTemplateNodeIfElsePayloadV3           `json:"if_else,omitempty"`
+	Level         *EscalationPathNodeLevelWithBindingPayloadV3         `json:"level,omitempty"`
+	NotifyChannel *EscalationPathNodeNotifyChannelWithBindingPayloadV3 `json:"notify_channel,omitempty"`
+	Repeat        *EscalationPathNodeRepeatV3                          `json:"repeat,omitempty"`
+
+	// Type The type of this node. Available types are:
+	// * level: A set of targets (users or schedules) that should be paged, either all at once, or with a round-robin configuration.
+	// * notify_channel: Send the escalation to a Slack channel, where it can be acked by anyone in the channel.
+	// * if_else: Branch the escalation based on a set of conditions.
+	// * repeat: Go back to a previous node and repeat the logic from there.
+	// * delay: Pause the escalation for a configured duration before advancing to the next node.
+	// * escalation_path: Reassign the escalation to another escalation path, continuing from that path's first node.
+	// * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
+	Type EscalationPathTemplateNodePayloadV3Type `json:"type"`
+}
+
+// EscalationPathTemplateNodePayloadV3Type The type of this node. Available types are:
+// * level: A set of targets (users or schedules) that should be paged, either all at once, or with a round-robin configuration.
+// * notify_channel: Send the escalation to a Slack channel, where it can be acked by anyone in the channel.
+// * if_else: Branch the escalation based on a set of conditions.
+// * repeat: Go back to a previous node and repeat the logic from there.
+// * delay: Pause the escalation for a configured duration before advancing to the next node.
+// * escalation_path: Reassign the escalation to another escalation path, continuing from that path's first node.
+// * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
+type EscalationPathTemplateNodePayloadV3Type string
+
 // EscalationPathTemplateNodeV2 defines model for EscalationPathTemplateNodeV2.
 type EscalationPathTemplateNodeV2 struct {
 	Delay          *EscalationPathNodeDelayV2          `json:"delay,omitempty"`
@@ -15654,6 +17617,41 @@ type EscalationPathTemplateNodeV2 struct {
 // * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
 type EscalationPathTemplateNodeV2Type string
 
+// EscalationPathTemplateNodeV3 defines model for EscalationPathTemplateNodeV3.
+type EscalationPathTemplateNodeV3 struct {
+	Delay          *EscalationPathNodeDelayV3          `json:"delay,omitempty"`
+	EscalationPath *EscalationPathNodeEscalationPathV3 `json:"escalation_path,omitempty"`
+
+	// Id An ID for this node, unique within the escalation path.
+	//
+	// This allows you to reference the node in other nodes, such as when configuring a 'repeat' node.
+	Id            string                                        `json:"id"`
+	IfElse        *EscalationPathTemplateNodeIfElseV3           `json:"if_else,omitempty"`
+	Level         *EscalationPathNodeLevelWithBindingV3         `json:"level,omitempty"`
+	NotifyChannel *EscalationPathNodeNotifyChannelWithBindingV3 `json:"notify_channel,omitempty"`
+	Repeat        *EscalationPathNodeRepeatV3                   `json:"repeat,omitempty"`
+
+	// Type The type of this node. Available types are:
+	// * level: A set of targets (users or schedules) that should be paged, either all at once, or with a round-robin configuration.
+	// * notify_channel: Send the escalation to a Slack channel, where it can be acked by anyone in the channel.
+	// * if_else: Branch the escalation based on a set of conditions.
+	// * repeat: Go back to a previous node and repeat the logic from there.
+	// * delay: Pause the escalation for a configured duration before advancing to the next node.
+	// * escalation_path: Reassign the escalation to another escalation path, continuing from that path's first node.
+	// * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
+	Type EscalationPathTemplateNodeV3Type `json:"type"`
+}
+
+// EscalationPathTemplateNodeV3Type The type of this node. Available types are:
+// * level: A set of targets (users or schedules) that should be paged, either all at once, or with a round-robin configuration.
+// * notify_channel: Send the escalation to a Slack channel, where it can be acked by anyone in the channel.
+// * if_else: Branch the escalation based on a set of conditions.
+// * repeat: Go back to a previous node and repeat the logic from there.
+// * delay: Pause the escalation for a configured duration before advancing to the next node.
+// * escalation_path: Reassign the escalation to another escalation path, continuing from that path's first node.
+// * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
+type EscalationPathTemplateNodeV3Type string
+
 // EscalationPathTemplateV2 defines model for EscalationPathTemplateV2.
 type EscalationPathTemplateV2 struct {
 	// Description A description of what this template is for.
@@ -15682,6 +17680,34 @@ type EscalationPathTemplateV2 struct {
 	WorkingHours *[]WeekdayIntervalConfigV2 `json:"working_hours,omitempty"`
 }
 
+// EscalationPathTemplateV3 defines model for EscalationPathTemplateV3.
+type EscalationPathTemplateV3 struct {
+	// Description A description of what this template is for.
+	Description *string `json:"description,omitempty"`
+
+	// Expressions Expressions backing the template's binding targets.
+	Expressions []ExpressionV3 `json:"expressions"`
+
+	// HasHistoricalEscalationPathVersions Whether a previous escalation path version uses this template. You cannot restore those versions after the template is archived.
+	HasHistoricalEscalationPathVersions bool `json:"has_historical_escalation_path_versions"`
+
+	// Id Unique identifier for this template.
+	Id string `json:"id"`
+
+	// Name The name of this template.
+	Name string `json:"name"`
+
+	// Params The parameters declared by this template.
+	Params []EngineParamV3 `json:"params"`
+
+	// Path The nodes that form the levels and branches of this template.
+	Path         []EscalationPathTemplateNodeV3 `json:"path"`
+	RepeatConfig *EscalationPathRepeatConfigV3  `json:"repeat_config,omitempty"`
+
+	// WorkingHours The working hours for this template.
+	WorkingHours *[]WeekdayIntervalConfigV3 `json:"working_hours,omitempty"`
+}
+
 // EscalationPathTemplatesCreatePayloadV2 defines model for EscalationPathTemplatesCreatePayloadV2.
 type EscalationPathTemplatesCreatePayloadV2 struct {
 	// Description A description of what this template is for.
@@ -15704,9 +17730,36 @@ type EscalationPathTemplatesCreatePayloadV2 struct {
 	WorkingHours *[]WeekdayIntervalConfigV2 `json:"working_hours,omitempty"`
 }
 
+// EscalationPathTemplatesCreatePayloadV3 defines model for EscalationPathTemplatesCreatePayloadV3.
+type EscalationPathTemplatesCreatePayloadV3 struct {
+	// Description A description of what this template is for.
+	Description *string `json:"description,omitempty"`
+
+	// Expressions Expressions backing the template's binding targets.
+	Expressions *[]ExpressionPayloadV3 `json:"expressions,omitempty"`
+
+	// Name The name of this template, for the user's reference.
+	Name string `json:"name"`
+
+	// Params The parameters declared by this template, bound per templated path.
+	Params *[]EngineParamV3 `json:"params,omitempty"`
+
+	// Path The nodes that form the levels and branches of this template.
+	Path         []EscalationPathTemplateNodePayloadV3 `json:"path"`
+	RepeatConfig *EscalationPathRepeatConfigV3         `json:"repeat_config,omitempty"`
+
+	// WorkingHours The working hours for this template.
+	WorkingHours *[]WeekdayIntervalConfigV3 `json:"working_hours,omitempty"`
+}
+
 // EscalationPathTemplatesCreateResultV2 defines model for EscalationPathTemplatesCreateResultV2.
 type EscalationPathTemplatesCreateResultV2 struct {
 	EscalationPathTemplate EscalationPathTemplateV2 `json:"escalation_path_template"`
+}
+
+// EscalationPathTemplatesCreateResultV3 defines model for EscalationPathTemplatesCreateResultV3.
+type EscalationPathTemplatesCreateResultV3 struct {
+	EscalationPathTemplate EscalationPathTemplateV3 `json:"escalation_path_template"`
 }
 
 // EscalationPathTemplatesListResultV2 defines model for EscalationPathTemplatesListResultV2.
@@ -15715,9 +17768,20 @@ type EscalationPathTemplatesListResultV2 struct {
 	PaginationMeta          PaginationMetaResultV2     `json:"pagination_meta"`
 }
 
+// EscalationPathTemplatesListResultV3 defines model for EscalationPathTemplatesListResultV3.
+type EscalationPathTemplatesListResultV3 struct {
+	EscalationPathTemplates []EscalationPathTemplateV3 `json:"escalation_path_templates"`
+	PaginationMeta          PaginationMetaResultV3     `json:"pagination_meta"`
+}
+
 // EscalationPathTemplatesShowResultV2 defines model for EscalationPathTemplatesShowResultV2.
 type EscalationPathTemplatesShowResultV2 struct {
 	EscalationPathTemplate EscalationPathTemplateV2 `json:"escalation_path_template"`
+}
+
+// EscalationPathTemplatesShowResultV3 defines model for EscalationPathTemplatesShowResultV3.
+type EscalationPathTemplatesShowResultV3 struct {
+	EscalationPathTemplate EscalationPathTemplateV3 `json:"escalation_path_template"`
 }
 
 // EscalationPathTemplatesUpdatePayloadV2 defines model for EscalationPathTemplatesUpdatePayloadV2.
@@ -15742,9 +17806,36 @@ type EscalationPathTemplatesUpdatePayloadV2 struct {
 	WorkingHours *[]WeekdayIntervalConfigV2 `json:"working_hours,omitempty"`
 }
 
+// EscalationPathTemplatesUpdatePayloadV3 defines model for EscalationPathTemplatesUpdatePayloadV3.
+type EscalationPathTemplatesUpdatePayloadV3 struct {
+	// Description A description of what this template is for.
+	Description *string `json:"description,omitempty"`
+
+	// Expressions Expressions backing the template's binding targets.
+	Expressions *[]ExpressionPayloadV3 `json:"expressions,omitempty"`
+
+	// Name The name of this template, for the user's reference.
+	Name string `json:"name"`
+
+	// Params The parameters declared by this template, bound per templated path.
+	Params *[]EngineParamV3 `json:"params,omitempty"`
+
+	// Path The nodes that form the levels and branches of this template.
+	Path         []EscalationPathTemplateNodePayloadV3 `json:"path"`
+	RepeatConfig *EscalationPathRepeatConfigV3         `json:"repeat_config,omitempty"`
+
+	// WorkingHours The working hours for this template.
+	WorkingHours *[]WeekdayIntervalConfigV3 `json:"working_hours,omitempty"`
+}
+
 // EscalationPathTemplatesUpdateResultV2 defines model for EscalationPathTemplatesUpdateResultV2.
 type EscalationPathTemplatesUpdateResultV2 struct {
 	EscalationPathTemplate EscalationPathTemplateV2 `json:"escalation_path_template"`
+}
+
+// EscalationPathTemplatesUpdateResultV3 defines model for EscalationPathTemplatesUpdateResultV3.
+type EscalationPathTemplatesUpdateResultV3 struct {
+	EscalationPathTemplate EscalationPathTemplateV3 `json:"escalation_path_template"`
 }
 
 // EscalationPathV2 defines model for EscalationPathV2.
@@ -15781,6 +17872,40 @@ type EscalationPathV2 struct {
 // EscalationPathV2Kind Whether this path carries its own nodes, or is built from an escalation path template.
 type EscalationPathV2Kind string
 
+// EscalationPathV3 defines model for EscalationPathV3.
+type EscalationPathV3 struct {
+	// CurrentResponders Users who are currently on-call for this escalation path
+	CurrentResponders *[]UserV3 `json:"current_responders,omitempty"`
+
+	// Id Unique identifier for this escalation path.
+	Id string `json:"id"`
+
+	// Kind Whether this path carries its own nodes, or is built from an escalation path template.
+	Kind EscalationPathV3Kind `json:"kind"`
+
+	// Name The name of this escalation path, for the user's reference.
+	Name string `json:"name"`
+
+	// ParamBindings For a templated path, the values bound to the template's declared parameters, keyed by parameter name.
+	ParamBindings *map[string]EngineParamBindingV3 `json:"param_bindings,omitempty"`
+
+	// Path The nodes that form the levels and branches of this escalation path. Empty for a templated path, which takes them from its template.
+	Path         []EscalationPathNodeV3        `json:"path"`
+	RepeatConfig *EscalationPathRepeatConfigV3 `json:"repeat_config,omitempty"`
+
+	// TeamIds IDs of the teams that own this escalation path. This will automatically sync escalation paths with the right teams in Catalog. If you have an escalation paths attribute on your Teams, this attribute is required.
+	TeamIds []string `json:"team_ids"`
+
+	// TemplateId For a templated path, the template it is built from.
+	TemplateId *string `json:"template_id,omitempty"`
+
+	// WorkingHours The working hours for this escalation path. Absent for a templated path, which takes them from its template.
+	WorkingHours *[]WeekdayIntervalConfigV3 `json:"working_hours,omitempty"`
+}
+
+// EscalationPathV3Kind Whether this path carries its own nodes, or is built from an escalation path template.
+type EscalationPathV3Kind string
+
 // EscalationPathsCreatePayloadV2 defines model for EscalationPathsCreatePayloadV2.
 type EscalationPathsCreatePayloadV2 struct {
 	// Kind Whether this path carries its own nodes, or is built from an escalation path template.
@@ -15809,9 +17934,42 @@ type EscalationPathsCreatePayloadV2 struct {
 // EscalationPathsCreatePayloadV2Kind Whether this path carries its own nodes, or is built from an escalation path template.
 type EscalationPathsCreatePayloadV2Kind string
 
+// EscalationPathsCreatePayloadV3 defines model for EscalationPathsCreatePayloadV3.
+type EscalationPathsCreatePayloadV3 struct {
+	// Kind Whether this path carries its own nodes, or is built from an escalation path template.
+	Kind *EscalationPathsCreatePayloadV3Kind `json:"kind,omitempty"`
+
+	// Name The name of this escalation path, for the user's reference.
+	Name string `json:"name"`
+
+	// ParamBindings For a templated path, the values to bind to the template's declared parameters, keyed by parameter name.
+	ParamBindings *map[string]EngineParamBindingPayloadV3 `json:"param_bindings,omitempty"`
+
+	// Path The nodes that form the levels and branches of this escalation path.
+	Path         []EscalationPathNodePayloadV3 `json:"path"`
+	RepeatConfig *EscalationPathRepeatConfigV3 `json:"repeat_config,omitempty"`
+
+	// TeamIds IDs of the teams that own this escalation path. This will automatically sync escalation paths with the right teams in Catalog. If you have an escalation paths attribute on your Teams, this attribute is required.
+	TeamIds *[]string `json:"team_ids,omitempty"`
+
+	// TemplateId For a templated path, the template to build it from. Required when kind is templated.
+	TemplateId *string `json:"template_id,omitempty"`
+
+	// WorkingHours The working hours for this escalation path.
+	WorkingHours *[]WeekdayIntervalConfigV3 `json:"working_hours,omitempty"`
+}
+
+// EscalationPathsCreatePayloadV3Kind Whether this path carries its own nodes, or is built from an escalation path template.
+type EscalationPathsCreatePayloadV3Kind string
+
 // EscalationPathsCreateResultV2 defines model for EscalationPathsCreateResultV2.
 type EscalationPathsCreateResultV2 struct {
 	EscalationPath EscalationPathV2 `json:"escalation_path"`
+}
+
+// EscalationPathsCreateResultV3 defines model for EscalationPathsCreateResultV3.
+type EscalationPathsCreateResultV3 struct {
+	EscalationPath EscalationPathV3 `json:"escalation_path"`
 }
 
 // EscalationPathsListResultV2 defines model for EscalationPathsListResultV2.
@@ -15820,9 +17978,20 @@ type EscalationPathsListResultV2 struct {
 	PaginationMeta  PaginationMetaResultV2 `json:"pagination_meta"`
 }
 
+// EscalationPathsListResultV3 defines model for EscalationPathsListResultV3.
+type EscalationPathsListResultV3 struct {
+	EscalationPaths []EscalationPathV3     `json:"escalation_paths"`
+	PaginationMeta  PaginationMetaResultV3 `json:"pagination_meta"`
+}
+
 // EscalationPathsShowResultV2 defines model for EscalationPathsShowResultV2.
 type EscalationPathsShowResultV2 struct {
 	EscalationPath EscalationPathV2 `json:"escalation_path"`
+}
+
+// EscalationPathsShowResultV3 defines model for EscalationPathsShowResultV3.
+type EscalationPathsShowResultV3 struct {
+	EscalationPath EscalationPathV3 `json:"escalation_path"`
 }
 
 // EscalationPathsUpdatePayloadV2 defines model for EscalationPathsUpdatePayloadV2.
@@ -15853,12 +18022,45 @@ type EscalationPathsUpdatePayloadV2 struct {
 // EscalationPathsUpdatePayloadV2Kind Whether this path carries its own nodes, or is built from an escalation path template.
 type EscalationPathsUpdatePayloadV2Kind string
 
+// EscalationPathsUpdatePayloadV3 defines model for EscalationPathsUpdatePayloadV3.
+type EscalationPathsUpdatePayloadV3 struct {
+	// Kind Whether this path carries its own nodes, or is built from an escalation path template.
+	Kind *EscalationPathsUpdatePayloadV3Kind `json:"kind,omitempty"`
+
+	// Name The name of this escalation path, for the user's reference.
+	Name string `json:"name"`
+
+	// ParamBindings For a templated path, the values to bind to the template's declared parameters, keyed by parameter name.
+	ParamBindings *map[string]EngineParamBindingPayloadV3 `json:"param_bindings,omitempty"`
+
+	// Path The nodes that form the levels and branches of this escalation path.
+	Path         []EscalationPathNodePayloadV3 `json:"path"`
+	RepeatConfig *EscalationPathRepeatConfigV3 `json:"repeat_config,omitempty"`
+
+	// TeamIds IDs of the teams that own this escalation path. This will automatically sync escalation paths with the right teams in Catalog. If you have an escalation paths attribute on your Teams, this attribute is required.
+	TeamIds *[]string `json:"team_ids,omitempty"`
+
+	// TemplateId For a templated path, the template to build it from. Required when kind is templated.
+	TemplateId *string `json:"template_id,omitempty"`
+
+	// WorkingHours The working hours for this escalation path.
+	WorkingHours *[]WeekdayIntervalConfigV3 `json:"working_hours,omitempty"`
+}
+
+// EscalationPathsUpdatePayloadV3Kind Whether this path carries its own nodes, or is built from an escalation path template.
+type EscalationPathsUpdatePayloadV3Kind string
+
 // EscalationPathsUpdateResultV2 defines model for EscalationPathsUpdateResultV2.
 type EscalationPathsUpdateResultV2 struct {
 	EscalationPath EscalationPathV2 `json:"escalation_path"`
 }
 
-// EscalationPriorityV2 The escalation urgency this escalation pages with. This used to be the alert priority.
+// EscalationPathsUpdateResultV3 defines model for EscalationPathsUpdateResultV3.
+type EscalationPathsUpdateResultV3 struct {
+	EscalationPath EscalationPathV3 `json:"escalation_path"`
+}
+
+// EscalationPriorityV2 Deprecated: use urgency in Escalations V3 or the _v2 escalation webhooks. The escalation urgency this escalation pages with. This used to be the alert priority.
 type EscalationPriorityV2 struct {
 	// Name The name of the escalation urgency this escalation pages with
 	Name string `json:"name"`
@@ -15871,6 +18073,15 @@ type EscalationRespondSnoozeDetailsPayloadV2 struct {
 
 	// SnoozeUntil The time at which the snooze should end
 	SnoozeUntil time.Time `json:"snooze_until"`
+}
+
+// EscalationUrgencySlimV3 The escalation urgency this escalation pages with.
+type EscalationUrgencySlimV3 struct {
+	// Id The ID of this urgency
+	Id string `json:"id"`
+
+	// Name The human readable label for this urgency
+	Name string `json:"name"`
 }
 
 // EscalationUserResponseOptionsV2 defines model for EscalationUserResponseOptionsV2.
@@ -15905,7 +18116,7 @@ type EscalationV2 struct {
 	// Id Unique ID of the escalation
 	Id string `json:"id"`
 
-	// Priority The escalation urgency this escalation pages with. This used to be the alert priority.
+	// Priority Deprecated: use urgency in Escalations V3 or the _v2 escalation webhooks. The escalation urgency this escalation pages with. This used to be the alert priority.
 	Priority EscalationPriorityV2 `json:"priority"`
 
 	// RelatedAlerts Alerts related to this escalation
@@ -15927,14 +18138,68 @@ type EscalationV2 struct {
 // EscalationV2Status Status of the escalation
 type EscalationV2Status string
 
+// EscalationV3 defines model for EscalationV3.
+type EscalationV3 struct {
+	// CreatedAt When this escalation was created
+	CreatedAt time.Time `json:"created_at"`
+
+	// Creator The creator of this escalation. Can be a user, a workflow, or an alert. If the escalation came from a call route, this will be empty.
+	Creator EscalationCreatorV2 `json:"creator"`
+
+	// Description Additional detail provided with this escalation. When it isn't set explicitly, this is taken from the alert description or the incident summary, and is empty when neither applies.
+	Description string `json:"description"`
+
+	// EscalationPathId Unique identifier of the escalation path that the escalation was created from
+	EscalationPathId *string `json:"escalation_path_id,omitempty"`
+
+	// Events Events which describe the history of this escalation. Events include information about what users or channels were notified and what users acked.
+	Events []EscalationEventV3 `json:"events"`
+
+	// Id Unique ID of the escalation
+	Id string `json:"id"`
+
+	// RelatedAlerts Alerts related to this escalation
+	RelatedAlerts []AlertSlimV2 `json:"related_alerts"`
+
+	// RelatedIncidents Incidents related to this escalation
+	RelatedIncidents []IncidentSlimV2 `json:"related_incidents"`
+
+	// Status Status of the escalation
+	Status EscalationV3Status `json:"status"`
+
+	// Title The title of this escalation
+	Title string `json:"title"`
+
+	// UpdatedAt When this escalation was last updated
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// Urgency The escalation urgency this escalation pages with.
+	Urgency EscalationUrgencySlimV3 `json:"urgency"`
+}
+
+// EscalationV3Status Status of the escalation
+type EscalationV3Status string
+
 // EscalationsCheckEscalationPermissionsPayloadV2 defines model for EscalationsCheckEscalationPermissionsPayloadV2.
 type EscalationsCheckEscalationPermissionsPayloadV2 struct {
 	// UserIds The IDs of the users to check response options for
 	UserIds []string `json:"user_ids"`
 }
 
+// EscalationsCheckEscalationPermissionsPayloadV3 defines model for EscalationsCheckEscalationPermissionsPayloadV3.
+type EscalationsCheckEscalationPermissionsPayloadV3 struct {
+	// UserIds The IDs of the users to check response options for
+	UserIds []string `json:"user_ids"`
+}
+
 // EscalationsCheckEscalationPermissionsResultV2 defines model for EscalationsCheckEscalationPermissionsResultV2.
 type EscalationsCheckEscalationPermissionsResultV2 struct {
+	// ResponseOptions The response options available to each requested user, in the same order as the request.
+	ResponseOptions []EscalationUserResponseOptionsV2 `json:"response_options"`
+}
+
+// EscalationsCheckEscalationPermissionsResultV3 defines model for EscalationsCheckEscalationPermissionsResultV3.
+type EscalationsCheckEscalationPermissionsResultV3 struct {
 	// ResponseOptions The response options available to each requested user, in the same order as the request.
 	ResponseOptions []EscalationUserResponseOptionsV2 `json:"response_options"`
 }
@@ -15960,14 +18225,49 @@ type EscalationsCreatePayloadV2 struct {
 	UserIds *[]string `json:"user_ids,omitempty"`
 }
 
+// EscalationsCreatePayloadV3 defines model for EscalationsCreatePayloadV3.
+type EscalationsCreatePayloadV3 struct {
+	// Description Additional details about the escalation
+	Description *string `json:"description,omitempty"`
+
+	// EscalationPathId ID of the escalation path to follow
+	EscalationPathId *string `json:"escalation_path_id,omitempty"`
+
+	// IdempotencyKey Unique key to prevent duplicate escalations. If this key has already been used, the existing escalation will be returned.
+	IdempotencyKey string `json:"idempotency_key"`
+
+	// IncidentId ID of an incident to associate with this escalation. The linked incident will appear in the escalation's related_incidents field.
+	IncidentId *string `json:"incident_id,omitempty"`
+
+	// Title The title of the escalation. This message will be included in all notifications about this escalation.
+	Title string `json:"title"`
+
+	// UrgencyId ID of the escalation urgency to page at. Without it, the escalation pages at your most urgent escalation urgency.
+	UrgencyId *string `json:"urgency_id,omitempty"`
+
+	// UserIds IDs of users to escalate directly to
+	UserIds *[]string `json:"user_ids,omitempty"`
+}
+
 // EscalationsCreateResultV2 defines model for EscalationsCreateResultV2.
 type EscalationsCreateResultV2 struct {
 	Escalation EscalationV2 `json:"escalation"`
 }
 
+// EscalationsCreateResultV3 defines model for EscalationsCreateResultV3.
+type EscalationsCreateResultV3 struct {
+	Escalation EscalationV3 `json:"escalation"`
+}
+
 // EscalationsListResultV2 defines model for EscalationsListResultV2.
 type EscalationsListResultV2 struct {
 	Escalations    []EscalationV2         `json:"escalations"`
+	PaginationMeta PaginationMetaResultV2 `json:"pagination_meta"`
+}
+
+// EscalationsListResultV3 defines model for EscalationsListResultV3.
+type EscalationsListResultV3 struct {
+	Escalations    []EscalationV3         `json:"escalations"`
 	PaginationMeta PaginationMetaResultV2 `json:"pagination_meta"`
 }
 
@@ -15989,9 +18289,32 @@ type EscalationsReassignEscalationPayloadV2 struct {
 	UserIds *[]string `json:"user_ids,omitempty"`
 }
 
+// EscalationsReassignEscalationPayloadV3 defines model for EscalationsReassignEscalationPayloadV3.
+type EscalationsReassignEscalationPayloadV3 struct {
+	// Description Additional details about the new escalation. Defaults to the original's description.
+	Description *string `json:"description,omitempty"`
+
+	// EscalationPathId ID of the escalation path to reassign to
+	EscalationPathId *string `json:"escalation_path_id,omitempty"`
+
+	// ResolveOriginal Whether to resolve the original escalation, stopping it paging its targets. Defaults to true.
+	ResolveOriginal *bool `json:"resolve_original,omitempty"`
+
+	// Title The title of the new escalation. Defaults to the original's title.
+	Title *string `json:"title,omitempty"`
+
+	// UserIds IDs of users to reassign directly to
+	UserIds *[]string `json:"user_ids,omitempty"`
+}
+
 // EscalationsReassignEscalationResultV2 defines model for EscalationsReassignEscalationResultV2.
 type EscalationsReassignEscalationResultV2 struct {
 	Escalation EscalationV2 `json:"escalation"`
+}
+
+// EscalationsReassignEscalationResultV3 defines model for EscalationsReassignEscalationResultV3.
+type EscalationsReassignEscalationResultV3 struct {
+	Escalation EscalationV3 `json:"escalation"`
 }
 
 // EscalationsRespondEscalationPayloadV2 defines model for EscalationsRespondEscalationPayloadV2.
@@ -16004,9 +18327,24 @@ type EscalationsRespondEscalationPayloadV2 struct {
 // EscalationsRespondEscalationPayloadV2Response Whether to acknowledge, decline or snooze the escalation
 type EscalationsRespondEscalationPayloadV2Response string
 
+// EscalationsRespondEscalationPayloadV3 defines model for EscalationsRespondEscalationPayloadV3.
+type EscalationsRespondEscalationPayloadV3 struct {
+	// Response Whether to acknowledge, decline or snooze the escalation
+	Response      EscalationsRespondEscalationPayloadV3Response `json:"response"`
+	SnoozeDetails *EscalationRespondSnoozeDetailsPayloadV2      `json:"snooze_details,omitempty"`
+}
+
+// EscalationsRespondEscalationPayloadV3Response Whether to acknowledge, decline or snooze the escalation
+type EscalationsRespondEscalationPayloadV3Response string
+
 // EscalationsShowResultV2 defines model for EscalationsShowResultV2.
 type EscalationsShowResultV2 struct {
 	Escalation EscalationV2 `json:"escalation"`
+}
+
+// EscalationsShowResultV3 defines model for EscalationsShowResultV3.
+type EscalationsShowResultV3 struct {
+	Escalation EscalationV3 `json:"escalation"`
 }
 
 // ExpressionBranchPayloadV2 defines model for ExpressionBranchPayloadV2.
@@ -22670,6 +25008,19 @@ type WeekdayIntervalConfigV2 struct {
 	WeekdayIntervals []WeekdayIntervalV2 `json:"weekday_intervals"`
 }
 
+// WeekdayIntervalConfigV3 defines model for WeekdayIntervalConfigV3.
+type WeekdayIntervalConfigV3 struct {
+	// Id The unique identifier for this set of working intervals
+	Id string `json:"id"`
+
+	// Name A human readable label for this set of working intervals
+	Name string `json:"name"`
+
+	// Timezone How to interpret all the intervals
+	Timezone         string              `json:"timezone"`
+	WeekdayIntervals []WeekdayIntervalV3 `json:"weekday_intervals"`
+}
+
 // WeekdayIntervalV2 defines model for WeekdayIntervalV2.
 type WeekdayIntervalV2 struct {
 	// EndTime End time of the interval, in 24hr format
@@ -22684,6 +25035,21 @@ type WeekdayIntervalV2 struct {
 
 // WeekdayIntervalV2Weekday Weekdays for use within a schedule or escalation path
 type WeekdayIntervalV2Weekday string
+
+// WeekdayIntervalV3 defines model for WeekdayIntervalV3.
+type WeekdayIntervalV3 struct {
+	// EndTime End time of the interval, in 24hr format
+	EndTime string `json:"end_time"`
+
+	// StartTime Start time of the interval, in 24hr format
+	StartTime string `json:"start_time"`
+
+	// Weekday Weekdays for use within an escalation path
+	Weekday WeekdayIntervalV3Weekday `json:"weekday"`
+}
+
+// WeekdayIntervalV3Weekday Weekdays for use within an escalation path
+type WeekdayIntervalV3Weekday string
 
 // WorkflowActorV2 defines model for WorkflowActorV2.
 type WorkflowActorV2 struct {
@@ -24036,6 +26402,15 @@ type AlertRulesV3ListParams struct {
 // AlertRulesV3ListParamsKind defines parameters for AlertRulesV3List.
 type AlertRulesV3ListParamsKind string
 
+// CallRoutesV3ListParams defines parameters for CallRoutesV3List.
+type CallRoutesV3ListParams struct {
+	// PageSize Integer number of records to return
+	PageSize *int64 `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// After A call route's ID. This endpoint will return a list of call routes after this ID in relation to the API response order.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+}
+
 // CatalogV3ListEntriesParams defines parameters for CatalogV3ListEntries.
 type CatalogV3ListEntriesParams struct {
 	// CatalogTypeId ID of this catalog type
@@ -24057,6 +26432,60 @@ type CatalogV3ListEntriesParams struct {
 type CatalogV3ShowEntryParams struct {
 	// Expand Whether to include details of all attribute links (forwards and backwards) within the response. Default behaviour (no query param) is to include only forward links. When expand is false, we only show attributes of the catalog entry itself.When expand is true, we show forward and backward links
 	Expand *bool `form:"expand,omitempty" json:"expand,omitempty"`
+}
+
+// EscalationPathTemplatesV3ListParams defines parameters for EscalationPathTemplatesV3List.
+type EscalationPathTemplatesV3ListParams struct {
+	// PageSize Integer number of records to return
+	PageSize *int64 `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// After An record's ID. This endpoint will return a list of records after this ID in relation to the API response order.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Search Search query to filter results by name.
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+}
+
+// EscalationPathsV3ListParams defines parameters for EscalationPathsV3List.
+type EscalationPathsV3ListParams struct {
+	// PageSize Integer number of records to return
+	PageSize *int64 `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// After An record's ID. This endpoint will return a list of records after this ID in relation to the API response order.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+}
+
+// EscalationsV3ListParams defines parameters for EscalationsV3List.
+type EscalationsV3ListParams struct {
+	// PageSize Number of escalations to return per page
+	PageSize *int64 `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// After An escalation's ID. This endpoint will return a list of escalations after this ID in relation to the API response order.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// EscalationPath Filter on the escalation path for which the escalation was triggered. Accepted operators are 'one_of' and 'not_in'.
+	EscalationPath *map[string][]string `json:"escalation_path,omitempty"`
+
+	// Status Filter on the status of the escalation. Accepted operators are 'one_of' and 'not_in'.
+	Status *map[string][]string `json:"status,omitempty"`
+
+	// Urgency Filter on the escalation's urgency, by escalation urgency ID. Accepted operators are 'one_of' and 'not_in'.
+	Urgency *map[string][]string `json:"urgency,omitempty"`
+
+	// Alert Filter on the alert that created an escalation. Accepted operators are 'one_of' and 'not_in'.
+	Alert *map[string][]string `json:"alert,omitempty"`
+
+	// Incident Filter on the incident that the escalation is connected to. Accepted operators are 'one_of' and 'not_in'.
+	Incident *map[string][]string `json:"incident,omitempty"`
+
+	// CreatedAt Filter on the created_at timestamp of the escalation. Accepted operators are 'gte', 'lte' and 'date_range'.
+	CreatedAt *map[string][]string `json:"created_at,omitempty"`
+
+	// UpdatedAt Filter on the updated_at timestamp of the escalation. Accepted operators are 'gte', 'lte' and 'date_range'.
+	UpdatedAt *map[string][]string `json:"updated_at,omitempty"`
+
+	// IdempotencyKey Filter on the idempotency key of the escalation. This is the key set when creating escalations via the API, and is distinct from alert deduplication keys. Accepted operators are 'is' for exact matches and 'starts_with' for prefix matching.
+	IdempotencyKey *map[string][]string `json:"idempotency_key,omitempty"`
 }
 
 // FollowUpsV3ListParams defines parameters for FollowUpsV3List.
@@ -24509,6 +26938,21 @@ type AlertRulesV3CreateJSONRequestBody = AlertRulesCreatePayloadV3
 // AlertRulesV3UpdateJSONRequestBody defines body for AlertRulesV3Update for application/json ContentType.
 type AlertRulesV3UpdateJSONRequestBody = AlertRulesUpdatePayloadV3
 
+// CallRoutesV3CreateAllowedCallerJSONRequestBody defines body for CallRoutesV3CreateAllowedCaller for application/json ContentType.
+type CallRoutesV3CreateAllowedCallerJSONRequestBody = CallRoutesCreateAllowedCallerPayloadV3
+
+// CallRoutesV3UpdateAllowedCallerJSONRequestBody defines body for CallRoutesV3UpdateAllowedCaller for application/json ContentType.
+type CallRoutesV3UpdateAllowedCallerJSONRequestBody = CallRoutesUpdateAllowedCallerPayloadV3
+
+// CallRoutesV3CreateOptionJSONRequestBody defines body for CallRoutesV3CreateOption for application/json ContentType.
+type CallRoutesV3CreateOptionJSONRequestBody = CallRoutesCreateOptionPayloadV3
+
+// CallRoutesV3UpdateOptionJSONRequestBody defines body for CallRoutesV3UpdateOption for application/json ContentType.
+type CallRoutesV3UpdateOptionJSONRequestBody = CallRoutesUpdateOptionPayloadV3
+
+// CallRoutesV3UpdateJSONRequestBody defines body for CallRoutesV3Update for application/json ContentType.
+type CallRoutesV3UpdateJSONRequestBody = CallRoutesUpdatePayloadV3
+
 // CatalogV3CreateEntryJSONRequestBody defines body for CatalogV3CreateEntry for application/json ContentType.
 type CatalogV3CreateEntryJSONRequestBody = CatalogCreateEntryPayloadV3
 
@@ -24529,6 +26973,30 @@ type CatalogV3UpdateTypeJSONRequestBody = CatalogUpdateTypePayloadV3
 
 // CatalogV3UpdateTypeSchemaJSONRequestBody defines body for CatalogV3UpdateTypeSchema for application/json ContentType.
 type CatalogV3UpdateTypeSchemaJSONRequestBody = CatalogUpdateTypeSchemaPayloadV3
+
+// EscalationPathTemplatesV3CreateJSONRequestBody defines body for EscalationPathTemplatesV3Create for application/json ContentType.
+type EscalationPathTemplatesV3CreateJSONRequestBody = EscalationPathTemplatesCreatePayloadV3
+
+// EscalationPathTemplatesV3UpdateJSONRequestBody defines body for EscalationPathTemplatesV3Update for application/json ContentType.
+type EscalationPathTemplatesV3UpdateJSONRequestBody = EscalationPathTemplatesUpdatePayloadV3
+
+// EscalationPathsV3CreateJSONRequestBody defines body for EscalationPathsV3Create for application/json ContentType.
+type EscalationPathsV3CreateJSONRequestBody = EscalationPathsCreatePayloadV3
+
+// EscalationPathsV3UpdateJSONRequestBody defines body for EscalationPathsV3Update for application/json ContentType.
+type EscalationPathsV3UpdateJSONRequestBody = EscalationPathsUpdatePayloadV3
+
+// EscalationsV3CreateJSONRequestBody defines body for EscalationsV3Create for application/json ContentType.
+type EscalationsV3CreateJSONRequestBody = EscalationsCreatePayloadV3
+
+// EscalationsV3CheckEscalationPermissionsJSONRequestBody defines body for EscalationsV3CheckEscalationPermissions for application/json ContentType.
+type EscalationsV3CheckEscalationPermissionsJSONRequestBody = EscalationsCheckEscalationPermissionsPayloadV3
+
+// EscalationsV3ReassignEscalationJSONRequestBody defines body for EscalationsV3ReassignEscalation for application/json ContentType.
+type EscalationsV3ReassignEscalationJSONRequestBody = EscalationsReassignEscalationPayloadV3
+
+// EscalationsV3RespondEscalationJSONRequestBody defines body for EscalationsV3RespondEscalation for application/json ContentType.
+type EscalationsV3RespondEscalationJSONRequestBody = EscalationsRespondEscalationPayloadV3
 
 // FollowUpsV3CreateJSONRequestBody defines body for FollowUpsV3Create for application/json ContentType.
 type FollowUpsV3CreateJSONRequestBody = FollowUpsCreatePayloadV3
@@ -25867,6 +28335,55 @@ type ClientInterface interface {
 
 	AlertRulesV3Update(ctx context.Context, id string, body AlertRulesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CallRoutesV3List request
+	CallRoutesV3List(ctx context.Context, params *CallRoutesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoutesV3ListAllowedCallers request
+	CallRoutesV3ListAllowedCallers(ctx context.Context, callRouteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoutesV3CreateAllowedCallerWithBody request with any body
+	CallRoutesV3CreateAllowedCallerWithBody(ctx context.Context, callRouteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CallRoutesV3CreateAllowedCaller(ctx context.Context, callRouteId string, body CallRoutesV3CreateAllowedCallerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoutesV3DestroyAllowedCaller request
+	CallRoutesV3DestroyAllowedCaller(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoutesV3ShowAllowedCaller request
+	CallRoutesV3ShowAllowedCaller(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoutesV3UpdateAllowedCallerWithBody request with any body
+	CallRoutesV3UpdateAllowedCallerWithBody(ctx context.Context, callRouteId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CallRoutesV3UpdateAllowedCaller(ctx context.Context, callRouteId string, id string, body CallRoutesV3UpdateAllowedCallerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoutesV3ListOptions request
+	CallRoutesV3ListOptions(ctx context.Context, callRouteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoutesV3CreateOptionWithBody request with any body
+	CallRoutesV3CreateOptionWithBody(ctx context.Context, callRouteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CallRoutesV3CreateOption(ctx context.Context, callRouteId string, body CallRoutesV3CreateOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoutesV3DestroyOption request
+	CallRoutesV3DestroyOption(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoutesV3ShowOption request
+	CallRoutesV3ShowOption(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoutesV3UpdateOptionWithBody request with any body
+	CallRoutesV3UpdateOptionWithBody(ctx context.Context, callRouteId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CallRoutesV3UpdateOption(ctx context.Context, callRouteId string, id string, body CallRoutesV3UpdateOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoutesV3Show request
+	CallRoutesV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoutesV3UpdateWithBody request with any body
+	CallRoutesV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CallRoutesV3Update(ctx context.Context, id string, body CallRoutesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CatalogV3ListEntries request
 	CatalogV3ListEntries(ctx context.Context, params *CatalogV3ListEntriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -25922,6 +28439,73 @@ type ClientInterface interface {
 	CatalogV3UpdateTypeSchemaWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	CatalogV3UpdateTypeSchema(ctx context.Context, id string, body CatalogV3UpdateTypeSchemaJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3List request
+	EscalationPathTemplatesV3List(ctx context.Context, params *EscalationPathTemplatesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3CreateWithBody request with any body
+	EscalationPathTemplatesV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	EscalationPathTemplatesV3Create(ctx context.Context, body EscalationPathTemplatesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3Destroy request
+	EscalationPathTemplatesV3Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3Show request
+	EscalationPathTemplatesV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3UpdateWithBody request with any body
+	EscalationPathTemplatesV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	EscalationPathTemplatesV3Update(ctx context.Context, id string, body EscalationPathTemplatesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathsV3List request
+	EscalationPathsV3List(ctx context.Context, params *EscalationPathsV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathsV3CreateWithBody request with any body
+	EscalationPathsV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	EscalationPathsV3Create(ctx context.Context, body EscalationPathsV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathsV3Destroy request
+	EscalationPathsV3Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathsV3Show request
+	EscalationPathsV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathsV3UpdateWithBody request with any body
+	EscalationPathsV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	EscalationPathsV3Update(ctx context.Context, id string, body EscalationPathsV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationsV3List request
+	EscalationsV3List(ctx context.Context, params *EscalationsV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationsV3CreateWithBody request with any body
+	EscalationsV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	EscalationsV3Create(ctx context.Context, body EscalationsV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationsV3CheckEscalationPermissionsWithBody request with any body
+	EscalationsV3CheckEscalationPermissionsWithBody(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	EscalationsV3CheckEscalationPermissions(ctx context.Context, escalationId string, body EscalationsV3CheckEscalationPermissionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationsV3ReassignEscalationWithBody request with any body
+	EscalationsV3ReassignEscalationWithBody(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	EscalationsV3ReassignEscalation(ctx context.Context, escalationId string, body EscalationsV3ReassignEscalationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationsV3RespondEscalationWithBody request with any body
+	EscalationsV3RespondEscalationWithBody(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	EscalationsV3RespondEscalation(ctx context.Context, escalationId string, body EscalationsV3RespondEscalationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationsV3Show request
+	EscalationsV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationsV3CancelEscalation request
+	EscalationsV3CancelEscalation(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// FollowUpsV3List request
 	FollowUpsV3List(ctx context.Context, params *FollowUpsV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -27995,6 +30579,8 @@ func (c *Client) AnnouncementTemplatesV2Update(ctx context.Context, id string, b
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2List(ctx context.Context, params *CallRoutesV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2ListRequest(c.Server, params)
 	if err != nil {
@@ -28007,6 +30593,8 @@ func (c *Client) CallRoutesV2List(ctx context.Context, params *CallRoutesV2ListP
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2ListAllowedCallers(ctx context.Context, callRouteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2ListAllowedCallersRequest(c.Server, callRouteId)
 	if err != nil {
@@ -28019,6 +30607,8 @@ func (c *Client) CallRoutesV2ListAllowedCallers(ctx context.Context, callRouteId
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2CreateAllowedCallerWithBody(ctx context.Context, callRouteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2CreateAllowedCallerRequestWithBody(c.Server, callRouteId, contentType, body)
 	if err != nil {
@@ -28031,6 +30621,8 @@ func (c *Client) CallRoutesV2CreateAllowedCallerWithBody(ctx context.Context, ca
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2CreateAllowedCaller(ctx context.Context, callRouteId string, body CallRoutesV2CreateAllowedCallerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2CreateAllowedCallerRequest(c.Server, callRouteId, body)
 	if err != nil {
@@ -28043,6 +30635,8 @@ func (c *Client) CallRoutesV2CreateAllowedCaller(ctx context.Context, callRouteI
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2DestroyAllowedCaller(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2DestroyAllowedCallerRequest(c.Server, callRouteId, id)
 	if err != nil {
@@ -28055,6 +30649,8 @@ func (c *Client) CallRoutesV2DestroyAllowedCaller(ctx context.Context, callRoute
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2ShowAllowedCaller(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2ShowAllowedCallerRequest(c.Server, callRouteId, id)
 	if err != nil {
@@ -28067,6 +30663,8 @@ func (c *Client) CallRoutesV2ShowAllowedCaller(ctx context.Context, callRouteId 
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2UpdateAllowedCallerWithBody(ctx context.Context, callRouteId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2UpdateAllowedCallerRequestWithBody(c.Server, callRouteId, id, contentType, body)
 	if err != nil {
@@ -28079,6 +30677,8 @@ func (c *Client) CallRoutesV2UpdateAllowedCallerWithBody(ctx context.Context, ca
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2UpdateAllowedCaller(ctx context.Context, callRouteId string, id string, body CallRoutesV2UpdateAllowedCallerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2UpdateAllowedCallerRequest(c.Server, callRouteId, id, body)
 	if err != nil {
@@ -28091,6 +30691,8 @@ func (c *Client) CallRoutesV2UpdateAllowedCaller(ctx context.Context, callRouteI
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2ListOptions(ctx context.Context, callRouteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2ListOptionsRequest(c.Server, callRouteId)
 	if err != nil {
@@ -28103,6 +30705,8 @@ func (c *Client) CallRoutesV2ListOptions(ctx context.Context, callRouteId string
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2CreateOptionWithBody(ctx context.Context, callRouteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2CreateOptionRequestWithBody(c.Server, callRouteId, contentType, body)
 	if err != nil {
@@ -28115,6 +30719,8 @@ func (c *Client) CallRoutesV2CreateOptionWithBody(ctx context.Context, callRoute
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2CreateOption(ctx context.Context, callRouteId string, body CallRoutesV2CreateOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2CreateOptionRequest(c.Server, callRouteId, body)
 	if err != nil {
@@ -28127,6 +30733,8 @@ func (c *Client) CallRoutesV2CreateOption(ctx context.Context, callRouteId strin
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2DestroyOption(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2DestroyOptionRequest(c.Server, callRouteId, id)
 	if err != nil {
@@ -28139,6 +30747,8 @@ func (c *Client) CallRoutesV2DestroyOption(ctx context.Context, callRouteId stri
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2ShowOption(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2ShowOptionRequest(c.Server, callRouteId, id)
 	if err != nil {
@@ -28151,6 +30761,8 @@ func (c *Client) CallRoutesV2ShowOption(ctx context.Context, callRouteId string,
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2UpdateOptionWithBody(ctx context.Context, callRouteId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2UpdateOptionRequestWithBody(c.Server, callRouteId, id, contentType, body)
 	if err != nil {
@@ -28163,6 +30775,8 @@ func (c *Client) CallRoutesV2UpdateOptionWithBody(ctx context.Context, callRoute
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2UpdateOption(ctx context.Context, callRouteId string, id string, body CallRoutesV2UpdateOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2UpdateOptionRequest(c.Server, callRouteId, id, body)
 	if err != nil {
@@ -28175,6 +30789,8 @@ func (c *Client) CallRoutesV2UpdateOption(ctx context.Context, callRouteId strin
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2ShowRequest(c.Server, id)
 	if err != nil {
@@ -28187,6 +30803,8 @@ func (c *Client) CallRoutesV2Show(ctx context.Context, id string, reqEditors ...
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2UpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -28199,6 +30817,8 @@ func (c *Client) CallRoutesV2UpdateWithBody(ctx context.Context, id string, cont
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) CallRoutesV2Update(ctx context.Context, id string, body CallRoutesV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCallRoutesV2UpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -28557,6 +31177,8 @@ func (c *Client) CustomFieldsV2Update(ctx context.Context, id string, body Custo
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathTemplatesV2List(ctx context.Context, params *EscalationPathTemplatesV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathTemplatesV2ListRequest(c.Server, params)
 	if err != nil {
@@ -28569,6 +31191,8 @@ func (c *Client) EscalationPathTemplatesV2List(ctx context.Context, params *Esca
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathTemplatesV2CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathTemplatesV2CreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -28581,6 +31205,8 @@ func (c *Client) EscalationPathTemplatesV2CreateWithBody(ctx context.Context, co
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathTemplatesV2Create(ctx context.Context, body EscalationPathTemplatesV2CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathTemplatesV2CreateRequest(c.Server, body)
 	if err != nil {
@@ -28593,6 +31219,8 @@ func (c *Client) EscalationPathTemplatesV2Create(ctx context.Context, body Escal
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathTemplatesV2Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathTemplatesV2DestroyRequest(c.Server, id)
 	if err != nil {
@@ -28605,6 +31233,8 @@ func (c *Client) EscalationPathTemplatesV2Destroy(ctx context.Context, id string
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathTemplatesV2Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathTemplatesV2ShowRequest(c.Server, id)
 	if err != nil {
@@ -28617,6 +31247,8 @@ func (c *Client) EscalationPathTemplatesV2Show(ctx context.Context, id string, r
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathTemplatesV2UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathTemplatesV2UpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -28629,6 +31261,8 @@ func (c *Client) EscalationPathTemplatesV2UpdateWithBody(ctx context.Context, id
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathTemplatesV2Update(ctx context.Context, id string, body EscalationPathTemplatesV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathTemplatesV2UpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -28641,6 +31275,8 @@ func (c *Client) EscalationPathTemplatesV2Update(ctx context.Context, id string,
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathsV2List(ctx context.Context, params *EscalationPathsV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathsV2ListRequest(c.Server, params)
 	if err != nil {
@@ -28653,6 +31289,8 @@ func (c *Client) EscalationPathsV2List(ctx context.Context, params *EscalationPa
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathsV2CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathsV2CreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -28665,6 +31303,8 @@ func (c *Client) EscalationPathsV2CreateWithBody(ctx context.Context, contentTyp
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathsV2Create(ctx context.Context, body EscalationPathsV2CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathsV2CreateRequest(c.Server, body)
 	if err != nil {
@@ -28677,6 +31317,8 @@ func (c *Client) EscalationPathsV2Create(ctx context.Context, body EscalationPat
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathsV2Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathsV2DestroyRequest(c.Server, id)
 	if err != nil {
@@ -28689,6 +31331,8 @@ func (c *Client) EscalationPathsV2Destroy(ctx context.Context, id string, reqEdi
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathsV2Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathsV2ShowRequest(c.Server, id)
 	if err != nil {
@@ -28701,6 +31345,8 @@ func (c *Client) EscalationPathsV2Show(ctx context.Context, id string, reqEditor
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathsV2UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathsV2UpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -28713,6 +31359,8 @@ func (c *Client) EscalationPathsV2UpdateWithBody(ctx context.Context, id string,
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationPathsV2Update(ctx context.Context, id string, body EscalationPathsV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationPathsV2UpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -28725,6 +31373,8 @@ func (c *Client) EscalationPathsV2Update(ctx context.Context, id string, body Es
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationsV2List(ctx context.Context, params *EscalationsV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationsV2ListRequest(c.Server, params)
 	if err != nil {
@@ -28737,6 +31387,8 @@ func (c *Client) EscalationsV2List(ctx context.Context, params *EscalationsV2Lis
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationsV2CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationsV2CreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -28749,6 +31401,8 @@ func (c *Client) EscalationsV2CreateWithBody(ctx context.Context, contentType st
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationsV2Create(ctx context.Context, body EscalationsV2CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationsV2CreateRequest(c.Server, body)
 	if err != nil {
@@ -28761,6 +31415,8 @@ func (c *Client) EscalationsV2Create(ctx context.Context, body EscalationsV2Crea
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationsV2CheckEscalationPermissionsWithBody(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationsV2CheckEscalationPermissionsRequestWithBody(c.Server, escalationId, contentType, body)
 	if err != nil {
@@ -28773,6 +31429,8 @@ func (c *Client) EscalationsV2CheckEscalationPermissionsWithBody(ctx context.Con
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationsV2CheckEscalationPermissions(ctx context.Context, escalationId string, body EscalationsV2CheckEscalationPermissionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationsV2CheckEscalationPermissionsRequest(c.Server, escalationId, body)
 	if err != nil {
@@ -28785,6 +31443,8 @@ func (c *Client) EscalationsV2CheckEscalationPermissions(ctx context.Context, es
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationsV2ReassignEscalationWithBody(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationsV2ReassignEscalationRequestWithBody(c.Server, escalationId, contentType, body)
 	if err != nil {
@@ -28797,6 +31457,8 @@ func (c *Client) EscalationsV2ReassignEscalationWithBody(ctx context.Context, es
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationsV2ReassignEscalation(ctx context.Context, escalationId string, body EscalationsV2ReassignEscalationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationsV2ReassignEscalationRequest(c.Server, escalationId, body)
 	if err != nil {
@@ -28809,6 +31471,8 @@ func (c *Client) EscalationsV2ReassignEscalation(ctx context.Context, escalation
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationsV2RespondEscalationWithBody(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationsV2RespondEscalationRequestWithBody(c.Server, escalationId, contentType, body)
 	if err != nil {
@@ -28821,6 +31485,8 @@ func (c *Client) EscalationsV2RespondEscalationWithBody(ctx context.Context, esc
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationsV2RespondEscalation(ctx context.Context, escalationId string, body EscalationsV2RespondEscalationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationsV2RespondEscalationRequest(c.Server, escalationId, body)
 	if err != nil {
@@ -28833,6 +31499,8 @@ func (c *Client) EscalationsV2RespondEscalation(ctx context.Context, escalationI
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationsV2Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationsV2ShowRequest(c.Server, id)
 	if err != nil {
@@ -28845,6 +31513,8 @@ func (c *Client) EscalationsV2Show(ctx context.Context, id string, reqEditors ..
 	return c.Client.Do(req)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *Client) EscalationsV2CancelEscalation(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newEscalationsV2CancelEscalationRequest(c.Server, id)
 	if err != nil {
@@ -31587,6 +34257,222 @@ func (c *Client) AlertRulesV3Update(ctx context.Context, id string, body AlertRu
 	return c.Client.Do(req)
 }
 
+func (c *Client) CallRoutesV3List(ctx context.Context, params *CallRoutesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3ListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3ListAllowedCallers(ctx context.Context, callRouteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3ListAllowedCallersRequest(c.Server, callRouteId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3CreateAllowedCallerWithBody(ctx context.Context, callRouteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3CreateAllowedCallerRequestWithBody(c.Server, callRouteId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3CreateAllowedCaller(ctx context.Context, callRouteId string, body CallRoutesV3CreateAllowedCallerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3CreateAllowedCallerRequest(c.Server, callRouteId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3DestroyAllowedCaller(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3DestroyAllowedCallerRequest(c.Server, callRouteId, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3ShowAllowedCaller(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3ShowAllowedCallerRequest(c.Server, callRouteId, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3UpdateAllowedCallerWithBody(ctx context.Context, callRouteId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3UpdateAllowedCallerRequestWithBody(c.Server, callRouteId, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3UpdateAllowedCaller(ctx context.Context, callRouteId string, id string, body CallRoutesV3UpdateAllowedCallerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3UpdateAllowedCallerRequest(c.Server, callRouteId, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3ListOptions(ctx context.Context, callRouteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3ListOptionsRequest(c.Server, callRouteId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3CreateOptionWithBody(ctx context.Context, callRouteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3CreateOptionRequestWithBody(c.Server, callRouteId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3CreateOption(ctx context.Context, callRouteId string, body CallRoutesV3CreateOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3CreateOptionRequest(c.Server, callRouteId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3DestroyOption(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3DestroyOptionRequest(c.Server, callRouteId, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3ShowOption(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3ShowOptionRequest(c.Server, callRouteId, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3UpdateOptionWithBody(ctx context.Context, callRouteId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3UpdateOptionRequestWithBody(c.Server, callRouteId, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3UpdateOption(ctx context.Context, callRouteId string, id string, body CallRoutesV3UpdateOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3UpdateOptionRequest(c.Server, callRouteId, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3ShowRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3UpdateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CallRoutesV3Update(ctx context.Context, id string, body CallRoutesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCallRoutesV3UpdateRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) CatalogV3ListEntries(ctx context.Context, params *CatalogV3ListEntriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCatalogV3ListEntriesRequest(c.Server, params)
 	if err != nil {
@@ -31829,6 +34715,306 @@ func (c *Client) CatalogV3UpdateTypeSchemaWithBody(ctx context.Context, id strin
 
 func (c *Client) CatalogV3UpdateTypeSchema(ctx context.Context, id string, body CatalogV3UpdateTypeSchemaJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCatalogV3UpdateTypeSchemaRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathTemplatesV3List(ctx context.Context, params *EscalationPathTemplatesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathTemplatesV3ListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathTemplatesV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathTemplatesV3CreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathTemplatesV3Create(ctx context.Context, body EscalationPathTemplatesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathTemplatesV3CreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathTemplatesV3Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathTemplatesV3DestroyRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathTemplatesV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathTemplatesV3ShowRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathTemplatesV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathTemplatesV3UpdateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathTemplatesV3Update(ctx context.Context, id string, body EscalationPathTemplatesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathTemplatesV3UpdateRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathsV3List(ctx context.Context, params *EscalationPathsV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV3ListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathsV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV3CreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathsV3Create(ctx context.Context, body EscalationPathsV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV3CreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathsV3Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV3DestroyRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathsV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV3ShowRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathsV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV3UpdateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationPathsV3Update(ctx context.Context, id string, body EscalationPathsV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationPathsV3UpdateRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationsV3List(ctx context.Context, params *EscalationsV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationsV3ListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationsV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationsV3CreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationsV3Create(ctx context.Context, body EscalationsV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationsV3CreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationsV3CheckEscalationPermissionsWithBody(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationsV3CheckEscalationPermissionsRequestWithBody(c.Server, escalationId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationsV3CheckEscalationPermissions(ctx context.Context, escalationId string, body EscalationsV3CheckEscalationPermissionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationsV3CheckEscalationPermissionsRequest(c.Server, escalationId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationsV3ReassignEscalationWithBody(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationsV3ReassignEscalationRequestWithBody(c.Server, escalationId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationsV3ReassignEscalation(ctx context.Context, escalationId string, body EscalationsV3ReassignEscalationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationsV3ReassignEscalationRequest(c.Server, escalationId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationsV3RespondEscalationWithBody(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationsV3RespondEscalationRequestWithBody(c.Server, escalationId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationsV3RespondEscalation(ctx context.Context, escalationId string, body EscalationsV3RespondEscalationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationsV3RespondEscalationRequest(c.Server, escalationId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationsV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationsV3ShowRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EscalationsV3CancelEscalation(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newEscalationsV3CancelEscalationRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -47755,6 +50941,586 @@ func newAlertRulesV3UpdateRequestWithBody(server string, id string, contentType 
 	return req, nil
 }
 
+// NewCallRoutesV3ListRequest generates requests for CallRoutesV3List
+func newCallRoutesV3ListRequest(server string, params *CallRoutesV3ListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.After != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCallRoutesV3ListAllowedCallersRequest generates requests for CallRoutesV3ListAllowedCallers
+func newCallRoutesV3ListAllowedCallersRequest(server string, callRouteId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "call_route_id", callRouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes/%s/allowed_callers", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCallRoutesV3CreateAllowedCallerRequest calls the generic CallRoutesV3CreateAllowedCaller builder with application/json body
+func newCallRoutesV3CreateAllowedCallerRequest(server string, callRouteId string, body CallRoutesV3CreateAllowedCallerJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newCallRoutesV3CreateAllowedCallerRequestWithBody(server, callRouteId, "application/json", bodyReader)
+}
+
+// NewCallRoutesV3CreateAllowedCallerRequestWithBody generates requests for CallRoutesV3CreateAllowedCaller with any type of body
+func newCallRoutesV3CreateAllowedCallerRequestWithBody(server string, callRouteId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "call_route_id", callRouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes/%s/allowed_callers", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCallRoutesV3DestroyAllowedCallerRequest generates requests for CallRoutesV3DestroyAllowedCaller
+func newCallRoutesV3DestroyAllowedCallerRequest(server string, callRouteId string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "call_route_id", callRouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes/%s/allowed_callers/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCallRoutesV3ShowAllowedCallerRequest generates requests for CallRoutesV3ShowAllowedCaller
+func newCallRoutesV3ShowAllowedCallerRequest(server string, callRouteId string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "call_route_id", callRouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes/%s/allowed_callers/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCallRoutesV3UpdateAllowedCallerRequest calls the generic CallRoutesV3UpdateAllowedCaller builder with application/json body
+func newCallRoutesV3UpdateAllowedCallerRequest(server string, callRouteId string, id string, body CallRoutesV3UpdateAllowedCallerJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newCallRoutesV3UpdateAllowedCallerRequestWithBody(server, callRouteId, id, "application/json", bodyReader)
+}
+
+// NewCallRoutesV3UpdateAllowedCallerRequestWithBody generates requests for CallRoutesV3UpdateAllowedCaller with any type of body
+func newCallRoutesV3UpdateAllowedCallerRequestWithBody(server string, callRouteId string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "call_route_id", callRouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes/%s/allowed_callers/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCallRoutesV3ListOptionsRequest generates requests for CallRoutesV3ListOptions
+func newCallRoutesV3ListOptionsRequest(server string, callRouteId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "call_route_id", callRouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes/%s/options", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCallRoutesV3CreateOptionRequest calls the generic CallRoutesV3CreateOption builder with application/json body
+func newCallRoutesV3CreateOptionRequest(server string, callRouteId string, body CallRoutesV3CreateOptionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newCallRoutesV3CreateOptionRequestWithBody(server, callRouteId, "application/json", bodyReader)
+}
+
+// NewCallRoutesV3CreateOptionRequestWithBody generates requests for CallRoutesV3CreateOption with any type of body
+func newCallRoutesV3CreateOptionRequestWithBody(server string, callRouteId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "call_route_id", callRouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes/%s/options", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCallRoutesV3DestroyOptionRequest generates requests for CallRoutesV3DestroyOption
+func newCallRoutesV3DestroyOptionRequest(server string, callRouteId string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "call_route_id", callRouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes/%s/options/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCallRoutesV3ShowOptionRequest generates requests for CallRoutesV3ShowOption
+func newCallRoutesV3ShowOptionRequest(server string, callRouteId string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "call_route_id", callRouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes/%s/options/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCallRoutesV3UpdateOptionRequest calls the generic CallRoutesV3UpdateOption builder with application/json body
+func newCallRoutesV3UpdateOptionRequest(server string, callRouteId string, id string, body CallRoutesV3UpdateOptionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newCallRoutesV3UpdateOptionRequestWithBody(server, callRouteId, id, "application/json", bodyReader)
+}
+
+// NewCallRoutesV3UpdateOptionRequestWithBody generates requests for CallRoutesV3UpdateOption with any type of body
+func newCallRoutesV3UpdateOptionRequestWithBody(server string, callRouteId string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "call_route_id", callRouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes/%s/options/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCallRoutesV3ShowRequest generates requests for CallRoutesV3Show
+func newCallRoutesV3ShowRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCallRoutesV3UpdateRequest calls the generic CallRoutesV3Update builder with application/json body
+func newCallRoutesV3UpdateRequest(server string, id string, body CallRoutesV3UpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newCallRoutesV3UpdateRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewCallRoutesV3UpdateRequestWithBody generates requests for CallRoutesV3Update with any type of body
+func newCallRoutesV3UpdateRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/call_routes/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewCatalogV3ListEntriesRequest generates requests for CatalogV3ListEntries
 func newCatalogV3ListEntriesRequest(server string, params *CatalogV3ListEntriesParams) (*http.Request, error) {
 	var err error
@@ -48353,6 +52119,904 @@ func newCatalogV3UpdateTypeSchemaRequestWithBody(server string, id string, conte
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEscalationPathTemplatesV3ListRequest generates requests for EscalationPathTemplatesV3List
+func newEscalationPathTemplatesV3ListRequest(server string, params *EscalationPathTemplatesV3ListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_path_templates")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.After != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEscalationPathTemplatesV3CreateRequest calls the generic EscalationPathTemplatesV3Create builder with application/json body
+func newEscalationPathTemplatesV3CreateRequest(server string, body EscalationPathTemplatesV3CreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newEscalationPathTemplatesV3CreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewEscalationPathTemplatesV3CreateRequestWithBody generates requests for EscalationPathTemplatesV3Create with any type of body
+func newEscalationPathTemplatesV3CreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_path_templates")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEscalationPathTemplatesV3DestroyRequest generates requests for EscalationPathTemplatesV3Destroy
+func newEscalationPathTemplatesV3DestroyRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_path_templates/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEscalationPathTemplatesV3ShowRequest generates requests for EscalationPathTemplatesV3Show
+func newEscalationPathTemplatesV3ShowRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_path_templates/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEscalationPathTemplatesV3UpdateRequest calls the generic EscalationPathTemplatesV3Update builder with application/json body
+func newEscalationPathTemplatesV3UpdateRequest(server string, id string, body EscalationPathTemplatesV3UpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newEscalationPathTemplatesV3UpdateRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewEscalationPathTemplatesV3UpdateRequestWithBody generates requests for EscalationPathTemplatesV3Update with any type of body
+func newEscalationPathTemplatesV3UpdateRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_path_templates/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEscalationPathsV3ListRequest generates requests for EscalationPathsV3List
+func newEscalationPathsV3ListRequest(server string, params *EscalationPathsV3ListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_paths")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.After != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEscalationPathsV3CreateRequest calls the generic EscalationPathsV3Create builder with application/json body
+func newEscalationPathsV3CreateRequest(server string, body EscalationPathsV3CreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newEscalationPathsV3CreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewEscalationPathsV3CreateRequestWithBody generates requests for EscalationPathsV3Create with any type of body
+func newEscalationPathsV3CreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_paths")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEscalationPathsV3DestroyRequest generates requests for EscalationPathsV3Destroy
+func newEscalationPathsV3DestroyRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_paths/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEscalationPathsV3ShowRequest generates requests for EscalationPathsV3Show
+func newEscalationPathsV3ShowRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_paths/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEscalationPathsV3UpdateRequest calls the generic EscalationPathsV3Update builder with application/json body
+func newEscalationPathsV3UpdateRequest(server string, id string, body EscalationPathsV3UpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newEscalationPathsV3UpdateRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewEscalationPathsV3UpdateRequestWithBody generates requests for EscalationPathsV3Update with any type of body
+func newEscalationPathsV3UpdateRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_paths/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEscalationsV3ListRequest generates requests for EscalationsV3List
+func newEscalationsV3ListRequest(server string, params *EscalationsV3ListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.After != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.EscalationPath != nil {
+
+			if queryFrag, err := styleParamDeepObject(true, "escalation_path", *params.EscalationPath, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "object", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := styleParamDeepObject(true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "object", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Urgency != nil {
+
+			if queryFrag, err := styleParamDeepObject(true, "urgency", *params.Urgency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "object", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Alert != nil {
+
+			if queryFrag, err := styleParamDeepObject(true, "alert", *params.Alert, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "object", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Incident != nil {
+
+			if queryFrag, err := styleParamDeepObject(true, "incident", *params.Incident, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "object", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.CreatedAt != nil {
+
+			if queryFrag, err := styleParamDeepObject(true, "created_at", *params.CreatedAt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "object", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.UpdatedAt != nil {
+
+			if queryFrag, err := styleParamDeepObject(true, "updated_at", *params.UpdatedAt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "object", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := styleParamDeepObject(true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "object", Format: ""}); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEscalationsV3CreateRequest calls the generic EscalationsV3Create builder with application/json body
+func newEscalationsV3CreateRequest(server string, body EscalationsV3CreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newEscalationsV3CreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewEscalationsV3CreateRequestWithBody generates requests for EscalationsV3Create with any type of body
+func newEscalationsV3CreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEscalationsV3CheckEscalationPermissionsRequest calls the generic EscalationsV3CheckEscalationPermissions builder with application/json body
+func newEscalationsV3CheckEscalationPermissionsRequest(server string, escalationId string, body EscalationsV3CheckEscalationPermissionsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newEscalationsV3CheckEscalationPermissionsRequestWithBody(server, escalationId, "application/json", bodyReader)
+}
+
+// NewEscalationsV3CheckEscalationPermissionsRequestWithBody generates requests for EscalationsV3CheckEscalationPermissions with any type of body
+func newEscalationsV3CheckEscalationPermissionsRequestWithBody(server string, escalationId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "escalation_id", escalationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalations/%s/actions/check_permissions", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEscalationsV3ReassignEscalationRequest calls the generic EscalationsV3ReassignEscalation builder with application/json body
+func newEscalationsV3ReassignEscalationRequest(server string, escalationId string, body EscalationsV3ReassignEscalationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newEscalationsV3ReassignEscalationRequestWithBody(server, escalationId, "application/json", bodyReader)
+}
+
+// NewEscalationsV3ReassignEscalationRequestWithBody generates requests for EscalationsV3ReassignEscalation with any type of body
+func newEscalationsV3ReassignEscalationRequestWithBody(server string, escalationId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "escalation_id", escalationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalations/%s/actions/reassign", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEscalationsV3RespondEscalationRequest calls the generic EscalationsV3RespondEscalation builder with application/json body
+func newEscalationsV3RespondEscalationRequest(server string, escalationId string, body EscalationsV3RespondEscalationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newEscalationsV3RespondEscalationRequestWithBody(server, escalationId, "application/json", bodyReader)
+}
+
+// NewEscalationsV3RespondEscalationRequestWithBody generates requests for EscalationsV3RespondEscalation with any type of body
+func newEscalationsV3RespondEscalationRequestWithBody(server string, escalationId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "escalation_id", escalationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalations/%s/actions/respond", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEscalationsV3ShowRequest generates requests for EscalationsV3Show
+func newEscalationsV3ShowRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEscalationsV3CancelEscalationRequest generates requests for EscalationsV3CancelEscalation
+func newEscalationsV3CancelEscalationRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalations/%s/actions/cancel", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -50582,6 +55246,55 @@ type ClientWithResponsesInterface interface {
 
 	AlertRulesV3UpdateWithResponse(ctx context.Context, id string, body AlertRulesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AlertRulesV3UpdateResponse, error)
 
+	// CallRoutesV3ListWithResponse request
+	CallRoutesV3ListWithResponse(ctx context.Context, params *CallRoutesV3ListParams, reqEditors ...RequestEditorFn) (*CallRoutesV3ListResponse, error)
+
+	// CallRoutesV3ListAllowedCallersWithResponse request
+	CallRoutesV3ListAllowedCallersWithResponse(ctx context.Context, callRouteId string, reqEditors ...RequestEditorFn) (*CallRoutesV3ListAllowedCallersResponse, error)
+
+	// CallRoutesV3CreateAllowedCallerWithBodyWithResponse request with any body
+	CallRoutesV3CreateAllowedCallerWithBodyWithResponse(ctx context.Context, callRouteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV3CreateAllowedCallerResponse, error)
+
+	CallRoutesV3CreateAllowedCallerWithResponse(ctx context.Context, callRouteId string, body CallRoutesV3CreateAllowedCallerJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV3CreateAllowedCallerResponse, error)
+
+	// CallRoutesV3DestroyAllowedCallerWithResponse request
+	CallRoutesV3DestroyAllowedCallerWithResponse(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*CallRoutesV3DestroyAllowedCallerResponse, error)
+
+	// CallRoutesV3ShowAllowedCallerWithResponse request
+	CallRoutesV3ShowAllowedCallerWithResponse(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*CallRoutesV3ShowAllowedCallerResponse, error)
+
+	// CallRoutesV3UpdateAllowedCallerWithBodyWithResponse request with any body
+	CallRoutesV3UpdateAllowedCallerWithBodyWithResponse(ctx context.Context, callRouteId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV3UpdateAllowedCallerResponse, error)
+
+	CallRoutesV3UpdateAllowedCallerWithResponse(ctx context.Context, callRouteId string, id string, body CallRoutesV3UpdateAllowedCallerJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV3UpdateAllowedCallerResponse, error)
+
+	// CallRoutesV3ListOptionsWithResponse request
+	CallRoutesV3ListOptionsWithResponse(ctx context.Context, callRouteId string, reqEditors ...RequestEditorFn) (*CallRoutesV3ListOptionsResponse, error)
+
+	// CallRoutesV3CreateOptionWithBodyWithResponse request with any body
+	CallRoutesV3CreateOptionWithBodyWithResponse(ctx context.Context, callRouteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV3CreateOptionResponse, error)
+
+	CallRoutesV3CreateOptionWithResponse(ctx context.Context, callRouteId string, body CallRoutesV3CreateOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV3CreateOptionResponse, error)
+
+	// CallRoutesV3DestroyOptionWithResponse request
+	CallRoutesV3DestroyOptionWithResponse(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*CallRoutesV3DestroyOptionResponse, error)
+
+	// CallRoutesV3ShowOptionWithResponse request
+	CallRoutesV3ShowOptionWithResponse(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*CallRoutesV3ShowOptionResponse, error)
+
+	// CallRoutesV3UpdateOptionWithBodyWithResponse request with any body
+	CallRoutesV3UpdateOptionWithBodyWithResponse(ctx context.Context, callRouteId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV3UpdateOptionResponse, error)
+
+	CallRoutesV3UpdateOptionWithResponse(ctx context.Context, callRouteId string, id string, body CallRoutesV3UpdateOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV3UpdateOptionResponse, error)
+
+	// CallRoutesV3ShowWithResponse request
+	CallRoutesV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*CallRoutesV3ShowResponse, error)
+
+	// CallRoutesV3UpdateWithBodyWithResponse request with any body
+	CallRoutesV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV3UpdateResponse, error)
+
+	CallRoutesV3UpdateWithResponse(ctx context.Context, id string, body CallRoutesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV3UpdateResponse, error)
+
 	// CatalogV3ListEntriesWithResponse request
 	CatalogV3ListEntriesWithResponse(ctx context.Context, params *CatalogV3ListEntriesParams, reqEditors ...RequestEditorFn) (*CatalogV3ListEntriesResponse, error)
 
@@ -50637,6 +55350,73 @@ type ClientWithResponsesInterface interface {
 	CatalogV3UpdateTypeSchemaWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CatalogV3UpdateTypeSchemaResponse, error)
 
 	CatalogV3UpdateTypeSchemaWithResponse(ctx context.Context, id string, body CatalogV3UpdateTypeSchemaJSONRequestBody, reqEditors ...RequestEditorFn) (*CatalogV3UpdateTypeSchemaResponse, error)
+
+	// EscalationPathTemplatesV3ListWithResponse request
+	EscalationPathTemplatesV3ListWithResponse(ctx context.Context, params *EscalationPathTemplatesV3ListParams, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3ListResponse, error)
+
+	// EscalationPathTemplatesV3CreateWithBodyWithResponse request with any body
+	EscalationPathTemplatesV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3CreateResponse, error)
+
+	EscalationPathTemplatesV3CreateWithResponse(ctx context.Context, body EscalationPathTemplatesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3CreateResponse, error)
+
+	// EscalationPathTemplatesV3DestroyWithResponse request
+	EscalationPathTemplatesV3DestroyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3DestroyResponse, error)
+
+	// EscalationPathTemplatesV3ShowWithResponse request
+	EscalationPathTemplatesV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3ShowResponse, error)
+
+	// EscalationPathTemplatesV3UpdateWithBodyWithResponse request with any body
+	EscalationPathTemplatesV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3UpdateResponse, error)
+
+	EscalationPathTemplatesV3UpdateWithResponse(ctx context.Context, id string, body EscalationPathTemplatesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3UpdateResponse, error)
+
+	// EscalationPathsV3ListWithResponse request
+	EscalationPathsV3ListWithResponse(ctx context.Context, params *EscalationPathsV3ListParams, reqEditors ...RequestEditorFn) (*EscalationPathsV3ListResponse, error)
+
+	// EscalationPathsV3CreateWithBodyWithResponse request with any body
+	EscalationPathsV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathsV3CreateResponse, error)
+
+	EscalationPathsV3CreateWithResponse(ctx context.Context, body EscalationPathsV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathsV3CreateResponse, error)
+
+	// EscalationPathsV3DestroyWithResponse request
+	EscalationPathsV3DestroyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathsV3DestroyResponse, error)
+
+	// EscalationPathsV3ShowWithResponse request
+	EscalationPathsV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathsV3ShowResponse, error)
+
+	// EscalationPathsV3UpdateWithBodyWithResponse request with any body
+	EscalationPathsV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathsV3UpdateResponse, error)
+
+	EscalationPathsV3UpdateWithResponse(ctx context.Context, id string, body EscalationPathsV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathsV3UpdateResponse, error)
+
+	// EscalationsV3ListWithResponse request
+	EscalationsV3ListWithResponse(ctx context.Context, params *EscalationsV3ListParams, reqEditors ...RequestEditorFn) (*EscalationsV3ListResponse, error)
+
+	// EscalationsV3CreateWithBodyWithResponse request with any body
+	EscalationsV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV3CreateResponse, error)
+
+	EscalationsV3CreateWithResponse(ctx context.Context, body EscalationsV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV3CreateResponse, error)
+
+	// EscalationsV3CheckEscalationPermissionsWithBodyWithResponse request with any body
+	EscalationsV3CheckEscalationPermissionsWithBodyWithResponse(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV3CheckEscalationPermissionsResponse, error)
+
+	EscalationsV3CheckEscalationPermissionsWithResponse(ctx context.Context, escalationId string, body EscalationsV3CheckEscalationPermissionsJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV3CheckEscalationPermissionsResponse, error)
+
+	// EscalationsV3ReassignEscalationWithBodyWithResponse request with any body
+	EscalationsV3ReassignEscalationWithBodyWithResponse(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV3ReassignEscalationResponse, error)
+
+	EscalationsV3ReassignEscalationWithResponse(ctx context.Context, escalationId string, body EscalationsV3ReassignEscalationJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV3ReassignEscalationResponse, error)
+
+	// EscalationsV3RespondEscalationWithBodyWithResponse request with any body
+	EscalationsV3RespondEscalationWithBodyWithResponse(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV3RespondEscalationResponse, error)
+
+	EscalationsV3RespondEscalationWithResponse(ctx context.Context, escalationId string, body EscalationsV3RespondEscalationJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV3RespondEscalationResponse, error)
+
+	// EscalationsV3ShowWithResponse request
+	EscalationsV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationsV3ShowResponse, error)
+
+	// EscalationsV3CancelEscalationWithResponse request
+	EscalationsV3CancelEscalationWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationsV3CancelEscalationResponse, error)
 
 	// FollowUpsV3ListWithResponse request
 	FollowUpsV3ListWithResponse(ctx context.Context, params *FollowUpsV3ListParams, reqEditors ...RequestEditorFn) (*FollowUpsV3ListResponse, error)
@@ -62392,6 +67172,472 @@ func (r AlertRulesV3UpdateResponse) StatusCode() int {
 	return 0
 }
 
+type CallRoutesV3ListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *CallRoutesListResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3ListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3ListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CallRoutesV3ListAllowedCallersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *CallRoutesListAllowedCallersResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3ListAllowedCallersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3ListAllowedCallersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CallRoutesV3CreateAllowedCallerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *CallRoutesCreateAllowedCallerResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3CreateAllowedCallerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3CreateAllowedCallerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CallRoutesV3DestroyAllowedCallerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3DestroyAllowedCallerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3DestroyAllowedCallerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CallRoutesV3ShowAllowedCallerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *CallRoutesShowAllowedCallerResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3ShowAllowedCallerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3ShowAllowedCallerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CallRoutesV3UpdateAllowedCallerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *CallRoutesUpdateAllowedCallerResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3UpdateAllowedCallerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3UpdateAllowedCallerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CallRoutesV3ListOptionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *CallRoutesListOptionsResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3ListOptionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3ListOptionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CallRoutesV3CreateOptionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *CallRoutesCreateOptionResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3CreateOptionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3CreateOptionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CallRoutesV3DestroyOptionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3DestroyOptionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3DestroyOptionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CallRoutesV3ShowOptionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *CallRoutesShowOptionResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3ShowOptionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3ShowOptionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CallRoutesV3UpdateOptionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *CallRoutesUpdateOptionResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3UpdateOptionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3UpdateOptionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CallRoutesV3ShowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *CallRoutesShowResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3ShowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3ShowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CallRoutesV3UpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *CallRoutesUpdateResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoutesV3UpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoutesV3UpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type CatalogV3ListEntriesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -62886,6 +68132,614 @@ func (r CatalogV3UpdateTypeSchemaResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r CatalogV3UpdateTypeSchemaResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationPathTemplatesV3ListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EscalationPathTemplatesListResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathTemplatesV3ListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathTemplatesV3ListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationPathTemplatesV3CreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *EscalationPathTemplatesCreateResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathTemplatesV3CreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathTemplatesV3CreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationPathTemplatesV3DestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathTemplatesV3DestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathTemplatesV3DestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationPathTemplatesV3ShowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EscalationPathTemplatesShowResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathTemplatesV3ShowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathTemplatesV3ShowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationPathTemplatesV3UpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EscalationPathTemplatesUpdateResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathTemplatesV3UpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathTemplatesV3UpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationPathsV3ListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EscalationPathsListResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathsV3ListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathsV3ListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationPathsV3CreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *EscalationPathsCreateResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathsV3CreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathsV3CreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationPathsV3DestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathsV3DestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathsV3DestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationPathsV3ShowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EscalationPathsShowResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathsV3ShowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathsV3ShowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationPathsV3UpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EscalationPathsUpdateResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathsV3UpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathsV3UpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationsV3ListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EscalationsListResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationsV3ListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationsV3ListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationsV3CreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *EscalationsCreateResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationsV3CreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationsV3CreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationsV3CheckEscalationPermissionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EscalationsCheckEscalationPermissionsResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationsV3CheckEscalationPermissionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationsV3CheckEscalationPermissionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationsV3ReassignEscalationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *EscalationsReassignEscalationResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationsV3ReassignEscalationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationsV3ReassignEscalationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationsV3RespondEscalationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationsV3RespondEscalationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationsV3RespondEscalationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationsV3ShowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EscalationsShowResultV3
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationsV3ShowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationsV3ShowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EscalationsV3CancelEscalationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationsV3CancelEscalationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationsV3CancelEscalationResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -65059,6 +70913,9 @@ func (c *ClientWithResponses) AnnouncementTemplatesV2UpdateWithResponse(ctx cont
 }
 
 // CallRoutesV2ListWithResponse request returning *CallRoutesV2ListResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2ListWithResponse(ctx context.Context, params *CallRoutesV2ListParams, reqEditors ...RequestEditorFn) (*CallRoutesV2ListResponse, error) {
 	rsp, err := c.CallRoutesV2List(ctx, params, reqEditors...)
 	if err != nil {
@@ -65068,6 +70925,9 @@ func (c *ClientWithResponses) CallRoutesV2ListWithResponse(ctx context.Context, 
 }
 
 // CallRoutesV2ListAllowedCallersWithResponse request returning *CallRoutesV2ListAllowedCallersResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2ListAllowedCallersWithResponse(ctx context.Context, callRouteId string, reqEditors ...RequestEditorFn) (*CallRoutesV2ListAllowedCallersResponse, error) {
 	rsp, err := c.CallRoutesV2ListAllowedCallers(ctx, callRouteId, reqEditors...)
 	if err != nil {
@@ -65077,6 +70937,9 @@ func (c *ClientWithResponses) CallRoutesV2ListAllowedCallersWithResponse(ctx con
 }
 
 // CallRoutesV2CreateAllowedCallerWithBodyWithResponse request with arbitrary body returning *CallRoutesV2CreateAllowedCallerResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2CreateAllowedCallerWithBodyWithResponse(ctx context.Context, callRouteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV2CreateAllowedCallerResponse, error) {
 	rsp, err := c.CallRoutesV2CreateAllowedCallerWithBody(ctx, callRouteId, contentType, body, reqEditors...)
 	if err != nil {
@@ -65085,6 +70948,8 @@ func (c *ClientWithResponses) CallRoutesV2CreateAllowedCallerWithBodyWithRespons
 	return parseCallRoutesV2CreateAllowedCallerResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2CreateAllowedCallerWithResponse(ctx context.Context, callRouteId string, body CallRoutesV2CreateAllowedCallerJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV2CreateAllowedCallerResponse, error) {
 	rsp, err := c.CallRoutesV2CreateAllowedCaller(ctx, callRouteId, body, reqEditors...)
 	if err != nil {
@@ -65094,6 +70959,9 @@ func (c *ClientWithResponses) CallRoutesV2CreateAllowedCallerWithResponse(ctx co
 }
 
 // CallRoutesV2DestroyAllowedCallerWithResponse request returning *CallRoutesV2DestroyAllowedCallerResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2DestroyAllowedCallerWithResponse(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*CallRoutesV2DestroyAllowedCallerResponse, error) {
 	rsp, err := c.CallRoutesV2DestroyAllowedCaller(ctx, callRouteId, id, reqEditors...)
 	if err != nil {
@@ -65103,6 +70971,9 @@ func (c *ClientWithResponses) CallRoutesV2DestroyAllowedCallerWithResponse(ctx c
 }
 
 // CallRoutesV2ShowAllowedCallerWithResponse request returning *CallRoutesV2ShowAllowedCallerResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2ShowAllowedCallerWithResponse(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*CallRoutesV2ShowAllowedCallerResponse, error) {
 	rsp, err := c.CallRoutesV2ShowAllowedCaller(ctx, callRouteId, id, reqEditors...)
 	if err != nil {
@@ -65112,6 +70983,9 @@ func (c *ClientWithResponses) CallRoutesV2ShowAllowedCallerWithResponse(ctx cont
 }
 
 // CallRoutesV2UpdateAllowedCallerWithBodyWithResponse request with arbitrary body returning *CallRoutesV2UpdateAllowedCallerResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2UpdateAllowedCallerWithBodyWithResponse(ctx context.Context, callRouteId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV2UpdateAllowedCallerResponse, error) {
 	rsp, err := c.CallRoutesV2UpdateAllowedCallerWithBody(ctx, callRouteId, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -65120,6 +70994,8 @@ func (c *ClientWithResponses) CallRoutesV2UpdateAllowedCallerWithBodyWithRespons
 	return parseCallRoutesV2UpdateAllowedCallerResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2UpdateAllowedCallerWithResponse(ctx context.Context, callRouteId string, id string, body CallRoutesV2UpdateAllowedCallerJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV2UpdateAllowedCallerResponse, error) {
 	rsp, err := c.CallRoutesV2UpdateAllowedCaller(ctx, callRouteId, id, body, reqEditors...)
 	if err != nil {
@@ -65129,6 +71005,9 @@ func (c *ClientWithResponses) CallRoutesV2UpdateAllowedCallerWithResponse(ctx co
 }
 
 // CallRoutesV2ListOptionsWithResponse request returning *CallRoutesV2ListOptionsResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2ListOptionsWithResponse(ctx context.Context, callRouteId string, reqEditors ...RequestEditorFn) (*CallRoutesV2ListOptionsResponse, error) {
 	rsp, err := c.CallRoutesV2ListOptions(ctx, callRouteId, reqEditors...)
 	if err != nil {
@@ -65138,6 +71017,9 @@ func (c *ClientWithResponses) CallRoutesV2ListOptionsWithResponse(ctx context.Co
 }
 
 // CallRoutesV2CreateOptionWithBodyWithResponse request with arbitrary body returning *CallRoutesV2CreateOptionResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2CreateOptionWithBodyWithResponse(ctx context.Context, callRouteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV2CreateOptionResponse, error) {
 	rsp, err := c.CallRoutesV2CreateOptionWithBody(ctx, callRouteId, contentType, body, reqEditors...)
 	if err != nil {
@@ -65146,6 +71028,8 @@ func (c *ClientWithResponses) CallRoutesV2CreateOptionWithBodyWithResponse(ctx c
 	return parseCallRoutesV2CreateOptionResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2CreateOptionWithResponse(ctx context.Context, callRouteId string, body CallRoutesV2CreateOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV2CreateOptionResponse, error) {
 	rsp, err := c.CallRoutesV2CreateOption(ctx, callRouteId, body, reqEditors...)
 	if err != nil {
@@ -65155,6 +71039,9 @@ func (c *ClientWithResponses) CallRoutesV2CreateOptionWithResponse(ctx context.C
 }
 
 // CallRoutesV2DestroyOptionWithResponse request returning *CallRoutesV2DestroyOptionResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2DestroyOptionWithResponse(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*CallRoutesV2DestroyOptionResponse, error) {
 	rsp, err := c.CallRoutesV2DestroyOption(ctx, callRouteId, id, reqEditors...)
 	if err != nil {
@@ -65164,6 +71051,9 @@ func (c *ClientWithResponses) CallRoutesV2DestroyOptionWithResponse(ctx context.
 }
 
 // CallRoutesV2ShowOptionWithResponse request returning *CallRoutesV2ShowOptionResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2ShowOptionWithResponse(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*CallRoutesV2ShowOptionResponse, error) {
 	rsp, err := c.CallRoutesV2ShowOption(ctx, callRouteId, id, reqEditors...)
 	if err != nil {
@@ -65173,6 +71063,9 @@ func (c *ClientWithResponses) CallRoutesV2ShowOptionWithResponse(ctx context.Con
 }
 
 // CallRoutesV2UpdateOptionWithBodyWithResponse request with arbitrary body returning *CallRoutesV2UpdateOptionResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2UpdateOptionWithBodyWithResponse(ctx context.Context, callRouteId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV2UpdateOptionResponse, error) {
 	rsp, err := c.CallRoutesV2UpdateOptionWithBody(ctx, callRouteId, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -65181,6 +71074,8 @@ func (c *ClientWithResponses) CallRoutesV2UpdateOptionWithBodyWithResponse(ctx c
 	return parseCallRoutesV2UpdateOptionResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2UpdateOptionWithResponse(ctx context.Context, callRouteId string, id string, body CallRoutesV2UpdateOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV2UpdateOptionResponse, error) {
 	rsp, err := c.CallRoutesV2UpdateOption(ctx, callRouteId, id, body, reqEditors...)
 	if err != nil {
@@ -65190,6 +71085,9 @@ func (c *ClientWithResponses) CallRoutesV2UpdateOptionWithResponse(ctx context.C
 }
 
 // CallRoutesV2ShowWithResponse request returning *CallRoutesV2ShowResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*CallRoutesV2ShowResponse, error) {
 	rsp, err := c.CallRoutesV2Show(ctx, id, reqEditors...)
 	if err != nil {
@@ -65199,6 +71097,9 @@ func (c *ClientWithResponses) CallRoutesV2ShowWithResponse(ctx context.Context, 
 }
 
 // CallRoutesV2UpdateWithBodyWithResponse request with arbitrary body returning *CallRoutesV2UpdateResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV2UpdateResponse, error) {
 	rsp, err := c.CallRoutesV2UpdateWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -65207,6 +71108,8 @@ func (c *ClientWithResponses) CallRoutesV2UpdateWithBodyWithResponse(ctx context
 	return parseCallRoutesV2UpdateResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) CallRoutesV2UpdateWithResponse(ctx context.Context, id string, body CallRoutesV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV2UpdateResponse, error) {
 	rsp, err := c.CallRoutesV2Update(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -65489,6 +71392,9 @@ func (c *ClientWithResponses) CustomFieldsV2UpdateWithResponse(ctx context.Conte
 }
 
 // EscalationPathTemplatesV2ListWithResponse request returning *EscalationPathTemplatesV2ListResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathTemplatesV2ListWithResponse(ctx context.Context, params *EscalationPathTemplatesV2ListParams, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV2ListResponse, error) {
 	rsp, err := c.EscalationPathTemplatesV2List(ctx, params, reqEditors...)
 	if err != nil {
@@ -65498,6 +71404,9 @@ func (c *ClientWithResponses) EscalationPathTemplatesV2ListWithResponse(ctx cont
 }
 
 // EscalationPathTemplatesV2CreateWithBodyWithResponse request with arbitrary body returning *EscalationPathTemplatesV2CreateResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathTemplatesV2CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV2CreateResponse, error) {
 	rsp, err := c.EscalationPathTemplatesV2CreateWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -65506,6 +71415,8 @@ func (c *ClientWithResponses) EscalationPathTemplatesV2CreateWithBodyWithRespons
 	return parseEscalationPathTemplatesV2CreateResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathTemplatesV2CreateWithResponse(ctx context.Context, body EscalationPathTemplatesV2CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV2CreateResponse, error) {
 	rsp, err := c.EscalationPathTemplatesV2Create(ctx, body, reqEditors...)
 	if err != nil {
@@ -65515,6 +71426,9 @@ func (c *ClientWithResponses) EscalationPathTemplatesV2CreateWithResponse(ctx co
 }
 
 // EscalationPathTemplatesV2DestroyWithResponse request returning *EscalationPathTemplatesV2DestroyResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathTemplatesV2DestroyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV2DestroyResponse, error) {
 	rsp, err := c.EscalationPathTemplatesV2Destroy(ctx, id, reqEditors...)
 	if err != nil {
@@ -65524,6 +71438,9 @@ func (c *ClientWithResponses) EscalationPathTemplatesV2DestroyWithResponse(ctx c
 }
 
 // EscalationPathTemplatesV2ShowWithResponse request returning *EscalationPathTemplatesV2ShowResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathTemplatesV2ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV2ShowResponse, error) {
 	rsp, err := c.EscalationPathTemplatesV2Show(ctx, id, reqEditors...)
 	if err != nil {
@@ -65533,6 +71450,9 @@ func (c *ClientWithResponses) EscalationPathTemplatesV2ShowWithResponse(ctx cont
 }
 
 // EscalationPathTemplatesV2UpdateWithBodyWithResponse request with arbitrary body returning *EscalationPathTemplatesV2UpdateResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathTemplatesV2UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV2UpdateResponse, error) {
 	rsp, err := c.EscalationPathTemplatesV2UpdateWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -65541,6 +71461,8 @@ func (c *ClientWithResponses) EscalationPathTemplatesV2UpdateWithBodyWithRespons
 	return parseEscalationPathTemplatesV2UpdateResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathTemplatesV2UpdateWithResponse(ctx context.Context, id string, body EscalationPathTemplatesV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV2UpdateResponse, error) {
 	rsp, err := c.EscalationPathTemplatesV2Update(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -65550,6 +71472,9 @@ func (c *ClientWithResponses) EscalationPathTemplatesV2UpdateWithResponse(ctx co
 }
 
 // EscalationPathsV2ListWithResponse request returning *EscalationPathsV2ListResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathsV2ListWithResponse(ctx context.Context, params *EscalationPathsV2ListParams, reqEditors ...RequestEditorFn) (*EscalationPathsV2ListResponse, error) {
 	rsp, err := c.EscalationPathsV2List(ctx, params, reqEditors...)
 	if err != nil {
@@ -65559,6 +71484,9 @@ func (c *ClientWithResponses) EscalationPathsV2ListWithResponse(ctx context.Cont
 }
 
 // EscalationPathsV2CreateWithBodyWithResponse request with arbitrary body returning *EscalationPathsV2CreateResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathsV2CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathsV2CreateResponse, error) {
 	rsp, err := c.EscalationPathsV2CreateWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -65567,6 +71495,8 @@ func (c *ClientWithResponses) EscalationPathsV2CreateWithBodyWithResponse(ctx co
 	return parseEscalationPathsV2CreateResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathsV2CreateWithResponse(ctx context.Context, body EscalationPathsV2CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathsV2CreateResponse, error) {
 	rsp, err := c.EscalationPathsV2Create(ctx, body, reqEditors...)
 	if err != nil {
@@ -65576,6 +71506,9 @@ func (c *ClientWithResponses) EscalationPathsV2CreateWithResponse(ctx context.Co
 }
 
 // EscalationPathsV2DestroyWithResponse request returning *EscalationPathsV2DestroyResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathsV2DestroyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathsV2DestroyResponse, error) {
 	rsp, err := c.EscalationPathsV2Destroy(ctx, id, reqEditors...)
 	if err != nil {
@@ -65585,6 +71518,9 @@ func (c *ClientWithResponses) EscalationPathsV2DestroyWithResponse(ctx context.C
 }
 
 // EscalationPathsV2ShowWithResponse request returning *EscalationPathsV2ShowResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathsV2ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathsV2ShowResponse, error) {
 	rsp, err := c.EscalationPathsV2Show(ctx, id, reqEditors...)
 	if err != nil {
@@ -65594,6 +71530,9 @@ func (c *ClientWithResponses) EscalationPathsV2ShowWithResponse(ctx context.Cont
 }
 
 // EscalationPathsV2UpdateWithBodyWithResponse request with arbitrary body returning *EscalationPathsV2UpdateResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathsV2UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathsV2UpdateResponse, error) {
 	rsp, err := c.EscalationPathsV2UpdateWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -65602,6 +71541,8 @@ func (c *ClientWithResponses) EscalationPathsV2UpdateWithBodyWithResponse(ctx co
 	return parseEscalationPathsV2UpdateResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationPathsV2UpdateWithResponse(ctx context.Context, id string, body EscalationPathsV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathsV2UpdateResponse, error) {
 	rsp, err := c.EscalationPathsV2Update(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -65611,6 +71552,9 @@ func (c *ClientWithResponses) EscalationPathsV2UpdateWithResponse(ctx context.Co
 }
 
 // EscalationsV2ListWithResponse request returning *EscalationsV2ListResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationsV2ListWithResponse(ctx context.Context, params *EscalationsV2ListParams, reqEditors ...RequestEditorFn) (*EscalationsV2ListResponse, error) {
 	rsp, err := c.EscalationsV2List(ctx, params, reqEditors...)
 	if err != nil {
@@ -65620,6 +71564,9 @@ func (c *ClientWithResponses) EscalationsV2ListWithResponse(ctx context.Context,
 }
 
 // EscalationsV2CreateWithBodyWithResponse request with arbitrary body returning *EscalationsV2CreateResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationsV2CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV2CreateResponse, error) {
 	rsp, err := c.EscalationsV2CreateWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -65628,6 +71575,8 @@ func (c *ClientWithResponses) EscalationsV2CreateWithBodyWithResponse(ctx contex
 	return parseEscalationsV2CreateResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationsV2CreateWithResponse(ctx context.Context, body EscalationsV2CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV2CreateResponse, error) {
 	rsp, err := c.EscalationsV2Create(ctx, body, reqEditors...)
 	if err != nil {
@@ -65637,6 +71586,9 @@ func (c *ClientWithResponses) EscalationsV2CreateWithResponse(ctx context.Contex
 }
 
 // EscalationsV2CheckEscalationPermissionsWithBodyWithResponse request with arbitrary body returning *EscalationsV2CheckEscalationPermissionsResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationsV2CheckEscalationPermissionsWithBodyWithResponse(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV2CheckEscalationPermissionsResponse, error) {
 	rsp, err := c.EscalationsV2CheckEscalationPermissionsWithBody(ctx, escalationId, contentType, body, reqEditors...)
 	if err != nil {
@@ -65645,6 +71597,8 @@ func (c *ClientWithResponses) EscalationsV2CheckEscalationPermissionsWithBodyWit
 	return parseEscalationsV2CheckEscalationPermissionsResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationsV2CheckEscalationPermissionsWithResponse(ctx context.Context, escalationId string, body EscalationsV2CheckEscalationPermissionsJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV2CheckEscalationPermissionsResponse, error) {
 	rsp, err := c.EscalationsV2CheckEscalationPermissions(ctx, escalationId, body, reqEditors...)
 	if err != nil {
@@ -65654,6 +71608,9 @@ func (c *ClientWithResponses) EscalationsV2CheckEscalationPermissionsWithRespons
 }
 
 // EscalationsV2ReassignEscalationWithBodyWithResponse request with arbitrary body returning *EscalationsV2ReassignEscalationResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationsV2ReassignEscalationWithBodyWithResponse(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV2ReassignEscalationResponse, error) {
 	rsp, err := c.EscalationsV2ReassignEscalationWithBody(ctx, escalationId, contentType, body, reqEditors...)
 	if err != nil {
@@ -65662,6 +71619,8 @@ func (c *ClientWithResponses) EscalationsV2ReassignEscalationWithBodyWithRespons
 	return parseEscalationsV2ReassignEscalationResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationsV2ReassignEscalationWithResponse(ctx context.Context, escalationId string, body EscalationsV2ReassignEscalationJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV2ReassignEscalationResponse, error) {
 	rsp, err := c.EscalationsV2ReassignEscalation(ctx, escalationId, body, reqEditors...)
 	if err != nil {
@@ -65671,6 +71630,9 @@ func (c *ClientWithResponses) EscalationsV2ReassignEscalationWithResponse(ctx co
 }
 
 // EscalationsV2RespondEscalationWithBodyWithResponse request with arbitrary body returning *EscalationsV2RespondEscalationResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationsV2RespondEscalationWithBodyWithResponse(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV2RespondEscalationResponse, error) {
 	rsp, err := c.EscalationsV2RespondEscalationWithBody(ctx, escalationId, contentType, body, reqEditors...)
 	if err != nil {
@@ -65679,6 +71641,8 @@ func (c *ClientWithResponses) EscalationsV2RespondEscalationWithBodyWithResponse
 	return parseEscalationsV2RespondEscalationResponse(rsp)
 }
 
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationsV2RespondEscalationWithResponse(ctx context.Context, escalationId string, body EscalationsV2RespondEscalationJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV2RespondEscalationResponse, error) {
 	rsp, err := c.EscalationsV2RespondEscalation(ctx, escalationId, body, reqEditors...)
 	if err != nil {
@@ -65688,6 +71652,9 @@ func (c *ClientWithResponses) EscalationsV2RespondEscalationWithResponse(ctx con
 }
 
 // EscalationsV2ShowWithResponse request returning *EscalationsV2ShowResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationsV2ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationsV2ShowResponse, error) {
 	rsp, err := c.EscalationsV2Show(ctx, id, reqEditors...)
 	if err != nil {
@@ -65697,6 +71664,9 @@ func (c *ClientWithResponses) EscalationsV2ShowWithResponse(ctx context.Context,
 }
 
 // EscalationsV2CancelEscalationWithResponse request returning *EscalationsV2CancelEscalationResponse
+//
+// Deprecated: this endpoint is deprecated in the incident.io API. See
+// https://api-docs.incident.io/ for the recommended replacement.
 func (c *ClientWithResponses) EscalationsV2CancelEscalationWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationsV2CancelEscalationResponse, error) {
 	rsp, err := c.EscalationsV2CancelEscalation(ctx, id, reqEditors...)
 	if err != nil {
@@ -67699,6 +73669,163 @@ func (c *ClientWithResponses) AlertRulesV3UpdateWithResponse(ctx context.Context
 	return parseAlertRulesV3UpdateResponse(rsp)
 }
 
+// CallRoutesV3ListWithResponse request returning *CallRoutesV3ListResponse
+func (c *ClientWithResponses) CallRoutesV3ListWithResponse(ctx context.Context, params *CallRoutesV3ListParams, reqEditors ...RequestEditorFn) (*CallRoutesV3ListResponse, error) {
+	rsp, err := c.CallRoutesV3List(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3ListResponse(rsp)
+}
+
+// CallRoutesV3ListAllowedCallersWithResponse request returning *CallRoutesV3ListAllowedCallersResponse
+func (c *ClientWithResponses) CallRoutesV3ListAllowedCallersWithResponse(ctx context.Context, callRouteId string, reqEditors ...RequestEditorFn) (*CallRoutesV3ListAllowedCallersResponse, error) {
+	rsp, err := c.CallRoutesV3ListAllowedCallers(ctx, callRouteId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3ListAllowedCallersResponse(rsp)
+}
+
+// CallRoutesV3CreateAllowedCallerWithBodyWithResponse request with arbitrary body returning *CallRoutesV3CreateAllowedCallerResponse
+func (c *ClientWithResponses) CallRoutesV3CreateAllowedCallerWithBodyWithResponse(ctx context.Context, callRouteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV3CreateAllowedCallerResponse, error) {
+	rsp, err := c.CallRoutesV3CreateAllowedCallerWithBody(ctx, callRouteId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3CreateAllowedCallerResponse(rsp)
+}
+
+func (c *ClientWithResponses) CallRoutesV3CreateAllowedCallerWithResponse(ctx context.Context, callRouteId string, body CallRoutesV3CreateAllowedCallerJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV3CreateAllowedCallerResponse, error) {
+	rsp, err := c.CallRoutesV3CreateAllowedCaller(ctx, callRouteId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3CreateAllowedCallerResponse(rsp)
+}
+
+// CallRoutesV3DestroyAllowedCallerWithResponse request returning *CallRoutesV3DestroyAllowedCallerResponse
+func (c *ClientWithResponses) CallRoutesV3DestroyAllowedCallerWithResponse(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*CallRoutesV3DestroyAllowedCallerResponse, error) {
+	rsp, err := c.CallRoutesV3DestroyAllowedCaller(ctx, callRouteId, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3DestroyAllowedCallerResponse(rsp)
+}
+
+// CallRoutesV3ShowAllowedCallerWithResponse request returning *CallRoutesV3ShowAllowedCallerResponse
+func (c *ClientWithResponses) CallRoutesV3ShowAllowedCallerWithResponse(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*CallRoutesV3ShowAllowedCallerResponse, error) {
+	rsp, err := c.CallRoutesV3ShowAllowedCaller(ctx, callRouteId, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3ShowAllowedCallerResponse(rsp)
+}
+
+// CallRoutesV3UpdateAllowedCallerWithBodyWithResponse request with arbitrary body returning *CallRoutesV3UpdateAllowedCallerResponse
+func (c *ClientWithResponses) CallRoutesV3UpdateAllowedCallerWithBodyWithResponse(ctx context.Context, callRouteId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV3UpdateAllowedCallerResponse, error) {
+	rsp, err := c.CallRoutesV3UpdateAllowedCallerWithBody(ctx, callRouteId, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3UpdateAllowedCallerResponse(rsp)
+}
+
+func (c *ClientWithResponses) CallRoutesV3UpdateAllowedCallerWithResponse(ctx context.Context, callRouteId string, id string, body CallRoutesV3UpdateAllowedCallerJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV3UpdateAllowedCallerResponse, error) {
+	rsp, err := c.CallRoutesV3UpdateAllowedCaller(ctx, callRouteId, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3UpdateAllowedCallerResponse(rsp)
+}
+
+// CallRoutesV3ListOptionsWithResponse request returning *CallRoutesV3ListOptionsResponse
+func (c *ClientWithResponses) CallRoutesV3ListOptionsWithResponse(ctx context.Context, callRouteId string, reqEditors ...RequestEditorFn) (*CallRoutesV3ListOptionsResponse, error) {
+	rsp, err := c.CallRoutesV3ListOptions(ctx, callRouteId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3ListOptionsResponse(rsp)
+}
+
+// CallRoutesV3CreateOptionWithBodyWithResponse request with arbitrary body returning *CallRoutesV3CreateOptionResponse
+func (c *ClientWithResponses) CallRoutesV3CreateOptionWithBodyWithResponse(ctx context.Context, callRouteId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV3CreateOptionResponse, error) {
+	rsp, err := c.CallRoutesV3CreateOptionWithBody(ctx, callRouteId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3CreateOptionResponse(rsp)
+}
+
+func (c *ClientWithResponses) CallRoutesV3CreateOptionWithResponse(ctx context.Context, callRouteId string, body CallRoutesV3CreateOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV3CreateOptionResponse, error) {
+	rsp, err := c.CallRoutesV3CreateOption(ctx, callRouteId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3CreateOptionResponse(rsp)
+}
+
+// CallRoutesV3DestroyOptionWithResponse request returning *CallRoutesV3DestroyOptionResponse
+func (c *ClientWithResponses) CallRoutesV3DestroyOptionWithResponse(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*CallRoutesV3DestroyOptionResponse, error) {
+	rsp, err := c.CallRoutesV3DestroyOption(ctx, callRouteId, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3DestroyOptionResponse(rsp)
+}
+
+// CallRoutesV3ShowOptionWithResponse request returning *CallRoutesV3ShowOptionResponse
+func (c *ClientWithResponses) CallRoutesV3ShowOptionWithResponse(ctx context.Context, callRouteId string, id string, reqEditors ...RequestEditorFn) (*CallRoutesV3ShowOptionResponse, error) {
+	rsp, err := c.CallRoutesV3ShowOption(ctx, callRouteId, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3ShowOptionResponse(rsp)
+}
+
+// CallRoutesV3UpdateOptionWithBodyWithResponse request with arbitrary body returning *CallRoutesV3UpdateOptionResponse
+func (c *ClientWithResponses) CallRoutesV3UpdateOptionWithBodyWithResponse(ctx context.Context, callRouteId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV3UpdateOptionResponse, error) {
+	rsp, err := c.CallRoutesV3UpdateOptionWithBody(ctx, callRouteId, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3UpdateOptionResponse(rsp)
+}
+
+func (c *ClientWithResponses) CallRoutesV3UpdateOptionWithResponse(ctx context.Context, callRouteId string, id string, body CallRoutesV3UpdateOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV3UpdateOptionResponse, error) {
+	rsp, err := c.CallRoutesV3UpdateOption(ctx, callRouteId, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3UpdateOptionResponse(rsp)
+}
+
+// CallRoutesV3ShowWithResponse request returning *CallRoutesV3ShowResponse
+func (c *ClientWithResponses) CallRoutesV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*CallRoutesV3ShowResponse, error) {
+	rsp, err := c.CallRoutesV3Show(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3ShowResponse(rsp)
+}
+
+// CallRoutesV3UpdateWithBodyWithResponse request with arbitrary body returning *CallRoutesV3UpdateResponse
+func (c *ClientWithResponses) CallRoutesV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoutesV3UpdateResponse, error) {
+	rsp, err := c.CallRoutesV3UpdateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3UpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) CallRoutesV3UpdateWithResponse(ctx context.Context, id string, body CallRoutesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoutesV3UpdateResponse, error) {
+	rsp, err := c.CallRoutesV3Update(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCallRoutesV3UpdateResponse(rsp)
+}
+
 // CatalogV3ListEntriesWithResponse request returning *CatalogV3ListEntriesResponse
 func (c *ClientWithResponses) CatalogV3ListEntriesWithResponse(ctx context.Context, params *CatalogV3ListEntriesParams, reqEditors ...RequestEditorFn) (*CatalogV3ListEntriesResponse, error) {
 	rsp, err := c.CatalogV3ListEntries(ctx, params, reqEditors...)
@@ -67879,6 +74006,223 @@ func (c *ClientWithResponses) CatalogV3UpdateTypeSchemaWithResponse(ctx context.
 		return nil, err
 	}
 	return parseCatalogV3UpdateTypeSchemaResponse(rsp)
+}
+
+// EscalationPathTemplatesV3ListWithResponse request returning *EscalationPathTemplatesV3ListResponse
+func (c *ClientWithResponses) EscalationPathTemplatesV3ListWithResponse(ctx context.Context, params *EscalationPathTemplatesV3ListParams, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3ListResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3List(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathTemplatesV3ListResponse(rsp)
+}
+
+// EscalationPathTemplatesV3CreateWithBodyWithResponse request with arbitrary body returning *EscalationPathTemplatesV3CreateResponse
+func (c *ClientWithResponses) EscalationPathTemplatesV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3CreateResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3CreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathTemplatesV3CreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) EscalationPathTemplatesV3CreateWithResponse(ctx context.Context, body EscalationPathTemplatesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3CreateResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3Create(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathTemplatesV3CreateResponse(rsp)
+}
+
+// EscalationPathTemplatesV3DestroyWithResponse request returning *EscalationPathTemplatesV3DestroyResponse
+func (c *ClientWithResponses) EscalationPathTemplatesV3DestroyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3DestroyResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3Destroy(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathTemplatesV3DestroyResponse(rsp)
+}
+
+// EscalationPathTemplatesV3ShowWithResponse request returning *EscalationPathTemplatesV3ShowResponse
+func (c *ClientWithResponses) EscalationPathTemplatesV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3ShowResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3Show(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathTemplatesV3ShowResponse(rsp)
+}
+
+// EscalationPathTemplatesV3UpdateWithBodyWithResponse request with arbitrary body returning *EscalationPathTemplatesV3UpdateResponse
+func (c *ClientWithResponses) EscalationPathTemplatesV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3UpdateResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3UpdateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathTemplatesV3UpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) EscalationPathTemplatesV3UpdateWithResponse(ctx context.Context, id string, body EscalationPathTemplatesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3UpdateResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3Update(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathTemplatesV3UpdateResponse(rsp)
+}
+
+// EscalationPathsV3ListWithResponse request returning *EscalationPathsV3ListResponse
+func (c *ClientWithResponses) EscalationPathsV3ListWithResponse(ctx context.Context, params *EscalationPathsV3ListParams, reqEditors ...RequestEditorFn) (*EscalationPathsV3ListResponse, error) {
+	rsp, err := c.EscalationPathsV3List(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathsV3ListResponse(rsp)
+}
+
+// EscalationPathsV3CreateWithBodyWithResponse request with arbitrary body returning *EscalationPathsV3CreateResponse
+func (c *ClientWithResponses) EscalationPathsV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathsV3CreateResponse, error) {
+	rsp, err := c.EscalationPathsV3CreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathsV3CreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) EscalationPathsV3CreateWithResponse(ctx context.Context, body EscalationPathsV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathsV3CreateResponse, error) {
+	rsp, err := c.EscalationPathsV3Create(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathsV3CreateResponse(rsp)
+}
+
+// EscalationPathsV3DestroyWithResponse request returning *EscalationPathsV3DestroyResponse
+func (c *ClientWithResponses) EscalationPathsV3DestroyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathsV3DestroyResponse, error) {
+	rsp, err := c.EscalationPathsV3Destroy(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathsV3DestroyResponse(rsp)
+}
+
+// EscalationPathsV3ShowWithResponse request returning *EscalationPathsV3ShowResponse
+func (c *ClientWithResponses) EscalationPathsV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathsV3ShowResponse, error) {
+	rsp, err := c.EscalationPathsV3Show(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathsV3ShowResponse(rsp)
+}
+
+// EscalationPathsV3UpdateWithBodyWithResponse request with arbitrary body returning *EscalationPathsV3UpdateResponse
+func (c *ClientWithResponses) EscalationPathsV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathsV3UpdateResponse, error) {
+	rsp, err := c.EscalationPathsV3UpdateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathsV3UpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) EscalationPathsV3UpdateWithResponse(ctx context.Context, id string, body EscalationPathsV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathsV3UpdateResponse, error) {
+	rsp, err := c.EscalationPathsV3Update(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationPathsV3UpdateResponse(rsp)
+}
+
+// EscalationsV3ListWithResponse request returning *EscalationsV3ListResponse
+func (c *ClientWithResponses) EscalationsV3ListWithResponse(ctx context.Context, params *EscalationsV3ListParams, reqEditors ...RequestEditorFn) (*EscalationsV3ListResponse, error) {
+	rsp, err := c.EscalationsV3List(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationsV3ListResponse(rsp)
+}
+
+// EscalationsV3CreateWithBodyWithResponse request with arbitrary body returning *EscalationsV3CreateResponse
+func (c *ClientWithResponses) EscalationsV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV3CreateResponse, error) {
+	rsp, err := c.EscalationsV3CreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationsV3CreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) EscalationsV3CreateWithResponse(ctx context.Context, body EscalationsV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV3CreateResponse, error) {
+	rsp, err := c.EscalationsV3Create(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationsV3CreateResponse(rsp)
+}
+
+// EscalationsV3CheckEscalationPermissionsWithBodyWithResponse request with arbitrary body returning *EscalationsV3CheckEscalationPermissionsResponse
+func (c *ClientWithResponses) EscalationsV3CheckEscalationPermissionsWithBodyWithResponse(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV3CheckEscalationPermissionsResponse, error) {
+	rsp, err := c.EscalationsV3CheckEscalationPermissionsWithBody(ctx, escalationId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationsV3CheckEscalationPermissionsResponse(rsp)
+}
+
+func (c *ClientWithResponses) EscalationsV3CheckEscalationPermissionsWithResponse(ctx context.Context, escalationId string, body EscalationsV3CheckEscalationPermissionsJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV3CheckEscalationPermissionsResponse, error) {
+	rsp, err := c.EscalationsV3CheckEscalationPermissions(ctx, escalationId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationsV3CheckEscalationPermissionsResponse(rsp)
+}
+
+// EscalationsV3ReassignEscalationWithBodyWithResponse request with arbitrary body returning *EscalationsV3ReassignEscalationResponse
+func (c *ClientWithResponses) EscalationsV3ReassignEscalationWithBodyWithResponse(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV3ReassignEscalationResponse, error) {
+	rsp, err := c.EscalationsV3ReassignEscalationWithBody(ctx, escalationId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationsV3ReassignEscalationResponse(rsp)
+}
+
+func (c *ClientWithResponses) EscalationsV3ReassignEscalationWithResponse(ctx context.Context, escalationId string, body EscalationsV3ReassignEscalationJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV3ReassignEscalationResponse, error) {
+	rsp, err := c.EscalationsV3ReassignEscalation(ctx, escalationId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationsV3ReassignEscalationResponse(rsp)
+}
+
+// EscalationsV3RespondEscalationWithBodyWithResponse request with arbitrary body returning *EscalationsV3RespondEscalationResponse
+func (c *ClientWithResponses) EscalationsV3RespondEscalationWithBodyWithResponse(ctx context.Context, escalationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationsV3RespondEscalationResponse, error) {
+	rsp, err := c.EscalationsV3RespondEscalationWithBody(ctx, escalationId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationsV3RespondEscalationResponse(rsp)
+}
+
+func (c *ClientWithResponses) EscalationsV3RespondEscalationWithResponse(ctx context.Context, escalationId string, body EscalationsV3RespondEscalationJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationsV3RespondEscalationResponse, error) {
+	rsp, err := c.EscalationsV3RespondEscalation(ctx, escalationId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationsV3RespondEscalationResponse(rsp)
+}
+
+// EscalationsV3ShowWithResponse request returning *EscalationsV3ShowResponse
+func (c *ClientWithResponses) EscalationsV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationsV3ShowResponse, error) {
+	rsp, err := c.EscalationsV3Show(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationsV3ShowResponse(rsp)
+}
+
+// EscalationsV3CancelEscalationWithResponse request returning *EscalationsV3CancelEscalationResponse
+func (c *ClientWithResponses) EscalationsV3CancelEscalationWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationsV3CancelEscalationResponse, error) {
+	rsp, err := c.EscalationsV3CancelEscalation(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseEscalationsV3CancelEscalationResponse(rsp)
 }
 
 // FollowUpsV3ListWithResponse request returning *FollowUpsV3ListResponse
@@ -108148,6 +114492,1604 @@ func parseAlertRulesV3UpdateResponse(rsp *http.Response) (*AlertRulesV3UpdateRes
 	return response, nil
 }
 
+// ParseCallRoutesV3ListResponse parses an HTTP response from a CallRoutesV3ListWithResponse call
+func parseCallRoutesV3ListResponse(rsp *http.Response) (*CallRoutesV3ListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3ListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallRoutesListResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoutesV3ListAllowedCallersResponse parses an HTTP response from a CallRoutesV3ListAllowedCallersWithResponse call
+func parseCallRoutesV3ListAllowedCallersResponse(rsp *http.Response) (*CallRoutesV3ListAllowedCallersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3ListAllowedCallersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallRoutesListAllowedCallersResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoutesV3CreateAllowedCallerResponse parses an HTTP response from a CallRoutesV3CreateAllowedCallerWithResponse call
+func parseCallRoutesV3CreateAllowedCallerResponse(rsp *http.Response) (*CallRoutesV3CreateAllowedCallerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3CreateAllowedCallerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CallRoutesCreateAllowedCallerResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoutesV3DestroyAllowedCallerResponse parses an HTTP response from a CallRoutesV3DestroyAllowedCallerWithResponse call
+func parseCallRoutesV3DestroyAllowedCallerResponse(rsp *http.Response) (*CallRoutesV3DestroyAllowedCallerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3DestroyAllowedCallerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoutesV3ShowAllowedCallerResponse parses an HTTP response from a CallRoutesV3ShowAllowedCallerWithResponse call
+func parseCallRoutesV3ShowAllowedCallerResponse(rsp *http.Response) (*CallRoutesV3ShowAllowedCallerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3ShowAllowedCallerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallRoutesShowAllowedCallerResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoutesV3UpdateAllowedCallerResponse parses an HTTP response from a CallRoutesV3UpdateAllowedCallerWithResponse call
+func parseCallRoutesV3UpdateAllowedCallerResponse(rsp *http.Response) (*CallRoutesV3UpdateAllowedCallerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3UpdateAllowedCallerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallRoutesUpdateAllowedCallerResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoutesV3ListOptionsResponse parses an HTTP response from a CallRoutesV3ListOptionsWithResponse call
+func parseCallRoutesV3ListOptionsResponse(rsp *http.Response) (*CallRoutesV3ListOptionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3ListOptionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallRoutesListOptionsResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoutesV3CreateOptionResponse parses an HTTP response from a CallRoutesV3CreateOptionWithResponse call
+func parseCallRoutesV3CreateOptionResponse(rsp *http.Response) (*CallRoutesV3CreateOptionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3CreateOptionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CallRoutesCreateOptionResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoutesV3DestroyOptionResponse parses an HTTP response from a CallRoutesV3DestroyOptionWithResponse call
+func parseCallRoutesV3DestroyOptionResponse(rsp *http.Response) (*CallRoutesV3DestroyOptionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3DestroyOptionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoutesV3ShowOptionResponse parses an HTTP response from a CallRoutesV3ShowOptionWithResponse call
+func parseCallRoutesV3ShowOptionResponse(rsp *http.Response) (*CallRoutesV3ShowOptionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3ShowOptionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallRoutesShowOptionResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoutesV3UpdateOptionResponse parses an HTTP response from a CallRoutesV3UpdateOptionWithResponse call
+func parseCallRoutesV3UpdateOptionResponse(rsp *http.Response) (*CallRoutesV3UpdateOptionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3UpdateOptionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallRoutesUpdateOptionResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoutesV3ShowResponse parses an HTTP response from a CallRoutesV3ShowWithResponse call
+func parseCallRoutesV3ShowResponse(rsp *http.Response) (*CallRoutesV3ShowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3ShowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallRoutesShowResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoutesV3UpdateResponse parses an HTTP response from a CallRoutesV3UpdateWithResponse call
+func parseCallRoutesV3UpdateResponse(rsp *http.Response) (*CallRoutesV3UpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoutesV3UpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallRoutesUpdateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCatalogV3ListEntriesResponse parses an HTTP response from a CatalogV3ListEntriesWithResponse call
 func parseCatalogV3ListEntriesResponse(rsp *http.Response) (*CatalogV3ListEntriesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -109753,6 +117695,2086 @@ func parseCatalogV3UpdateTypeSchemaResponse(rsp *http.Response) (*CatalogV3Updat
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathTemplatesV3ListResponse parses an HTTP response from a EscalationPathTemplatesV3ListWithResponse call
+func parseEscalationPathTemplatesV3ListResponse(rsp *http.Response) (*EscalationPathTemplatesV3ListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathTemplatesV3ListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationPathTemplatesListResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathTemplatesV3CreateResponse parses an HTTP response from a EscalationPathTemplatesV3CreateWithResponse call
+func parseEscalationPathTemplatesV3CreateResponse(rsp *http.Response) (*EscalationPathTemplatesV3CreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathTemplatesV3CreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest EscalationPathTemplatesCreateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathTemplatesV3DestroyResponse parses an HTTP response from a EscalationPathTemplatesV3DestroyWithResponse call
+func parseEscalationPathTemplatesV3DestroyResponse(rsp *http.Response) (*EscalationPathTemplatesV3DestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathTemplatesV3DestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathTemplatesV3ShowResponse parses an HTTP response from a EscalationPathTemplatesV3ShowWithResponse call
+func parseEscalationPathTemplatesV3ShowResponse(rsp *http.Response) (*EscalationPathTemplatesV3ShowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathTemplatesV3ShowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationPathTemplatesShowResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathTemplatesV3UpdateResponse parses an HTTP response from a EscalationPathTemplatesV3UpdateWithResponse call
+func parseEscalationPathTemplatesV3UpdateResponse(rsp *http.Response) (*EscalationPathTemplatesV3UpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathTemplatesV3UpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationPathTemplatesUpdateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathsV3ListResponse parses an HTTP response from a EscalationPathsV3ListWithResponse call
+func parseEscalationPathsV3ListResponse(rsp *http.Response) (*EscalationPathsV3ListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathsV3ListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationPathsListResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathsV3CreateResponse parses an HTTP response from a EscalationPathsV3CreateWithResponse call
+func parseEscalationPathsV3CreateResponse(rsp *http.Response) (*EscalationPathsV3CreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathsV3CreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest EscalationPathsCreateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathsV3DestroyResponse parses an HTTP response from a EscalationPathsV3DestroyWithResponse call
+func parseEscalationPathsV3DestroyResponse(rsp *http.Response) (*EscalationPathsV3DestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathsV3DestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathsV3ShowResponse parses an HTTP response from a EscalationPathsV3ShowWithResponse call
+func parseEscalationPathsV3ShowResponse(rsp *http.Response) (*EscalationPathsV3ShowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathsV3ShowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationPathsShowResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathsV3UpdateResponse parses an HTTP response from a EscalationPathsV3UpdateWithResponse call
+func parseEscalationPathsV3UpdateResponse(rsp *http.Response) (*EscalationPathsV3UpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathsV3UpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationPathsUpdateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationsV3ListResponse parses an HTTP response from a EscalationsV3ListWithResponse call
+func parseEscalationsV3ListResponse(rsp *http.Response) (*EscalationsV3ListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationsV3ListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationsListResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationsV3CreateResponse parses an HTTP response from a EscalationsV3CreateWithResponse call
+func parseEscalationsV3CreateResponse(rsp *http.Response) (*EscalationsV3CreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationsV3CreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest EscalationsCreateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationsV3CheckEscalationPermissionsResponse parses an HTTP response from a EscalationsV3CheckEscalationPermissionsWithResponse call
+func parseEscalationsV3CheckEscalationPermissionsResponse(rsp *http.Response) (*EscalationsV3CheckEscalationPermissionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationsV3CheckEscalationPermissionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationsCheckEscalationPermissionsResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationsV3ReassignEscalationResponse parses an HTTP response from a EscalationsV3ReassignEscalationWithResponse call
+func parseEscalationsV3ReassignEscalationResponse(rsp *http.Response) (*EscalationsV3ReassignEscalationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationsV3ReassignEscalationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest EscalationsReassignEscalationResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationsV3RespondEscalationResponse parses an HTTP response from a EscalationsV3RespondEscalationWithResponse call
+func parseEscalationsV3RespondEscalationResponse(rsp *http.Response) (*EscalationsV3RespondEscalationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationsV3RespondEscalationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationsV3ShowResponse parses an HTTP response from a EscalationsV3ShowWithResponse call
+func parseEscalationsV3ShowResponse(rsp *http.Response) (*EscalationsV3ShowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationsV3ShowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationsShowResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationsV3CancelEscalationResponse parses an HTTP response from a EscalationsV3CancelEscalationWithResponse call
+func parseEscalationsV3CancelEscalationResponse(rsp *http.Response) (*EscalationsV3CancelEscalationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationsV3CancelEscalationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
