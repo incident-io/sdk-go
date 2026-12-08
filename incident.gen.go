@@ -13114,10 +13114,26 @@ type AlertRuleActionV3 struct {
 // AlertRuleActionV3Type Which action to take
 type AlertRuleActionV3Type string
 
+// AlertRuleBlockPayloadV3 One block of rules. Inside a block, the first branch whose conditions hold runs.
+type AlertRuleBlockPayloadV3 struct {
+	// Branches One or two branches: an if branch, and optionally an else branch with no condition groups
+	Branches []AlertRuleBranchV3 `json:"branches"`
+
+	// Enabled Whether the block runs. A disabled block is kept, but never matches an alert. Omit to keep the block's current state; a new block starts enabled.
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// Id Identifier for this block, unique within the set. Choose a readable key and send the same one on every update, so the block keeps its identity.
+	Id              string                       `json:"id"`
+	MessageTemplate *EngineParamBindingPayloadV3 `json:"message_template,omitempty"`
+}
+
 // AlertRuleBlockV3 One block of rules. Inside a block, the first branch whose conditions hold runs.
 type AlertRuleBlockV3 struct {
 	// Branches One or two branches: an if branch, and optionally an else branch with no condition groups
 	Branches []AlertRuleBranchV3 `json:"branches"`
+
+	// Enabled Whether the block runs. A disabled block is kept, but never matches an alert.
+	Enabled bool `json:"enabled"`
 
 	// Id Identifier for this block, unique within the set. Choose a readable key and send the same one on every update, so the block keeps its identity.
 	Id              string                       `json:"id"`
@@ -13198,7 +13214,7 @@ type AlertRulePostActionV3Mode string
 
 // AlertRuleSetV3 One set of alert rules: the organisation's required rules, its default rules, or one team's rules
 type AlertRuleSetV3 struct {
-	// Blocks The blocks of rules, in order. Every block runs for an alert.
+	// Blocks The blocks of rules, in order. Every enabled block runs for an alert.
 	Blocks []AlertRuleBlockV3 `json:"blocks"`
 
 	// CreatedAt When this set of rules was created
@@ -13229,8 +13245,8 @@ type AlertRuleSetV3Kind string
 
 // AlertRulesCreatePayloadV3 defines model for AlertRulesCreatePayloadV3.
 type AlertRulesCreatePayloadV3 struct {
-	// Blocks The blocks of rules, in order. Every block runs for an alert.
-	Blocks []AlertRuleBlockV3 `json:"blocks"`
+	// Blocks The blocks of rules, in order. Every enabled block runs for an alert.
+	Blocks []AlertRuleBlockPayloadV3 `json:"blocks"`
 
 	// Expressions Expressions the blocks' conditions and actions reference. Omit it when the rules use none.
 	Expressions *[]ExpressionPayloadV3 `json:"expressions,omitempty"`
@@ -13266,8 +13282,8 @@ type AlertRulesShowResultV3 struct {
 
 // AlertRulesUpdatePayloadV3 defines model for AlertRulesUpdatePayloadV3.
 type AlertRulesUpdatePayloadV3 struct {
-	// Blocks The blocks of rules, in order. Every block runs for an alert.
-	Blocks []AlertRuleBlockV3 `json:"blocks"`
+	// Blocks The blocks of rules, in order. Every enabled block runs for an alert.
+	Blocks []AlertRuleBlockPayloadV3 `json:"blocks"`
 
 	// Expressions Expressions the blocks' conditions and actions reference. Omit it when the rules use none.
 	Expressions     *[]ExpressionPayloadV3       `json:"expressions,omitempty"`
