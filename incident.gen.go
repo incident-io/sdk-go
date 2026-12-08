@@ -13175,6 +13175,9 @@ type AlertRuleEscalateActionV3 struct {
 	// GracePeriodSeconds How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on_each_new_alert.
 	GracePeriodSeconds *int32 `json:"grace_period_seconds,omitempty"`
 
+	// IsPrivate Page privately. A private escalation notifies only private Slack channels, and only the people it pages and people who can see its private incident can see it. A private alert makes it private anyway. A later escalation linked to a public incident is public. Omit it on update to keep the current value. Defaults to false.
+	IsPrivate *bool `json:"is_private,omitempty"`
+
 	// Mode How an alert that joins a group pages. on_each_new_alert pages for every alert. on_priority_increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on_each_new_alert.
 	Mode    *AlertRuleEscalateActionV3Mode `json:"mode,omitempty"`
 	Urgency *EngineParamBindingPayloadV3   `json:"urgency,omitempty"`
