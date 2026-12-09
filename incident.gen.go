@@ -36,6 +36,7 @@ const (
 	APIKeyRoleV1NameGlobalAccess                        APIKeyRoleV1Name = "global_access"
 	APIKeyRoleV1NameGlossaryEntriesManage               APIKeyRoleV1Name = "glossary_entries_manage"
 	APIKeyRoleV1NameHeartbeatsPing                      APIKeyRoleV1Name = "heartbeats_ping"
+	APIKeyRoleV1NameIncidentAlertsLink                  APIKeyRoleV1Name = "incident_alerts_link"
 	APIKeyRoleV1NameIncidentCreator                     APIKeyRoleV1Name = "incident_creator"
 	APIKeyRoleV1NameIncidentEditor                      APIKeyRoleV1Name = "incident_editor"
 	APIKeyRoleV1NameIncidentMembershipsEditor           APIKeyRoleV1Name = "incident_memberships_editor"
@@ -104,6 +105,8 @@ func (e APIKeyRoleV1Name) Valid() bool {
 	case APIKeyRoleV1NameGlossaryEntriesManage:
 		return true
 	case APIKeyRoleV1NameHeartbeatsPing:
+		return true
+	case APIKeyRoleV1NameIncidentAlertsLink:
 		return true
 	case APIKeyRoleV1NameIncidentCreator:
 		return true
@@ -258,6 +261,7 @@ const (
 	APIKeysCreatePayloadV1RoleNamesGlobalAccess                        APIKeysCreatePayloadV1RoleNames = "global_access"
 	APIKeysCreatePayloadV1RoleNamesGlossaryEntriesManage               APIKeysCreatePayloadV1RoleNames = "glossary_entries_manage"
 	APIKeysCreatePayloadV1RoleNamesHeartbeatsPing                      APIKeysCreatePayloadV1RoleNames = "heartbeats_ping"
+	APIKeysCreatePayloadV1RoleNamesIncidentAlertsLink                  APIKeysCreatePayloadV1RoleNames = "incident_alerts_link"
 	APIKeysCreatePayloadV1RoleNamesIncidentCreator                     APIKeysCreatePayloadV1RoleNames = "incident_creator"
 	APIKeysCreatePayloadV1RoleNamesIncidentEditor                      APIKeysCreatePayloadV1RoleNames = "incident_editor"
 	APIKeysCreatePayloadV1RoleNamesIncidentMembershipsEditor           APIKeysCreatePayloadV1RoleNames = "incident_memberships_editor"
@@ -326,6 +330,8 @@ func (e APIKeysCreatePayloadV1RoleNames) Valid() bool {
 	case APIKeysCreatePayloadV1RoleNamesGlossaryEntriesManage:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesHeartbeatsPing:
+		return true
+	case APIKeysCreatePayloadV1RoleNamesIncidentAlertsLink:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesIncidentCreator:
 		return true
@@ -480,6 +486,7 @@ const (
 	APIKeysUpdatePayloadV1RoleNamesGlobalAccess                        APIKeysUpdatePayloadV1RoleNames = "global_access"
 	APIKeysUpdatePayloadV1RoleNamesGlossaryEntriesManage               APIKeysUpdatePayloadV1RoleNames = "glossary_entries_manage"
 	APIKeysUpdatePayloadV1RoleNamesHeartbeatsPing                      APIKeysUpdatePayloadV1RoleNames = "heartbeats_ping"
+	APIKeysUpdatePayloadV1RoleNamesIncidentAlertsLink                  APIKeysUpdatePayloadV1RoleNames = "incident_alerts_link"
 	APIKeysUpdatePayloadV1RoleNamesIncidentCreator                     APIKeysUpdatePayloadV1RoleNames = "incident_creator"
 	APIKeysUpdatePayloadV1RoleNamesIncidentEditor                      APIKeysUpdatePayloadV1RoleNames = "incident_editor"
 	APIKeysUpdatePayloadV1RoleNamesIncidentMembershipsEditor           APIKeysUpdatePayloadV1RoleNames = "incident_memberships_editor"
@@ -548,6 +555,8 @@ func (e APIKeysUpdatePayloadV1RoleNames) Valid() bool {
 	case APIKeysUpdatePayloadV1RoleNamesGlossaryEntriesManage:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesHeartbeatsPing:
+		return true
+	case APIKeysUpdatePayloadV1RoleNamesIncidentAlertsLink:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesIncidentCreator:
 		return true
@@ -6894,6 +6903,7 @@ const (
 	IdentityV1RolesGlobalAccess                        IdentityV1Roles = "global_access"
 	IdentityV1RolesGlossaryEntriesManage               IdentityV1Roles = "glossary_entries_manage"
 	IdentityV1RolesHeartbeatsPing                      IdentityV1Roles = "heartbeats_ping"
+	IdentityV1RolesIncidentAlertsLink                  IdentityV1Roles = "incident_alerts_link"
 	IdentityV1RolesIncidentCreator                     IdentityV1Roles = "incident_creator"
 	IdentityV1RolesIncidentEditor                      IdentityV1Roles = "incident_editor"
 	IdentityV1RolesIncidentMembershipsEditor           IdentityV1Roles = "incident_memberships_editor"
@@ -6962,6 +6972,8 @@ func (e IdentityV1Roles) Valid() bool {
 	case IdentityV1RolesGlossaryEntriesManage:
 		return true
 	case IdentityV1RolesHeartbeatsPing:
+		return true
+	case IdentityV1RolesIncidentAlertsLink:
 		return true
 	case IdentityV1RolesIncidentCreator:
 		return true
