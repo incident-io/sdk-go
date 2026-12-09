@@ -25088,6 +25088,21 @@ type WorkflowDelayV2 struct {
 	ForSeconds int64 `json:"for_seconds"`
 }
 
+// WorkflowFailureNotificationConfigV2 defines model for WorkflowFailureNotificationConfigV2.
+type WorkflowFailureNotificationConfigV2 struct {
+	// ChatChannelIds Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+	ChatChannelIds *[]string `json:"chat_channel_ids,omitempty"`
+
+	// EmailAddresses Email addresses to notify, up to 20
+	EmailAddresses *[]string `json:"email_addresses,omitempty"`
+
+	// NotifyAdminsAndOwners Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
+	NotifyAdminsAndOwners *bool `json:"notify_admins_and_owners,omitempty"`
+
+	// UseOrganizationDefaults If true, the workflow posts to your organization's default failure notification channel and emails every admin and owner, and we ignore the other fields. If false, the other fields replace those defaults.
+	UseOrganizationDefaults bool `json:"use_organization_defaults"`
+}
+
 // WorkflowFormFieldPayloadV2 defines model for WorkflowFormFieldPayloadV2.
 type WorkflowFormFieldPayloadV2 struct {
 	// Array Whether this field holds a list of values rather than a single value
@@ -25327,7 +25342,8 @@ type WorkflowV2 struct {
 	Delay               *WorkflowDelayV2 `json:"delay,omitempty"`
 
 	// Expressions Expressions that make variables available in the scope
-	Expressions []ExpressionV2 `json:"expressions"`
+	Expressions               []ExpressionV2                      `json:"expressions"`
+	FailureNotificationConfig WorkflowFailureNotificationConfigV2 `json:"failure_notification_config"`
 
 	// Folder Folder to display the workflow in
 	Folder *string `json:"folder,omitempty"`
@@ -25410,7 +25426,8 @@ type WorkflowsCreateWorkflowPayloadV2 struct {
 	Delay               *WorkflowDelayV2 `json:"delay,omitempty"`
 
 	// Expressions The expressions to use in the workflow
-	Expressions []ExpressionPayloadV2 `json:"expressions"`
+	Expressions               []ExpressionPayloadV2                `json:"expressions"`
+	FailureNotificationConfig *WorkflowFailureNotificationConfigV2 `json:"failure_notification_config,omitempty"`
 
 	// Folder Folder to display the workflow in
 	Folder *string `json:"folder,omitempty"`
@@ -25503,7 +25520,8 @@ type WorkflowsUpdateWorkflowPayloadV2 struct {
 	Delay               *WorkflowDelayV2 `json:"delay,omitempty"`
 
 	// Expressions The expressions to use in the workflow
-	Expressions []ExpressionPayloadV2 `json:"expressions"`
+	Expressions               []ExpressionPayloadV2                `json:"expressions"`
+	FailureNotificationConfig *WorkflowFailureNotificationConfigV2 `json:"failure_notification_config,omitempty"`
 
 	// Folder Folder to display the workflow in
 	Folder *string `json:"folder,omitempty"`
