@@ -21369,11 +21369,11 @@ type OnCallNotificationPausesShowResultV2 struct {
 
 // OnCallNotificationRuleAppDetailsPublicV2 defines model for OnCallNotificationRuleAppDetailsPublicV2.
 type OnCallNotificationRuleAppDetailsPublicV2 struct {
-	// PushNotificationCriticality Controls the interruption level of push notifications. 'critical' bypasses Do Not Disturb, 'active' respects it.
+	// PushNotificationCriticality Push notification criticality: whether push notifications bypass Do Not Disturb. 'critical' bypasses it, 'active' respects it.
 	PushNotificationCriticality OnCallNotificationRuleAppDetailsPublicV2PushNotificationCriticality `json:"push_notification_criticality"`
 }
 
-// OnCallNotificationRuleAppDetailsPublicV2PushNotificationCriticality Controls the interruption level of push notifications. 'critical' bypasses Do Not Disturb, 'active' respects it.
+// OnCallNotificationRuleAppDetailsPublicV2PushNotificationCriticality Push notification criticality: whether push notifications bypass Do Not Disturb. 'critical' bypasses it, 'active' respects it.
 type OnCallNotificationRuleAppDetailsPublicV2PushNotificationCriticality string
 
 // OnCallNotificationRuleMethodTargetAllPublicV2 defines model for OnCallNotificationRuleMethodTargetAllPublicV2.
