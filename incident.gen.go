@@ -31,6 +31,7 @@ const (
 	APIKeyRoleV1NameCallTranscriptsViewer               APIKeyRoleV1Name = "call_transcripts_viewer"
 	APIKeyRoleV1NameCatalogEditor                       APIKeyRoleV1Name = "catalog_editor"
 	APIKeyRoleV1NameCatalogViewer                       APIKeyRoleV1Name = "catalog_viewer"
+	APIKeyRoleV1NameConnectorToolsUse                   APIKeyRoleV1Name = "connector_tools_use"
 	APIKeyRoleV1NameDocumentsViewer                     APIKeyRoleV1Name = "documents_viewer"
 	APIKeyRoleV1NameEscalationCreator                   APIKeyRoleV1Name = "escalation_creator"
 	APIKeyRoleV1NameGlobalAccess                        APIKeyRoleV1Name = "global_access"
@@ -61,6 +62,7 @@ const (
 	APIKeyRoleV1NamePrivateEscalationWorkflowsEditor    APIKeyRoleV1Name = "private_escalation_workflows_editor"
 	APIKeyRoleV1NamePrivatePoliciesEditor               APIKeyRoleV1Name = "private_policies_editor"
 	APIKeyRoleV1NamePrivateWorkflowsEditor              APIKeyRoleV1Name = "private_workflows_editor"
+	APIKeyRoleV1NameReadConnectorToolsUse               APIKeyRoleV1Name = "read_connector_tools_use"
 	APIKeyRoleV1NameScheduleOverridesEditor             APIKeyRoleV1Name = "schedule_overrides_editor"
 	APIKeyRoleV1NameSchedulesEditor                     APIKeyRoleV1Name = "schedules_editor"
 	APIKeyRoleV1NameSchedulesReader                     APIKeyRoleV1Name = "schedules_reader"
@@ -96,6 +98,8 @@ func (e APIKeyRoleV1Name) Valid() bool {
 	case APIKeyRoleV1NameCatalogEditor:
 		return true
 	case APIKeyRoleV1NameCatalogViewer:
+		return true
+	case APIKeyRoleV1NameConnectorToolsUse:
 		return true
 	case APIKeyRoleV1NameDocumentsViewer:
 		return true
@@ -156,6 +160,8 @@ func (e APIKeyRoleV1Name) Valid() bool {
 	case APIKeyRoleV1NamePrivatePoliciesEditor:
 		return true
 	case APIKeyRoleV1NamePrivateWorkflowsEditor:
+		return true
+	case APIKeyRoleV1NameReadConnectorToolsUse:
 		return true
 	case APIKeyRoleV1NameScheduleOverridesEditor:
 		return true
@@ -259,6 +265,7 @@ const (
 	APIKeysCreatePayloadV1RoleNamesCallTranscriptsViewer               APIKeysCreatePayloadV1RoleNames = "call_transcripts_viewer"
 	APIKeysCreatePayloadV1RoleNamesCatalogEditor                       APIKeysCreatePayloadV1RoleNames = "catalog_editor"
 	APIKeysCreatePayloadV1RoleNamesCatalogViewer                       APIKeysCreatePayloadV1RoleNames = "catalog_viewer"
+	APIKeysCreatePayloadV1RoleNamesConnectorToolsUse                   APIKeysCreatePayloadV1RoleNames = "connector_tools_use"
 	APIKeysCreatePayloadV1RoleNamesDocumentsViewer                     APIKeysCreatePayloadV1RoleNames = "documents_viewer"
 	APIKeysCreatePayloadV1RoleNamesEscalationCreator                   APIKeysCreatePayloadV1RoleNames = "escalation_creator"
 	APIKeysCreatePayloadV1RoleNamesGlobalAccess                        APIKeysCreatePayloadV1RoleNames = "global_access"
@@ -289,6 +296,7 @@ const (
 	APIKeysCreatePayloadV1RoleNamesPrivateEscalationWorkflowsEditor    APIKeysCreatePayloadV1RoleNames = "private_escalation_workflows_editor"
 	APIKeysCreatePayloadV1RoleNamesPrivatePoliciesEditor               APIKeysCreatePayloadV1RoleNames = "private_policies_editor"
 	APIKeysCreatePayloadV1RoleNamesPrivateWorkflowsEditor              APIKeysCreatePayloadV1RoleNames = "private_workflows_editor"
+	APIKeysCreatePayloadV1RoleNamesReadConnectorToolsUse               APIKeysCreatePayloadV1RoleNames = "read_connector_tools_use"
 	APIKeysCreatePayloadV1RoleNamesScheduleOverridesEditor             APIKeysCreatePayloadV1RoleNames = "schedule_overrides_editor"
 	APIKeysCreatePayloadV1RoleNamesSchedulesEditor                     APIKeysCreatePayloadV1RoleNames = "schedules_editor"
 	APIKeysCreatePayloadV1RoleNamesSchedulesReader                     APIKeysCreatePayloadV1RoleNames = "schedules_reader"
@@ -324,6 +332,8 @@ func (e APIKeysCreatePayloadV1RoleNames) Valid() bool {
 	case APIKeysCreatePayloadV1RoleNamesCatalogEditor:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesCatalogViewer:
+		return true
+	case APIKeysCreatePayloadV1RoleNamesConnectorToolsUse:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesDocumentsViewer:
 		return true
@@ -384,6 +394,8 @@ func (e APIKeysCreatePayloadV1RoleNames) Valid() bool {
 	case APIKeysCreatePayloadV1RoleNamesPrivatePoliciesEditor:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesPrivateWorkflowsEditor:
+		return true
+	case APIKeysCreatePayloadV1RoleNamesReadConnectorToolsUse:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesScheduleOverridesEditor:
 		return true
@@ -487,6 +499,7 @@ const (
 	APIKeysUpdatePayloadV1RoleNamesCallTranscriptsViewer               APIKeysUpdatePayloadV1RoleNames = "call_transcripts_viewer"
 	APIKeysUpdatePayloadV1RoleNamesCatalogEditor                       APIKeysUpdatePayloadV1RoleNames = "catalog_editor"
 	APIKeysUpdatePayloadV1RoleNamesCatalogViewer                       APIKeysUpdatePayloadV1RoleNames = "catalog_viewer"
+	APIKeysUpdatePayloadV1RoleNamesConnectorToolsUse                   APIKeysUpdatePayloadV1RoleNames = "connector_tools_use"
 	APIKeysUpdatePayloadV1RoleNamesDocumentsViewer                     APIKeysUpdatePayloadV1RoleNames = "documents_viewer"
 	APIKeysUpdatePayloadV1RoleNamesEscalationCreator                   APIKeysUpdatePayloadV1RoleNames = "escalation_creator"
 	APIKeysUpdatePayloadV1RoleNamesGlobalAccess                        APIKeysUpdatePayloadV1RoleNames = "global_access"
@@ -517,6 +530,7 @@ const (
 	APIKeysUpdatePayloadV1RoleNamesPrivateEscalationWorkflowsEditor    APIKeysUpdatePayloadV1RoleNames = "private_escalation_workflows_editor"
 	APIKeysUpdatePayloadV1RoleNamesPrivatePoliciesEditor               APIKeysUpdatePayloadV1RoleNames = "private_policies_editor"
 	APIKeysUpdatePayloadV1RoleNamesPrivateWorkflowsEditor              APIKeysUpdatePayloadV1RoleNames = "private_workflows_editor"
+	APIKeysUpdatePayloadV1RoleNamesReadConnectorToolsUse               APIKeysUpdatePayloadV1RoleNames = "read_connector_tools_use"
 	APIKeysUpdatePayloadV1RoleNamesScheduleOverridesEditor             APIKeysUpdatePayloadV1RoleNames = "schedule_overrides_editor"
 	APIKeysUpdatePayloadV1RoleNamesSchedulesEditor                     APIKeysUpdatePayloadV1RoleNames = "schedules_editor"
 	APIKeysUpdatePayloadV1RoleNamesSchedulesReader                     APIKeysUpdatePayloadV1RoleNames = "schedules_reader"
@@ -552,6 +566,8 @@ func (e APIKeysUpdatePayloadV1RoleNames) Valid() bool {
 	case APIKeysUpdatePayloadV1RoleNamesCatalogEditor:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesCatalogViewer:
+		return true
+	case APIKeysUpdatePayloadV1RoleNamesConnectorToolsUse:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesDocumentsViewer:
 		return true
@@ -612,6 +628,8 @@ func (e APIKeysUpdatePayloadV1RoleNames) Valid() bool {
 	case APIKeysUpdatePayloadV1RoleNamesPrivatePoliciesEditor:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesPrivateWorkflowsEditor:
+		return true
+	case APIKeysUpdatePayloadV1RoleNamesReadConnectorToolsUse:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesScheduleOverridesEditor:
 		return true
@@ -6907,6 +6925,7 @@ const (
 	IdentityV1RolesCallTranscriptsViewer               IdentityV1Roles = "call_transcripts_viewer"
 	IdentityV1RolesCatalogEditor                       IdentityV1Roles = "catalog_editor"
 	IdentityV1RolesCatalogViewer                       IdentityV1Roles = "catalog_viewer"
+	IdentityV1RolesConnectorToolsUse                   IdentityV1Roles = "connector_tools_use"
 	IdentityV1RolesDocumentsViewer                     IdentityV1Roles = "documents_viewer"
 	IdentityV1RolesEscalationCreator                   IdentityV1Roles = "escalation_creator"
 	IdentityV1RolesGlobalAccess                        IdentityV1Roles = "global_access"
@@ -6937,6 +6956,7 @@ const (
 	IdentityV1RolesPrivateEscalationWorkflowsEditor    IdentityV1Roles = "private_escalation_workflows_editor"
 	IdentityV1RolesPrivatePoliciesEditor               IdentityV1Roles = "private_policies_editor"
 	IdentityV1RolesPrivateWorkflowsEditor              IdentityV1Roles = "private_workflows_editor"
+	IdentityV1RolesReadConnectorToolsUse               IdentityV1Roles = "read_connector_tools_use"
 	IdentityV1RolesScheduleOverridesEditor             IdentityV1Roles = "schedule_overrides_editor"
 	IdentityV1RolesSchedulesEditor                     IdentityV1Roles = "schedules_editor"
 	IdentityV1RolesSchedulesReader                     IdentityV1Roles = "schedules_reader"
@@ -6972,6 +6992,8 @@ func (e IdentityV1Roles) Valid() bool {
 	case IdentityV1RolesCatalogEditor:
 		return true
 	case IdentityV1RolesCatalogViewer:
+		return true
+	case IdentityV1RolesConnectorToolsUse:
 		return true
 	case IdentityV1RolesDocumentsViewer:
 		return true
@@ -7032,6 +7054,8 @@ func (e IdentityV1Roles) Valid() bool {
 	case IdentityV1RolesPrivatePoliciesEditor:
 		return true
 	case IdentityV1RolesPrivateWorkflowsEditor:
+		return true
+	case IdentityV1RolesReadConnectorToolsUse:
 		return true
 	case IdentityV1RolesScheduleOverridesEditor:
 		return true
