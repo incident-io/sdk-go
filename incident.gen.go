@@ -14192,6 +14192,24 @@ type AnnouncementTemplatesUpdateResultV2 struct {
 	AnnouncementTemplate AnnouncementTemplateV2 `json:"announcement_template"`
 }
 
+// BulkUpsertEntryPayloadV3 An entry to create, or to update if an entry of the type already has its external ID
+type BulkUpsertEntryPayloadV3 struct {
+	// Aliases Optional aliases that can be used to reference this entry
+	Aliases *[]string `json:"aliases,omitempty"`
+
+	// AttributeValues Values of this entry
+	AttributeValues map[string]CatalogEngineParamBindingPayloadV3 `json:"attribute_values"`
+
+	// ExternalId Identifies the entry: an existing entry of the type with this external ID is updated, otherwise a new entry is created. Must be unique within the request.
+	ExternalId string `json:"external_id"`
+
+	// Name Name is the human readable name of this entry
+	Name string `json:"name"`
+
+	// Rank When catalog type is ranked, this is used to help order things
+	Rank *int32 `json:"rank,omitempty"`
+}
+
 // CallRouteAllowedCallerV2 A phone number allowed to reach a call route.
 type CallRouteAllowedCallerV2 struct {
 	// Id Unique identifier for this allowed caller
@@ -14971,6 +14989,15 @@ type CatalogBulkUpdateEntriesPayloadV3 struct {
 
 	// UpdateAttributes Optional list of specific attribute IDs to update across all entries. When provided, only these attributes in attribute_values will be updated and all other attributes will be preserved. This parameter only affects attribute_values - it does not affect core entry fields like name, rank, aliases, or external_id, which follow their individual omission rules.
 	UpdateAttributes *[]string `json:"update_attributes,omitempty"`
+}
+
+// CatalogBulkUpsertEntriesPayloadV3 defines model for CatalogBulkUpsertEntriesPayloadV3.
+type CatalogBulkUpsertEntriesPayloadV3 struct {
+	// CatalogTypeId The unique identifier of the catalog type to upsert entries into
+	CatalogTypeId string `json:"catalog_type_id"`
+
+	// Entries The entries to create or update. Maximum 250 entries per request.
+	Entries []BulkUpsertEntryPayloadV3 `json:"entries"`
 }
 
 // CatalogCreateEntryPayloadV2 defines model for CatalogCreateEntryPayloadV2.
@@ -27047,6 +27074,9 @@ type CatalogV3BulkArchiveEntriesJSONRequestBody = CatalogBulkArchiveEntriesPaylo
 // CatalogV3BulkUpdateEntriesJSONRequestBody defines body for CatalogV3BulkUpdateEntries for application/json ContentType.
 type CatalogV3BulkUpdateEntriesJSONRequestBody = CatalogBulkUpdateEntriesPayloadV3
 
+// CatalogV3BulkUpsertEntriesJSONRequestBody defines body for CatalogV3BulkUpsertEntries for application/json ContentType.
+type CatalogV3BulkUpsertEntriesJSONRequestBody = CatalogBulkUpsertEntriesPayloadV3
+
 // CatalogV3UpdateEntryJSONRequestBody defines body for CatalogV3UpdateEntry for application/json ContentType.
 type CatalogV3UpdateEntryJSONRequestBody = CatalogUpdateEntryPayloadV3
 
@@ -28486,6 +28516,11 @@ type ClientInterface interface {
 	CatalogV3BulkUpdateEntriesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	CatalogV3BulkUpdateEntries(ctx context.Context, body CatalogV3BulkUpdateEntriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CatalogV3BulkUpsertEntriesWithBody request with any body
+	CatalogV3BulkUpsertEntriesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CatalogV3BulkUpsertEntries(ctx context.Context, body CatalogV3BulkUpsertEntriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CatalogV3DestroyEntry request
 	CatalogV3DestroyEntry(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -34632,6 +34667,30 @@ func (c *Client) CatalogV3BulkUpdateEntriesWithBody(ctx context.Context, content
 
 func (c *Client) CatalogV3BulkUpdateEntries(ctx context.Context, body CatalogV3BulkUpdateEntriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newCatalogV3BulkUpdateEntriesRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CatalogV3BulkUpsertEntriesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCatalogV3BulkUpsertEntriesRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CatalogV3BulkUpsertEntries(ctx context.Context, body CatalogV3BulkUpsertEntriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newCatalogV3BulkUpsertEntriesRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -51815,6 +51874,46 @@ func newCatalogV3BulkUpdateEntriesRequestWithBody(server string, contentType str
 	return req, nil
 }
 
+// NewCatalogV3BulkUpsertEntriesRequest calls the generic CatalogV3BulkUpsertEntries builder with application/json body
+func newCatalogV3BulkUpsertEntriesRequest(server string, body CatalogV3BulkUpsertEntriesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newCatalogV3BulkUpsertEntriesRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCatalogV3BulkUpsertEntriesRequestWithBody generates requests for CatalogV3BulkUpsertEntries with any type of body
+func newCatalogV3BulkUpsertEntriesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/catalog_entries/actions/bulk_upsert")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewCatalogV3DestroyEntryRequest generates requests for CatalogV3DestroyEntry
 func newCatalogV3DestroyEntryRequest(server string, id string) (*http.Request, error) {
 	var err error
@@ -55397,6 +55496,11 @@ type ClientWithResponsesInterface interface {
 	CatalogV3BulkUpdateEntriesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CatalogV3BulkUpdateEntriesResponse, error)
 
 	CatalogV3BulkUpdateEntriesWithResponse(ctx context.Context, body CatalogV3BulkUpdateEntriesJSONRequestBody, reqEditors ...RequestEditorFn) (*CatalogV3BulkUpdateEntriesResponse, error)
+
+	// CatalogV3BulkUpsertEntriesWithBodyWithResponse request with any body
+	CatalogV3BulkUpsertEntriesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CatalogV3BulkUpsertEntriesResponse, error)
+
+	CatalogV3BulkUpsertEntriesWithResponse(ctx context.Context, body CatalogV3BulkUpsertEntriesJSONRequestBody, reqEditors ...RequestEditorFn) (*CatalogV3BulkUpsertEntriesResponse, error)
 
 	// CatalogV3DestroyEntryWithResponse request
 	CatalogV3DestroyEntryWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*CatalogV3DestroyEntryResponse, error)
@@ -67865,6 +67969,41 @@ func (r CatalogV3BulkUpdateEntriesResponse) StatusCode() int {
 	return 0
 }
 
+type CatalogV3BulkUpsertEntriesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CatalogV3BulkUpsertEntriesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CatalogV3BulkUpsertEntriesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type CatalogV3DestroyEntryResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -73969,6 +74108,23 @@ func (c *ClientWithResponses) CatalogV3BulkUpdateEntriesWithResponse(ctx context
 		return nil, err
 	}
 	return parseCatalogV3BulkUpdateEntriesResponse(rsp)
+}
+
+// CatalogV3BulkUpsertEntriesWithBodyWithResponse request with arbitrary body returning *CatalogV3BulkUpsertEntriesResponse
+func (c *ClientWithResponses) CatalogV3BulkUpsertEntriesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CatalogV3BulkUpsertEntriesResponse, error) {
+	rsp, err := c.CatalogV3BulkUpsertEntriesWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCatalogV3BulkUpsertEntriesResponse(rsp)
+}
+
+func (c *ClientWithResponses) CatalogV3BulkUpsertEntriesWithResponse(ctx context.Context, body CatalogV3BulkUpsertEntriesJSONRequestBody, reqEditors ...RequestEditorFn) (*CatalogV3BulkUpsertEntriesResponse, error) {
+	rsp, err := c.CatalogV3BulkUpsertEntries(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseCatalogV3BulkUpsertEntriesResponse(rsp)
 }
 
 // CatalogV3DestroyEntryWithResponse request returning *CatalogV3DestroyEntryResponse
@@ -116549,6 +116705,123 @@ func parseCatalogV3BulkUpdateEntriesResponse(rsp *http.Response) (*CatalogV3Bulk
 	}
 
 	response := &CatalogV3BulkUpdateEntriesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCatalogV3BulkUpsertEntriesResponse parses an HTTP response from a CatalogV3BulkUpsertEntriesWithResponse call
+func parseCatalogV3BulkUpsertEntriesResponse(rsp *http.Response) (*CatalogV3BulkUpsertEntriesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CatalogV3BulkUpsertEntriesResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
