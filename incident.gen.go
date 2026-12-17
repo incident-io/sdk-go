@@ -7446,31 +7446,34 @@ func (e IncidentDurationMetricWithValueV2Status) Valid() bool {
 
 // Defines values for IncidentFormLifecycleElementPayloadV3ElementType.
 const (
-	IncidentFormLifecycleElementPayloadV3ElementTypeAnnounceRetroIncident IncidentFormLifecycleElementPayloadV3ElementType = "announce_retro_incident"
-	IncidentFormLifecycleElementPayloadV3ElementTypeCustomField           IncidentFormLifecycleElementPayloadV3ElementType = "custom_field"
-	IncidentFormLifecycleElementPayloadV3ElementTypeDivider               IncidentFormLifecycleElementPayloadV3ElementType = "divider"
-	IncidentFormLifecycleElementPayloadV3ElementTypeEnterPostIncidentFlow IncidentFormLifecycleElementPayloadV3ElementType = "enter_post_incident_flow"
-	IncidentFormLifecycleElementPayloadV3ElementTypeIncidentAttachments   IncidentFormLifecycleElementPayloadV3ElementType = "incident_attachments"
-	IncidentFormLifecycleElementPayloadV3ElementTypeIncidentRole          IncidentFormLifecycleElementPayloadV3ElementType = "incident_role"
-	IncidentFormLifecycleElementPayloadV3ElementTypeIncidentType          IncidentFormLifecycleElementPayloadV3ElementType = "incident_type"
-	IncidentFormLifecycleElementPayloadV3ElementTypeInvestigationFeedback IncidentFormLifecycleElementPayloadV3ElementType = "investigation_feedback"
-	IncidentFormLifecycleElementPayloadV3ElementTypeName                  IncidentFormLifecycleElementPayloadV3ElementType = "name"
-	IncidentFormLifecycleElementPayloadV3ElementTypeNextUpdateIn          IncidentFormLifecycleElementPayloadV3ElementType = "next_update_in"
-	IncidentFormLifecycleElementPayloadV3ElementTypeSeverity              IncidentFormLifecycleElementPayloadV3ElementType = "severity"
-	IncidentFormLifecycleElementPayloadV3ElementTypeSlackChannel          IncidentFormLifecycleElementPayloadV3ElementType = "slack_channel"
-	IncidentFormLifecycleElementPayloadV3ElementTypeStatus                IncidentFormLifecycleElementPayloadV3ElementType = "status"
-	IncidentFormLifecycleElementPayloadV3ElementTypeSummary               IncidentFormLifecycleElementPayloadV3ElementType = "summary"
-	IncidentFormLifecycleElementPayloadV3ElementTypeText                  IncidentFormLifecycleElementPayloadV3ElementType = "text"
-	IncidentFormLifecycleElementPayloadV3ElementTypeTimestamp             IncidentFormLifecycleElementPayloadV3ElementType = "timestamp"
-	IncidentFormLifecycleElementPayloadV3ElementTypeTriage                IncidentFormLifecycleElementPayloadV3ElementType = "triage"
-	IncidentFormLifecycleElementPayloadV3ElementTypeUpdateMessage         IncidentFormLifecycleElementPayloadV3ElementType = "update_message"
-	IncidentFormLifecycleElementPayloadV3ElementTypeVisibility            IncidentFormLifecycleElementPayloadV3ElementType = "visibility"
+	IncidentFormLifecycleElementPayloadV3ElementTypeAnnounceRetroIncident      IncidentFormLifecycleElementPayloadV3ElementType = "announce_retro_incident"
+	IncidentFormLifecycleElementPayloadV3ElementTypeCreateRetroIncidentChannel IncidentFormLifecycleElementPayloadV3ElementType = "create_retro_incident_channel"
+	IncidentFormLifecycleElementPayloadV3ElementTypeCustomField                IncidentFormLifecycleElementPayloadV3ElementType = "custom_field"
+	IncidentFormLifecycleElementPayloadV3ElementTypeDivider                    IncidentFormLifecycleElementPayloadV3ElementType = "divider"
+	IncidentFormLifecycleElementPayloadV3ElementTypeEnterPostIncidentFlow      IncidentFormLifecycleElementPayloadV3ElementType = "enter_post_incident_flow"
+	IncidentFormLifecycleElementPayloadV3ElementTypeIncidentAttachments        IncidentFormLifecycleElementPayloadV3ElementType = "incident_attachments"
+	IncidentFormLifecycleElementPayloadV3ElementTypeIncidentRole               IncidentFormLifecycleElementPayloadV3ElementType = "incident_role"
+	IncidentFormLifecycleElementPayloadV3ElementTypeIncidentType               IncidentFormLifecycleElementPayloadV3ElementType = "incident_type"
+	IncidentFormLifecycleElementPayloadV3ElementTypeInvestigationFeedback      IncidentFormLifecycleElementPayloadV3ElementType = "investigation_feedback"
+	IncidentFormLifecycleElementPayloadV3ElementTypeName                       IncidentFormLifecycleElementPayloadV3ElementType = "name"
+	IncidentFormLifecycleElementPayloadV3ElementTypeNextUpdateIn               IncidentFormLifecycleElementPayloadV3ElementType = "next_update_in"
+	IncidentFormLifecycleElementPayloadV3ElementTypeSeverity                   IncidentFormLifecycleElementPayloadV3ElementType = "severity"
+	IncidentFormLifecycleElementPayloadV3ElementTypeSlackChannel               IncidentFormLifecycleElementPayloadV3ElementType = "slack_channel"
+	IncidentFormLifecycleElementPayloadV3ElementTypeStatus                     IncidentFormLifecycleElementPayloadV3ElementType = "status"
+	IncidentFormLifecycleElementPayloadV3ElementTypeSummary                    IncidentFormLifecycleElementPayloadV3ElementType = "summary"
+	IncidentFormLifecycleElementPayloadV3ElementTypeText                       IncidentFormLifecycleElementPayloadV3ElementType = "text"
+	IncidentFormLifecycleElementPayloadV3ElementTypeTimestamp                  IncidentFormLifecycleElementPayloadV3ElementType = "timestamp"
+	IncidentFormLifecycleElementPayloadV3ElementTypeTriage                     IncidentFormLifecycleElementPayloadV3ElementType = "triage"
+	IncidentFormLifecycleElementPayloadV3ElementTypeUpdateMessage              IncidentFormLifecycleElementPayloadV3ElementType = "update_message"
+	IncidentFormLifecycleElementPayloadV3ElementTypeVisibility                 IncidentFormLifecycleElementPayloadV3ElementType = "visibility"
 )
 
 // Valid indicates whether the value is a known member of the IncidentFormLifecycleElementPayloadV3ElementType enum.
 func (e IncidentFormLifecycleElementPayloadV3ElementType) Valid() bool {
 	switch e {
 	case IncidentFormLifecycleElementPayloadV3ElementTypeAnnounceRetroIncident:
+		return true
+	case IncidentFormLifecycleElementPayloadV3ElementTypeCreateRetroIncidentChannel:
 		return true
 	case IncidentFormLifecycleElementPayloadV3ElementTypeCustomField:
 		return true
@@ -7536,31 +7539,34 @@ func (e IncidentFormLifecycleElementPayloadV3RequiredIf) Valid() bool {
 
 // Defines values for IncidentFormLifecycleElementV3ElementType.
 const (
-	IncidentFormLifecycleElementV3ElementTypeAnnounceRetroIncident IncidentFormLifecycleElementV3ElementType = "announce_retro_incident"
-	IncidentFormLifecycleElementV3ElementTypeCustomField           IncidentFormLifecycleElementV3ElementType = "custom_field"
-	IncidentFormLifecycleElementV3ElementTypeDivider               IncidentFormLifecycleElementV3ElementType = "divider"
-	IncidentFormLifecycleElementV3ElementTypeEnterPostIncidentFlow IncidentFormLifecycleElementV3ElementType = "enter_post_incident_flow"
-	IncidentFormLifecycleElementV3ElementTypeIncidentAttachments   IncidentFormLifecycleElementV3ElementType = "incident_attachments"
-	IncidentFormLifecycleElementV3ElementTypeIncidentRole          IncidentFormLifecycleElementV3ElementType = "incident_role"
-	IncidentFormLifecycleElementV3ElementTypeIncidentType          IncidentFormLifecycleElementV3ElementType = "incident_type"
-	IncidentFormLifecycleElementV3ElementTypeInvestigationFeedback IncidentFormLifecycleElementV3ElementType = "investigation_feedback"
-	IncidentFormLifecycleElementV3ElementTypeName                  IncidentFormLifecycleElementV3ElementType = "name"
-	IncidentFormLifecycleElementV3ElementTypeNextUpdateIn          IncidentFormLifecycleElementV3ElementType = "next_update_in"
-	IncidentFormLifecycleElementV3ElementTypeSeverity              IncidentFormLifecycleElementV3ElementType = "severity"
-	IncidentFormLifecycleElementV3ElementTypeSlackChannel          IncidentFormLifecycleElementV3ElementType = "slack_channel"
-	IncidentFormLifecycleElementV3ElementTypeStatus                IncidentFormLifecycleElementV3ElementType = "status"
-	IncidentFormLifecycleElementV3ElementTypeSummary               IncidentFormLifecycleElementV3ElementType = "summary"
-	IncidentFormLifecycleElementV3ElementTypeText                  IncidentFormLifecycleElementV3ElementType = "text"
-	IncidentFormLifecycleElementV3ElementTypeTimestamp             IncidentFormLifecycleElementV3ElementType = "timestamp"
-	IncidentFormLifecycleElementV3ElementTypeTriage                IncidentFormLifecycleElementV3ElementType = "triage"
-	IncidentFormLifecycleElementV3ElementTypeUpdateMessage         IncidentFormLifecycleElementV3ElementType = "update_message"
-	IncidentFormLifecycleElementV3ElementTypeVisibility            IncidentFormLifecycleElementV3ElementType = "visibility"
+	IncidentFormLifecycleElementV3ElementTypeAnnounceRetroIncident      IncidentFormLifecycleElementV3ElementType = "announce_retro_incident"
+	IncidentFormLifecycleElementV3ElementTypeCreateRetroIncidentChannel IncidentFormLifecycleElementV3ElementType = "create_retro_incident_channel"
+	IncidentFormLifecycleElementV3ElementTypeCustomField                IncidentFormLifecycleElementV3ElementType = "custom_field"
+	IncidentFormLifecycleElementV3ElementTypeDivider                    IncidentFormLifecycleElementV3ElementType = "divider"
+	IncidentFormLifecycleElementV3ElementTypeEnterPostIncidentFlow      IncidentFormLifecycleElementV3ElementType = "enter_post_incident_flow"
+	IncidentFormLifecycleElementV3ElementTypeIncidentAttachments        IncidentFormLifecycleElementV3ElementType = "incident_attachments"
+	IncidentFormLifecycleElementV3ElementTypeIncidentRole               IncidentFormLifecycleElementV3ElementType = "incident_role"
+	IncidentFormLifecycleElementV3ElementTypeIncidentType               IncidentFormLifecycleElementV3ElementType = "incident_type"
+	IncidentFormLifecycleElementV3ElementTypeInvestigationFeedback      IncidentFormLifecycleElementV3ElementType = "investigation_feedback"
+	IncidentFormLifecycleElementV3ElementTypeName                       IncidentFormLifecycleElementV3ElementType = "name"
+	IncidentFormLifecycleElementV3ElementTypeNextUpdateIn               IncidentFormLifecycleElementV3ElementType = "next_update_in"
+	IncidentFormLifecycleElementV3ElementTypeSeverity                   IncidentFormLifecycleElementV3ElementType = "severity"
+	IncidentFormLifecycleElementV3ElementTypeSlackChannel               IncidentFormLifecycleElementV3ElementType = "slack_channel"
+	IncidentFormLifecycleElementV3ElementTypeStatus                     IncidentFormLifecycleElementV3ElementType = "status"
+	IncidentFormLifecycleElementV3ElementTypeSummary                    IncidentFormLifecycleElementV3ElementType = "summary"
+	IncidentFormLifecycleElementV3ElementTypeText                       IncidentFormLifecycleElementV3ElementType = "text"
+	IncidentFormLifecycleElementV3ElementTypeTimestamp                  IncidentFormLifecycleElementV3ElementType = "timestamp"
+	IncidentFormLifecycleElementV3ElementTypeTriage                     IncidentFormLifecycleElementV3ElementType = "triage"
+	IncidentFormLifecycleElementV3ElementTypeUpdateMessage              IncidentFormLifecycleElementV3ElementType = "update_message"
+	IncidentFormLifecycleElementV3ElementTypeVisibility                 IncidentFormLifecycleElementV3ElementType = "visibility"
 )
 
 // Valid indicates whether the value is a known member of the IncidentFormLifecycleElementV3ElementType enum.
 func (e IncidentFormLifecycleElementV3ElementType) Valid() bool {
 	switch e {
 	case IncidentFormLifecycleElementV3ElementTypeAnnounceRetroIncident:
+		return true
+	case IncidentFormLifecycleElementV3ElementTypeCreateRetroIncidentChannel:
 		return true
 	case IncidentFormLifecycleElementV3ElementTypeCustomField:
 		return true
