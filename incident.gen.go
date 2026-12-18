@@ -31,6 +31,7 @@ const (
 	APIKeyRoleV1NameCallTranscriptsViewer               APIKeyRoleV1Name = "call_transcripts_viewer"
 	APIKeyRoleV1NameCatalogEditor                       APIKeyRoleV1Name = "catalog_editor"
 	APIKeyRoleV1NameCatalogViewer                       APIKeyRoleV1Name = "catalog_viewer"
+	APIKeyRoleV1NameCodeViewer                          APIKeyRoleV1Name = "code_viewer"
 	APIKeyRoleV1NameConnectorToolsUse                   APIKeyRoleV1Name = "connector_tools_use"
 	APIKeyRoleV1NameDocumentsViewer                     APIKeyRoleV1Name = "documents_viewer"
 	APIKeyRoleV1NameEscalationCreator                   APIKeyRoleV1Name = "escalation_creator"
@@ -98,6 +99,8 @@ func (e APIKeyRoleV1Name) Valid() bool {
 	case APIKeyRoleV1NameCatalogEditor:
 		return true
 	case APIKeyRoleV1NameCatalogViewer:
+		return true
+	case APIKeyRoleV1NameCodeViewer:
 		return true
 	case APIKeyRoleV1NameConnectorToolsUse:
 		return true
@@ -265,6 +268,7 @@ const (
 	APIKeysCreatePayloadV1RoleNamesCallTranscriptsViewer               APIKeysCreatePayloadV1RoleNames = "call_transcripts_viewer"
 	APIKeysCreatePayloadV1RoleNamesCatalogEditor                       APIKeysCreatePayloadV1RoleNames = "catalog_editor"
 	APIKeysCreatePayloadV1RoleNamesCatalogViewer                       APIKeysCreatePayloadV1RoleNames = "catalog_viewer"
+	APIKeysCreatePayloadV1RoleNamesCodeViewer                          APIKeysCreatePayloadV1RoleNames = "code_viewer"
 	APIKeysCreatePayloadV1RoleNamesConnectorToolsUse                   APIKeysCreatePayloadV1RoleNames = "connector_tools_use"
 	APIKeysCreatePayloadV1RoleNamesDocumentsViewer                     APIKeysCreatePayloadV1RoleNames = "documents_viewer"
 	APIKeysCreatePayloadV1RoleNamesEscalationCreator                   APIKeysCreatePayloadV1RoleNames = "escalation_creator"
@@ -332,6 +336,8 @@ func (e APIKeysCreatePayloadV1RoleNames) Valid() bool {
 	case APIKeysCreatePayloadV1RoleNamesCatalogEditor:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesCatalogViewer:
+		return true
+	case APIKeysCreatePayloadV1RoleNamesCodeViewer:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesConnectorToolsUse:
 		return true
@@ -499,6 +505,7 @@ const (
 	APIKeysUpdatePayloadV1RoleNamesCallTranscriptsViewer               APIKeysUpdatePayloadV1RoleNames = "call_transcripts_viewer"
 	APIKeysUpdatePayloadV1RoleNamesCatalogEditor                       APIKeysUpdatePayloadV1RoleNames = "catalog_editor"
 	APIKeysUpdatePayloadV1RoleNamesCatalogViewer                       APIKeysUpdatePayloadV1RoleNames = "catalog_viewer"
+	APIKeysUpdatePayloadV1RoleNamesCodeViewer                          APIKeysUpdatePayloadV1RoleNames = "code_viewer"
 	APIKeysUpdatePayloadV1RoleNamesConnectorToolsUse                   APIKeysUpdatePayloadV1RoleNames = "connector_tools_use"
 	APIKeysUpdatePayloadV1RoleNamesDocumentsViewer                     APIKeysUpdatePayloadV1RoleNames = "documents_viewer"
 	APIKeysUpdatePayloadV1RoleNamesEscalationCreator                   APIKeysUpdatePayloadV1RoleNames = "escalation_creator"
@@ -566,6 +573,8 @@ func (e APIKeysUpdatePayloadV1RoleNames) Valid() bool {
 	case APIKeysUpdatePayloadV1RoleNamesCatalogEditor:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesCatalogViewer:
+		return true
+	case APIKeysUpdatePayloadV1RoleNamesCodeViewer:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesConnectorToolsUse:
 		return true
@@ -6925,6 +6934,7 @@ const (
 	IdentityV1RolesCallTranscriptsViewer               IdentityV1Roles = "call_transcripts_viewer"
 	IdentityV1RolesCatalogEditor                       IdentityV1Roles = "catalog_editor"
 	IdentityV1RolesCatalogViewer                       IdentityV1Roles = "catalog_viewer"
+	IdentityV1RolesCodeViewer                          IdentityV1Roles = "code_viewer"
 	IdentityV1RolesConnectorToolsUse                   IdentityV1Roles = "connector_tools_use"
 	IdentityV1RolesDocumentsViewer                     IdentityV1Roles = "documents_viewer"
 	IdentityV1RolesEscalationCreator                   IdentityV1Roles = "escalation_creator"
@@ -6992,6 +7002,8 @@ func (e IdentityV1Roles) Valid() bool {
 	case IdentityV1RolesCatalogEditor:
 		return true
 	case IdentityV1RolesCatalogViewer:
+		return true
+	case IdentityV1RolesCodeViewer:
 		return true
 	case IdentityV1RolesConnectorToolsUse:
 		return true
