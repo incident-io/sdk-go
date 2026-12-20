@@ -7218,6 +7218,7 @@ const (
 	ScribeAdded                                 IncidentActivityLogEntryV2Type = "scribe_added"
 	ScribeRemoved                               IncidentActivityLogEntryV2Type = "scribe_removed"
 	Scrub                                       IncidentActivityLogEntryV2Type = "scrub"
+	SlackDeclareThreadMessage                   IncidentActivityLogEntryV2Type = "slack_declare_thread_message"
 	SlackImage                                  IncidentActivityLogEntryV2Type = "slack_image"
 	SlackInferSentry                            IncidentActivityLogEntryV2Type = "slack_infer_sentry"
 	SlackMessage                                IncidentActivityLogEntryV2Type = "slack_message"
@@ -7340,6 +7341,8 @@ func (e IncidentActivityLogEntryV2Type) Valid() bool {
 	case ScribeRemoved:
 		return true
 	case Scrub:
+		return true
+	case SlackDeclareThreadMessage:
 		return true
 	case SlackImage:
 		return true
