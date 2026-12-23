@@ -93,6 +93,9 @@ func newRetryingClient(maxRetries int) *http.Client {
 	rc.Backoff = retryablehttp.DefaultBackoff
 	rc.RetryWaitMin = 1 * time.Second
 	rc.RetryWaitMax = 30 * time.Second
+	// Return the last response once retries run out, so callers can still read
+	// its status and body. The default handler replaces it with an error.
+	rc.ErrorHandler = retryablehttp.PassthroughErrorHandler
 	return rc.StandardClient()
 }
 
