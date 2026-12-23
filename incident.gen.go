@@ -25,6 +25,8 @@ const (
 // Defines values for APIKeyRoleV1Name.
 const (
 	APIKeyRoleV1NameAccessControlManage                 APIKeyRoleV1Name = "access_control_manage"
+	APIKeyRoleV1NameAccessGrantsManage                  APIKeyRoleV1Name = "access_grants_manage"
+	APIKeyRoleV1NameAccessGroupsManage                  APIKeyRoleV1Name = "access_groups_manage"
 	APIKeyRoleV1NameActOnBehalfOfUsers                  APIKeyRoleV1Name = "act_on_behalf_of_users"
 	APIKeyRoleV1NameApiKeysManage                       APIKeyRoleV1Name = "api_keys_manage"
 	APIKeyRoleV1NameAuditLogsViewer                     APIKeyRoleV1Name = "audit_logs_viewer"
@@ -87,6 +89,10 @@ const (
 func (e APIKeyRoleV1Name) Valid() bool {
 	switch e {
 	case APIKeyRoleV1NameAccessControlManage:
+		return true
+	case APIKeyRoleV1NameAccessGrantsManage:
+		return true
+	case APIKeyRoleV1NameAccessGroupsManage:
 		return true
 	case APIKeyRoleV1NameActOnBehalfOfUsers:
 		return true
@@ -262,6 +268,8 @@ func (e APIKeyTeamRoleV1Name) Valid() bool {
 // Defines values for APIKeysCreatePayloadV1RoleNames.
 const (
 	APIKeysCreatePayloadV1RoleNamesAccessControlManage                 APIKeysCreatePayloadV1RoleNames = "access_control_manage"
+	APIKeysCreatePayloadV1RoleNamesAccessGrantsManage                  APIKeysCreatePayloadV1RoleNames = "access_grants_manage"
+	APIKeysCreatePayloadV1RoleNamesAccessGroupsManage                  APIKeysCreatePayloadV1RoleNames = "access_groups_manage"
 	APIKeysCreatePayloadV1RoleNamesActOnBehalfOfUsers                  APIKeysCreatePayloadV1RoleNames = "act_on_behalf_of_users"
 	APIKeysCreatePayloadV1RoleNamesApiKeysManage                       APIKeysCreatePayloadV1RoleNames = "api_keys_manage"
 	APIKeysCreatePayloadV1RoleNamesAuditLogsViewer                     APIKeysCreatePayloadV1RoleNames = "audit_logs_viewer"
@@ -324,6 +332,10 @@ const (
 func (e APIKeysCreatePayloadV1RoleNames) Valid() bool {
 	switch e {
 	case APIKeysCreatePayloadV1RoleNamesAccessControlManage:
+		return true
+	case APIKeysCreatePayloadV1RoleNamesAccessGrantsManage:
+		return true
+	case APIKeysCreatePayloadV1RoleNamesAccessGroupsManage:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesActOnBehalfOfUsers:
 		return true
@@ -499,6 +511,8 @@ func (e APIKeysCreatePayloadV1TeamRoleNames) Valid() bool {
 // Defines values for APIKeysUpdatePayloadV1RoleNames.
 const (
 	APIKeysUpdatePayloadV1RoleNamesAccessControlManage                 APIKeysUpdatePayloadV1RoleNames = "access_control_manage"
+	APIKeysUpdatePayloadV1RoleNamesAccessGrantsManage                  APIKeysUpdatePayloadV1RoleNames = "access_grants_manage"
+	APIKeysUpdatePayloadV1RoleNamesAccessGroupsManage                  APIKeysUpdatePayloadV1RoleNames = "access_groups_manage"
 	APIKeysUpdatePayloadV1RoleNamesActOnBehalfOfUsers                  APIKeysUpdatePayloadV1RoleNames = "act_on_behalf_of_users"
 	APIKeysUpdatePayloadV1RoleNamesApiKeysManage                       APIKeysUpdatePayloadV1RoleNames = "api_keys_manage"
 	APIKeysUpdatePayloadV1RoleNamesAuditLogsViewer                     APIKeysUpdatePayloadV1RoleNames = "audit_logs_viewer"
@@ -561,6 +575,10 @@ const (
 func (e APIKeysUpdatePayloadV1RoleNames) Valid() bool {
 	switch e {
 	case APIKeysUpdatePayloadV1RoleNamesAccessControlManage:
+		return true
+	case APIKeysUpdatePayloadV1RoleNamesAccessGrantsManage:
+		return true
+	case APIKeysUpdatePayloadV1RoleNamesAccessGroupsManage:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesActOnBehalfOfUsers:
 		return true
@@ -6928,6 +6946,8 @@ func (e GroupingSettingsV3WindowType) Valid() bool {
 // Defines values for IdentityV1Roles.
 const (
 	IdentityV1RolesAccessControlManage                 IdentityV1Roles = "access_control_manage"
+	IdentityV1RolesAccessGrantsManage                  IdentityV1Roles = "access_grants_manage"
+	IdentityV1RolesAccessGroupsManage                  IdentityV1Roles = "access_groups_manage"
 	IdentityV1RolesActOnBehalfOfUsers                  IdentityV1Roles = "act_on_behalf_of_users"
 	IdentityV1RolesApiKeysManage                       IdentityV1Roles = "api_keys_manage"
 	IdentityV1RolesAuditLogsViewer                     IdentityV1Roles = "audit_logs_viewer"
@@ -6990,6 +7010,10 @@ const (
 func (e IdentityV1Roles) Valid() bool {
 	switch e {
 	case IdentityV1RolesAccessControlManage:
+		return true
+	case IdentityV1RolesAccessGrantsManage:
+		return true
+	case IdentityV1RolesAccessGroupsManage:
 		return true
 	case IdentityV1RolesActOnBehalfOfUsers:
 		return true
