@@ -11504,10 +11504,10 @@ type APIKeysUpdateResultV1 struct {
 }
 
 // AccessGroupV2 An access group is a named group of users. Access grants give a group its
-// privileges, and every member of the group gets them.
+// permissions, and every member of the group gets them.
 //
 // Every organisation has base groups (Owner, Admin and Standard), which can be listed and
-// granted privileges but not changed or deleted. Membership is managed in the dashboard or
+// granted permissions but not changed or deleted. Membership is managed in the dashboard or
 // through SCIM, not through this API.
 type AccessGroupV2 struct {
 	// Description Optional description of who belongs in this group
@@ -24959,10 +24959,10 @@ type UserV3 struct {
 // UserWithRolesV2 defines model for UserWithRolesV2.
 type UserWithRolesV2 struct {
 	// BaseRole An access group is a named group of users. Access grants give a group its
-	// privileges, and every member of the group gets them.
+	// permissions, and every member of the group gets them.
 	//
 	// Every organisation has base groups (Owner, Admin and Standard), which can be listed and
-	// granted privileges but not changed or deleted. Membership is managed in the dashboard or
+	// granted permissions but not changed or deleted. Membership is managed in the dashboard or
 	// through SCIM, not through this API.
 	BaseRole AccessGroupV2 `json:"base_role"`
 
