@@ -8411,6 +8411,7 @@ func (e ManagedResourceV2ManagedBy) Valid() bool {
 const (
 	ManagedResourceV2ResourceTypeAccessGrant                       ManagedResourceV2ResourceType = "access_grant"
 	ManagedResourceV2ResourceTypeAccessGroup                       ManagedResourceV2ResourceType = "access_group"
+	ManagedResourceV2ResourceTypeAgentPrincipal                    ManagedResourceV2ResourceType = "agent_principal"
 	ManagedResourceV2ResourceTypeAlertGroupingPreference           ManagedResourceV2ResourceType = "alert_grouping_preference"
 	ManagedResourceV2ResourceTypeAlertRoute                        ManagedResourceV2ResourceType = "alert_route"
 	ManagedResourceV2ResourceTypeAlertRule                         ManagedResourceV2ResourceType = "alert_rule"
@@ -8439,6 +8440,8 @@ func (e ManagedResourceV2ResourceType) Valid() bool {
 	case ManagedResourceV2ResourceTypeAccessGrant:
 		return true
 	case ManagedResourceV2ResourceTypeAccessGroup:
+		return true
+	case ManagedResourceV2ResourceTypeAgentPrincipal:
 		return true
 	case ManagedResourceV2ResourceTypeAlertGroupingPreference:
 		return true
@@ -8489,6 +8492,7 @@ func (e ManagedResourceV2ResourceType) Valid() bool {
 const (
 	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGrant                       ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "access_grant"
 	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGroup                       ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "access_group"
+	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAgentPrincipal                    ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "agent_principal"
 	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertGroupingPreference           ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "alert_grouping_preference"
 	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertRoute                        ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "alert_route"
 	ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertRule                         ManagedResourcesCreateManagedResourcePayloadV2ResourceType = "alert_rule"
@@ -8517,6 +8521,8 @@ func (e ManagedResourcesCreateManagedResourcePayloadV2ResourceType) Valid() bool
 	case ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGrant:
 		return true
 	case ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGroup:
+		return true
+	case ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAgentPrincipal:
 		return true
 	case ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertGroupingPreference:
 		return true
