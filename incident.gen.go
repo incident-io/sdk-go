@@ -24542,6 +24542,17 @@ type StatusPagesCreateStatusPageRetrospectiveIncidentResultV2 struct {
 	StatusPageIncident *StatusPageIncidentV2 `json:"status_page_incident,omitempty"`
 }
 
+// StatusPagesLinkIncidentsToStatusPageIncidentPayloadV2 defines model for StatusPagesLinkIncidentsToStatusPageIncidentPayloadV2.
+type StatusPagesLinkIncidentsToStatusPageIncidentPayloadV2 struct {
+	// IncidentIds IDs of the incidents to link
+	IncidentIds []string `json:"incident_ids"`
+}
+
+// StatusPagesLinkIncidentsToStatusPageIncidentResultV2 defines model for StatusPagesLinkIncidentsToStatusPageIncidentResultV2.
+type StatusPagesLinkIncidentsToStatusPageIncidentResultV2 struct {
+	StatusPageIncident *StatusPageIncidentV2 `json:"status_page_incident,omitempty"`
+}
+
 // StatusPagesListResponseIncidentsResultV1 defines model for StatusPagesListResponseIncidentsResultV1.
 type StatusPagesListResponseIncidentsResultV1 struct {
 	Incidents []StatusPageLinkedResponseIncidentV1 `json:"incidents"`
@@ -27068,6 +27079,9 @@ type StatusPagesV2CreateStatusPageIncidentJSONRequestBody = StatusPagesCreateSta
 // StatusPagesV2UpdateStatusPageIncidentJSONRequestBody defines body for StatusPagesV2UpdateStatusPageIncident for application/json ContentType.
 type StatusPagesV2UpdateStatusPageIncidentJSONRequestBody = StatusPagesUpdateStatusPageIncidentPayloadV2
 
+// StatusPagesV2LinkIncidentsToStatusPageIncidentJSONRequestBody defines body for StatusPagesV2LinkIncidentsToStatusPageIncident for application/json ContentType.
+type StatusPagesV2LinkIncidentsToStatusPageIncidentJSONRequestBody = StatusPagesLinkIncidentsToStatusPageIncidentPayloadV2
+
 // StatusPagesV2CreateStatusPageMaintenanceUpdateJSONRequestBody defines body for StatusPagesV2CreateStatusPageMaintenanceUpdate for application/json ContentType.
 type StatusPagesV2CreateStatusPageMaintenanceUpdateJSONRequestBody = StatusPagesCreateStatusPageMaintenanceUpdatePayloadV2
 
@@ -28342,6 +28356,11 @@ type ClientInterface interface {
 	StatusPagesV2UpdateStatusPageIncidentWithBody(ctx context.Context, statusPageIncidentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	StatusPagesV2UpdateStatusPageIncident(ctx context.Context, statusPageIncidentId string, body StatusPagesV2UpdateStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StatusPagesV2LinkIncidentsToStatusPageIncidentWithBody request with any body
+	StatusPagesV2LinkIncidentsToStatusPageIncidentWithBody(ctx context.Context, statusPageIncidentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	StatusPagesV2LinkIncidentsToStatusPageIncident(ctx context.Context, statusPageIncidentId string, body StatusPagesV2LinkIncidentsToStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StatusPagesV2CreateStatusPageMaintenanceUpdateWithBody request with any body
 	StatusPagesV2CreateStatusPageMaintenanceUpdateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -33677,6 +33696,30 @@ func (c *Client) StatusPagesV2UpdateStatusPageIncidentWithBody(ctx context.Conte
 
 func (c *Client) StatusPagesV2UpdateStatusPageIncident(ctx context.Context, statusPageIncidentId string, body StatusPagesV2UpdateStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := newStatusPagesV2UpdateStatusPageIncidentRequest(c.Server, statusPageIncidentId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) StatusPagesV2LinkIncidentsToStatusPageIncidentWithBody(ctx context.Context, statusPageIncidentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newStatusPagesV2LinkIncidentsToStatusPageIncidentRequestWithBody(c.Server, statusPageIncidentId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) StatusPagesV2LinkIncidentsToStatusPageIncident(ctx context.Context, statusPageIncidentId string, body StatusPagesV2LinkIncidentsToStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := newStatusPagesV2LinkIncidentsToStatusPageIncidentRequest(c.Server, statusPageIncidentId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48778,6 +48821,53 @@ func newStatusPagesV2UpdateStatusPageIncidentRequestWithBody(server string, stat
 	return req, nil
 }
 
+// NewStatusPagesV2LinkIncidentsToStatusPageIncidentRequest calls the generic StatusPagesV2LinkIncidentsToStatusPageIncident builder with application/json body
+func newStatusPagesV2LinkIncidentsToStatusPageIncidentRequest(server string, statusPageIncidentId string, body StatusPagesV2LinkIncidentsToStatusPageIncidentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return newStatusPagesV2LinkIncidentsToStatusPageIncidentRequestWithBody(server, statusPageIncidentId, "application/json", bodyReader)
+}
+
+// NewStatusPagesV2LinkIncidentsToStatusPageIncidentRequestWithBody generates requests for StatusPagesV2LinkIncidentsToStatusPageIncident with any type of body
+func newStatusPagesV2LinkIncidentsToStatusPageIncidentRequestWithBody(server string, statusPageIncidentId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "status_page_incident_id", statusPageIncidentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/status_page_incidents/%s/actions/link_incidents", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewStatusPagesV2CreateStatusPageMaintenanceUpdateRequest calls the generic StatusPagesV2CreateStatusPageMaintenanceUpdate builder with application/json body
 func newStatusPagesV2CreateStatusPageMaintenanceUpdateRequest(server string, body StatusPagesV2CreateStatusPageMaintenanceUpdateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -55322,6 +55412,11 @@ type ClientWithResponsesInterface interface {
 	StatusPagesV2UpdateStatusPageIncidentWithBodyWithResponse(ctx context.Context, statusPageIncidentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StatusPagesV2UpdateStatusPageIncidentResponse, error)
 
 	StatusPagesV2UpdateStatusPageIncidentWithResponse(ctx context.Context, statusPageIncidentId string, body StatusPagesV2UpdateStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*StatusPagesV2UpdateStatusPageIncidentResponse, error)
+
+	// StatusPagesV2LinkIncidentsToStatusPageIncidentWithBodyWithResponse request with any body
+	StatusPagesV2LinkIncidentsToStatusPageIncidentWithBodyWithResponse(ctx context.Context, statusPageIncidentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StatusPagesV2LinkIncidentsToStatusPageIncidentResponse, error)
+
+	StatusPagesV2LinkIncidentsToStatusPageIncidentWithResponse(ctx context.Context, statusPageIncidentId string, body StatusPagesV2LinkIncidentsToStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*StatusPagesV2LinkIncidentsToStatusPageIncidentResponse, error)
 
 	// StatusPagesV2CreateStatusPageMaintenanceUpdateWithBodyWithResponse request with any body
 	StatusPagesV2CreateStatusPageMaintenanceUpdateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StatusPagesV2CreateStatusPageMaintenanceUpdateResponse, error)
@@ -65743,6 +65838,42 @@ func (r StatusPagesV2UpdateStatusPageIncidentResponse) StatusCode() int {
 	return 0
 }
 
+type StatusPagesV2LinkIncidentsToStatusPageIncidentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *StatusPagesLinkIncidentsToStatusPageIncidentResultV2
+	JSON400      *ErrorResponse
+	JSON401      *ErrorResponse
+	JSON402      *ErrorResponse
+	JSON403      *ErrorResponse
+	JSON404      *ErrorResponse
+	JSON405      *ErrorResponse
+	JSON406      *ErrorResponse
+	JSON408      *ErrorResponse
+	JSON409      *ErrorResponse
+	JSON412      *ErrorResponse
+	JSON413      *ErrorResponse
+	JSON422      *ErrorResponse
+	JSON429      *ErrorResponse
+	JSON500      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r StatusPagesV2LinkIncidentsToStatusPageIncidentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StatusPagesV2LinkIncidentsToStatusPageIncidentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type StatusPagesV2CreateStatusPageMaintenanceUpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -73406,6 +73537,23 @@ func (c *ClientWithResponses) StatusPagesV2UpdateStatusPageIncidentWithResponse(
 		return nil, err
 	}
 	return parseStatusPagesV2UpdateStatusPageIncidentResponse(rsp)
+}
+
+// StatusPagesV2LinkIncidentsToStatusPageIncidentWithBodyWithResponse request with arbitrary body returning *StatusPagesV2LinkIncidentsToStatusPageIncidentResponse
+func (c *ClientWithResponses) StatusPagesV2LinkIncidentsToStatusPageIncidentWithBodyWithResponse(ctx context.Context, statusPageIncidentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StatusPagesV2LinkIncidentsToStatusPageIncidentResponse, error) {
+	rsp, err := c.StatusPagesV2LinkIncidentsToStatusPageIncidentWithBody(ctx, statusPageIncidentId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseStatusPagesV2LinkIncidentsToStatusPageIncidentResponse(rsp)
+}
+
+func (c *ClientWithResponses) StatusPagesV2LinkIncidentsToStatusPageIncidentWithResponse(ctx context.Context, statusPageIncidentId string, body StatusPagesV2LinkIncidentsToStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*StatusPagesV2LinkIncidentsToStatusPageIncidentResponse, error) {
+	rsp, err := c.StatusPagesV2LinkIncidentsToStatusPageIncident(ctx, statusPageIncidentId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return parseStatusPagesV2LinkIncidentsToStatusPageIncidentResponse(rsp)
 }
 
 // StatusPagesV2CreateStatusPageMaintenanceUpdateWithBodyWithResponse request with arbitrary body returning *StatusPagesV2CreateStatusPageMaintenanceUpdateResponse
@@ -108919,6 +109067,130 @@ func parseStatusPagesV2UpdateStatusPageIncidentResponse(rsp *http.Response) (*St
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest StatusPagesUpdateStatusPageIncidentResultV2
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStatusPagesV2LinkIncidentsToStatusPageIncidentResponse parses an HTTP response from a StatusPagesV2LinkIncidentsToStatusPageIncidentWithResponse call
+func parseStatusPagesV2LinkIncidentsToStatusPageIncidentResponse(rsp *http.Response) (*StatusPagesV2LinkIncidentsToStatusPageIncidentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StatusPagesV2LinkIncidentsToStatusPageIncidentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest StatusPagesLinkIncidentsToStatusPageIncidentResultV2
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
