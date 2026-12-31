@@ -24402,6 +24402,9 @@ type StatusPagesCreateStatusPageIncidentPayloadV2 struct {
 	// IdempotencyKey A unique key to de-duplicate requests. If you send a request with an idempotency_key that was already used, the original response will be returned.
 	IdempotencyKey string `json:"idempotency_key"`
 
+	// IncidentId ID of an incident to link to this status page incident.
+	IncidentId *string `json:"incident_id,omitempty"`
+
 	// IncidentStatus Current status for this status page incident
 	IncidentStatus StatusPagesCreateStatusPageIncidentPayloadV2IncidentStatus `json:"incident_status"`
 
