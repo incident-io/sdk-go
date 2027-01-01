@@ -72,3 +72,36 @@ func TestNew_customUserAgent(t *testing.T) {
 		t.Errorf("User-Agent = %q, want my-app/1.2.3", gotUA)
 	}
 }
+
+// TestWithRetries_returnsLastResponse verifies that a request which still fails
+// after its retries returns the API's response, as it does without retries.
+func TestWithRetries_returnsLastResponse(t *testing.T) {
+	const body = `{"type":"rate_limit_error","status":429}`
+	attempts := 0
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		attempts++
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusTooManyRequests)
+		_, _ = w.Write([]byte(body))
+	}))
+	defer srv.Close()
+
+	c, err := incident.New("k", incident.WithBaseURL(srv.URL), incident.WithRetries(1))
+	if err != nil {
+		t.Fatalf("New: %v", err)
+	}
+
+	resp, err := c.UtilitiesV1IdentityWithResponse(context.Background())
+	if err != nil {
+		t.Fatalf("UtilitiesV1IdentityWithResponse: %v", err)
+	}
+	if attempts != 2 {
+		t.Errorf("attempts = %d, want 2", attempts)
+	}
+	if resp.StatusCode() != http.StatusTooManyRequests {
+		t.Errorf("status = %d, want 429", resp.StatusCode())
+	}
+	if string(resp.Body) != body {
+		t.Errorf("body = %q, want %q", resp.Body, body)
+	}
+}
